@@ -15,6 +15,7 @@ On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | Save as |
 | <kbd>Ctrl</kbd>+<kbd>W</kbd> | Close the tab |
 | <kbd>Ctrl</kbd>+<kbd>,</kbd> | Preferences |
+| <kbd>Ctrl</kbd>+<kbd>`</kbd> | Show or hide the script console (<kbd>Ctrl</kbd> on macOS too) |
 
 ## Tools
 

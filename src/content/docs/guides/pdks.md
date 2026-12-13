@@ -1,0 +1,81 @@
+---
+title: Set up a PDK
+description: Use the open-source SKY130, GF180MCU and IHP SG13G2 PDKs in FerroSchem.
+---
+
+A PDK, or process design kit, holds the symbols, device models and rules of a chip factory's
+process. FerroSchem uses the xschem files inside the PDK, so there is nothing to convert.
+
+## PDKs tested with FerroSchem
+
+| PDK | Folder name | Where it comes from |
+| --- | --- | --- |
+| SKY130 | `sky130A` | [SkyWater SKY130 PDK](https://github.com/google/skywater-pdk) |
+| GF180MCU | `gf180mcuD` | [GF180MCU PDK](https://github.com/google/gf180mcu-pdk) |
+| IHP SG13G2 | `ihp-sg13g2` | [IHP Open PDK](https://github.com/IHP-GmbH/IHP-Open-PDK) |
+
+The example schematics that come with these three PDKs are part of FerroSchem's netlist tests. Other
+PDKs with xschem symbols may work too.
+
+SKY130 and GF180MCU need to be installed in the form
+[open_pdks](http://opencircuitdesign.com/open_pdks/) makes, which adds the xschem files.
+[Ciel](https://github.com/fossi-foundation/ciel) downloads ready-made versions.
+
+## Tell FerroSchem where it is
+
+Set two variables before you start FerroSchem: the folder that holds your PDKs, and the one to use.
+
+```sh
+export PDK_ROOT=~/pdks
+export PDK=sky130A
+```
+
+The PDK's symbols then show up in the component picker, under <kbd>A</kbd>. Check from the command
+line with:
+
+```sh
+ferroschem-cli lib search nfet_01v8
+```
+
+That finds a SKY130 transistor. For GF180MCU search for `nfet_03v3`, and for IHP `sg13_lv_nmos`. If the
+total is 0, check the two variables.
+
+:::caution
+Change `PDK` when you change PDKs. The IHP and GF180MCU start-up files read it, and stop with an error
+when it still names another PDK.
+:::
+
+## Netlist a PDK example
+
+The PDK's `xschemrc` file sets the library paths and the models to use:
+
+```sh
+X=$PDK_ROOT/sky130A/libs.tech/xschem
+ferroschem-cli netlist $X/sky130_tests/test_nmos.sch --rcfile $X/xschemrc --lib $X -o test_nmos.spice
+```
+
+## Simulate across corners
+
+Give each corner a name, a temperature and the section of the model file to use:
+
+```sh
+ferroschem-cli sim my_testbench.sch --rcfile $X/xschemrc --lib $X --tran 100n 30u \
+  --corner tt:27:tt --corner ff:-40:ff --corner ss:125:ss \
+  --signal "v(out)" --plot corners.svg
+```
+
+FerroWave draws the corners over each other. Section names differ between PDKs: look in the PDK's model
+library for the ones yours has.
+
+If the PDK has an ngspice start-up file, pass it with `--spiceinit <path>`.
+
+:::note
+The IHP transistor models are written in Verilog-A. ngspice needs them compiled with OpenVAF first; the
+IHP PDK's own instructions show how.
+:::
+
+## Next
+
+- [Work with xschem files](/guides/xschem/)
+- [Simulate with ngspice](/guides/simulation/)
+- [Check a layout](/guides/layout/)

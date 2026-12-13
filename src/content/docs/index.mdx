@@ -4,6 +4,10 @@ description: How to install and use FerroSchem and FerroWave, open-source schema
 template: splash
 hero:
   tagline: Install FerroSchem, draw your first schematic, simulate it with ngspice and read the results in FerroWave.
+  image:
+    dark: ../../assets/hero-dark.svg
+    light: ../../assets/hero-light.svg
+    alt: A CMOS inverter drawn in FerroSchem
   actions:
     - text: Install FerroSchem
       link: /start/install/
@@ -29,15 +33,18 @@ import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
     same commands, so anything you can click you can also script.
   </Card>
   <Card title="Desktop and browser" icon="laptop">
-    Runs on Windows, macOS and Linux, and as a web app that keeps working offline.
+    Runs on Windows, macOS and Linux, and as a web app that keeps working offline. The web app has
+    touch controls and a layout for phones.
   </Card>
 </CardGrid>
 
 ## Where to go next
 
 <CardGrid>
-  <LinkCard title="Work with xschem files" href="/guides/xschem/" description="Open existing schematics, symbol libraries and PDKs." />
+  <LinkCard title="Work with xschem files" href="/guides/xschem/" description="Open existing schematics and symbol libraries." />
+  <LinkCard title="Set up a PDK" href="/guides/pdks/" description="Use SKY130, GF180MCU or IHP SG13G2." />
   <LinkCard title="Simulate with ngspice" href="/guides/simulation/" description="Run operating point, DC, transient and AC analyses." />
+  <LinkCard title="Check a layout" href="/guides/layout/" description="DRC, LVS and extraction with Magic, KLayout and Netgen." />
   <LinkCard title="Keyboard shortcuts" href="/reference/shortcuts/" description="Every key the canvas and the waveform viewer use." />
   <LinkCard title="Command line" href="/reference/cli/" description="Render, netlist, check and simulate without opening the app." />
 </CardGrid>

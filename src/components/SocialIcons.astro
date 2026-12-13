@@ -1,0 +1,20 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Starlight's header icons, with a link back to the main site in front of them.
+import Default from "@astrojs/starlight/components/SocialIcons.astro";
+---
+
+<a class="main-site" href="https://ferroeda.org/">ferroeda.org</a>
+<Default><slot /></Default>
+
+<style>
+  .main-site {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .main-site:hover {
+    color: var(--sl-color-white);
+  }
+</style>

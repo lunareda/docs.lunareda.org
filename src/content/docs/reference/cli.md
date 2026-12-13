@@ -123,6 +123,38 @@ ferroschem-cli sim --raw amp.raw --signal "v(out)" --plot bode.svg
 | `--no-currents` | Save node voltages only, which makes large runs smaller. |
 | `--timeout <secs>` | Stop a run that takes too long. |
 
+## layout
+
+Look at a GDSII or Magic layout without opening a layout tool.
+
+```sh
+ferroschem-cli layout inspect inv.gds --pdk sky130A --cells
+ferroschem-cli layout render inv.gds --pdk sky130A -o inv.png
+```
+
+## drc, lvs and pex
+
+Check a layout with KLayout, Magic and Netgen. [Check a layout](/guides/layout/) explains each one.
+
+```sh
+ferroschem-cli drc inv.gds --pdk sky130A
+ferroschem-cli lvs inv.gds inv.sch --pdk sky130A
+ferroschem-cli pex inv.gds --pdk sky130A -o inv_pex.spice
+```
+
+| Option | What it does |
+| --- | --- |
+| `--pdk <name>` | The PDK to use, such as `sky130A`. The default is the `PDK` variable. |
+| `--pdk-root <dir>` | The folder that holds your PDKs. The default is `PDK_ROOT`. |
+| `--cell <name>` | The layout cell to check. |
+| `--tool klayout\|magic` | The tool for `drc`. |
+| `--render <file.svg\|png>` | Draw the layout with the `drc` violations marked. |
+| `--black-box <cell>` | For `lvs`, compare this cell by its pins only. |
+| `--resistance` | For `pex`, extract the wires' resistance as well as capacitance. |
+| `--testbench <file>` | For `pex`, simulate this testbench with and without the layout's wires. |
+| `--timeout <secs>` | Stop a tool that takes too long. |
+| `--log <file>` | Keep the tool's own log. |
+
 ## lib
 
 List, search and look at the parts in your symbol libraries.

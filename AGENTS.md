@@ -14,9 +14,11 @@ Rules for anyone, person or agent, who changes these docs.
   tools FerroSchem works with (xschem, ngspice, OpenVAF) are fine.
 - Document only what the released FerroSchem and FerroWave do, and check every key, menu,
   command and option against the ferroschem source before you write it down.
-- FerroLayout is not part of the first release: leave layout, DRC, LVS and extraction out.
+- FerroLayout is not part of the first release: say only that it is planned. DRC, LVS and extraction
+  are part of FerroSchem; document what it does today.
 - Write for people who use the app: plain words, short steps, one idea per paragraph.
 
 ## Speed and access
-- Nothing loads from another host: no web fonts, analytics or embeds.
+- Nothing loads from another host: no analytics or embeds. Inter is the only web font, served from
+  this site.
 - Images need alt text; decorative ones have empty alt text.

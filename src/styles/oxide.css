@@ -1,16 +1,23 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Oxide theme for the docs, matching ferroeda.org and FerroSchem's dark palette.
-   System fonts only, so the docs download no web fonts. */
+   Inter is served from this site, as on ferroeda.org; code uses the system font. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 :root {
-  --sl-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+  --sl-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     sans-serif;
   --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   /* Dark (default) */
   --sl-color-accent-low: #4a2410;
   --sl-color-accent: #fe8019;
-  --sl-color-accent-high: #fec38f;
+  --sl-color-accent-high: #fe8019;
   --sl-color-white: #fbf1c7;
   --sl-color-gray-1: #ebdbb2;
   --sl-color-gray-2: #d5c4a1;
@@ -36,9 +43,28 @@
   --sl-color-black: #fbf1c7;
 }
 
-.site-title {
+.site-title.site-title {
   font-weight: 700;
   letter-spacing: -0.01em;
+  color: var(--sl-color-white);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+/* One accent for every card, in place of Starlight's rotating colours */
+.card.card.card {
+  --sl-card-border: var(--sl-color-accent);
+  --sl-card-bg: var(--sl-color-accent-low);
+}
+
+/* Drawings exported from FerroSchem, one for each theme */
+:root[data-theme="light"] .for-dark,
+:root:not([data-theme="light"]) .for-light {
+  display: none;
 }
 
 /* Key caps in tables */

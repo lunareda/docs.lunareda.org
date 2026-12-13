@@ -19,8 +19,10 @@ npm run check    # build, then check links, outside hosts and page sizes
 
 - `src/content/docs/` holds the pages, in Markdown. The folder layout is the URL layout.
   - `start/`: install, first schematic, video tutorials.
-  - `guides/`: xschem files, simulation, FerroWave, AI agents.
+  - `guides/`: xschem files, PDKs, simulation, FerroWave, layout checks, phones, AI agents.
   - `reference/`: keyboard shortcuts, command line, commands, file formats.
+- `public/examples/inverter.fsch` is the sheet drawn in "Your first schematic". The drawings and the plot
+  in `src/assets/inverter-*.svg` are exported from it with `ferroschem-cli`.
 - `astro.config.mjs` holds the sidebar. Add a new page there too.
 - `src/styles/oxide.css` sets the Oxide colours for the dark and light themes.
 - `scripts/check-site.mjs` checks the built site.
@@ -48,5 +50,6 @@ option, check it in the ferroschem source first:
   "FerroEDA" and link to docs.ferroeda.org when you reuse it.
 - **Code** (configuration, components, styles and scripts that build the site): GPL-3.0-or-later,
   in [`LICENSE`](LICENSE).
+- **Inter**, the font: SIL Open Font License 1.1, in `public/licenses/inter-OFL.txt`.
 - The FerroEDA, FerroSchem and FerroWave names and the logo are covered by neither licence; they
   follow the FerroEDA brand and trademark policy.

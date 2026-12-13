@@ -1,0 +1,118 @@
+---
+title: Your first schematic
+description: Draw a CMOS inverter, check it, simulate it and read the result.
+---
+
+import { Image } from "astro:assets";
+import dark from "../../../assets/inverter-dark.svg";
+import light from "../../../assets/inverter-light.svg";
+
+This walk-through draws a CMOS inverter and simulates it. An inverter is one PMOS and one NMOS transistor
+between the supply and ground. Their gates are tied together as the input and their drains as the output,
+so the output is high when the input is low.
+
+<Image class="for-dark" src={dark} alt="The finished inverter: a PMOS above an NMOS, with the supply and input sources on the left and the load on the right." />
+<Image class="for-light" src={light} alt="The finished inverter: a PMOS above an NMOS, with the supply and input sources on the left and the load on the right." />
+
+You only need FerroSchem and [ngspice](/start/install/#install-ngspice-for-simulation). On macOS, use
+<kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
+
+To skip the drawing, download the finished [inverter.fsch](/examples/inverter.fsch) and go to
+[Check it](#5-check-it).
+
+## 1. Start a schematic
+
+Press <kbd>Ctrl</kbd>+<kbd>N</kbd> for a new tab. The canvas opens with a grid; press <kbd>G</kbd>
+to hide or show it.
+
+## 2. Place the parts
+
+Press <kbd>A</kbd> to open the component picker, search for a part by name, and click on the canvas to
+place it. Press <kbd>R</kbd> to rotate a part, or <kbd>X</kbd> and <kbd>Y</kbd> to flip it.
+
+| Part | How many | What it is for |
+| --- | --- | --- |
+| `pmos` | 1 | Pulls the output up. Goes at the top |
+| `nmos` | 1 | Pulls the output down. Goes below the `pmos` |
+| `ipin` and `opin` | 1 each | Name the input `IN` and the output `OUT` |
+| `vsource` | 2 | The supply, and the input signal |
+| `capa` | 1 | The load on the output |
+| `vdd` | 2 | The supply net, `VDD` |
+| `gnd` | 4 | Ground |
+| `code_shown` | 1 | Text for ngspice: the transistor models |
+
+## 3. Wire them
+
+Press <kbd>W</kbd> for the wire tool and click from pin to pin. While you draw, press
+<kbd>Space</kbd> to switch which way the wire's corner goes. Press <kbd>Esc</kbd> to finish.
+
+1. Join the two gates, and wire them to `IN`.
+2. Join the two drains, and wire them to `OUT`.
+3. Wire the source of the `pmos` to a `vdd`, and the source of the `nmos` to a `gnd`.
+4. Wire the body of each transistor, the pin in the middle of its right side, to its own source.
+5. Put the first `vsource` between a `vdd` and a `gnd`, the second between `IN` and a `gnd`, and the
+   `capa` between `OUT` and a `gnd`.
+
+Nets with the same name are connected even when no wire joins them. That is how the supply reaches the
+`pmos` from the other side of the sheet.
+
+## 4. Set values
+
+Select a part and change its properties in the Inspector panel:
+
+| Part | Property | Value |
+| --- | --- | --- |
+| `pmos` | `w` | `20u` |
+| Supply `vsource` | `value` | `1.8` |
+| Input `vsource` | `value` | `pulse(0 1.8 1n 0.1n 0.1n 5n 10n)` |
+| `capa` | `value` | `100f` |
+| `code_shown` | `value` | The two lines below |
+
+```spice
+.model NMOS nmos (level=1 vto=0.5 kp=200u)
+.model PMOS pmos (level=1 vto=-0.5 kp=80u)
+```
+
+The input now switches between 0 and 1.8 V every 5 ns. The two models are simple textbook transistors, good
+enough to learn with. For a real chip, use the models of a [PDK](/guides/pdks/).
+
+## 5. Check it
+
+Choose **Inspect → Run ERC** to run the electrical rules check. The ERC panel reports nets that are
+shorted together, inputs that nothing drives, and nets with more than one driver. This sheet should have
+no errors and no warnings.
+
+To follow a net, hover over a wire and press <kbd>K</kbd> to highlight it.
+<kbd>Shift</kbd>+<kbd>K</kbd> clears the highlights.
+
+## 6. Save it
+
+Press <kbd>Ctrl</kbd>+<kbd>S</kbd>. Choose `.fsch` to save in FerroSchem's own format, or `.sch`
+to save an xschem file.
+
+## 7. Simulate it
+
+1. Choose **Simulate → Setup & Log** and pick the transient analysis, `.tran`.
+2. Set **Step** to `0.01n` and **Stop** to `20n`.
+3. Press <kbd>F5</kbd>. The results open in the **Waveforms** tab.
+4. Press <kbd>P</kbd> for the probe tool and click the `IN` and `OUT` wires to plot them.
+
+The output goes low each time the input goes high. It follows a little late, because the transistors need
+time to charge and discharge the capacitor:
+
+![The input and output of the inverter over 20 nanoseconds. The output is the opposite of the input.](../../../assets/inverter-plot.svg)
+
+Try it: change the `capa` to `500f`, press <kbd>F5</kbd> again, and the edges of `OUT` get slower.
+
+The command line gives the same plot:
+
+```sh
+ferroschem-cli sim inverter.fsch --tran 0.01n 20n --signal "v(in)" --signal "v(out)" --plot inverter.svg
+```
+
+## Next
+
+- [Simulate with ngspice](/guides/simulation/)
+- [Read waveforms in FerroWave](/guides/ferrowave/)
+- [Set up a PDK](/guides/pdks/)
+- [All keyboard shortcuts](/reference/shortcuts/)

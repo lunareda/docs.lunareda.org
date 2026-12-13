@@ -203,6 +203,22 @@ Commands marked **edits** change the document and can be undone.
 | `sim.veriloga.compile` | Compile Verilog-A (.va) via OpenVAF to OSDI |  |
 | `sim.xspice.compile` | Compile XSPICE Code Model (.cm) |  |
 
+## Layout checks
+
+See [Check a layout](/guides/layout/).
+
+| Command | What it does | |
+| --- | --- | --- |
+| `layout.load` | Load Layout |  |
+| `layout.inspect` | Inspect Layout |  |
+| `layout.render` | Render Layout |  |
+| `layout.close` | Close Layout |  |
+| `verify.drc.klayout` | Run DRC with KLayout |  |
+| `verify.drc.magic` | Run DRC with Magic |  |
+| `verify.lvs.run` | Run LVS with Magic and Netgen |  |
+| `verify.pex.extract` | Extract Parasitics with Magic |  |
+| `verify.pex.simulate` | Simulate With and Without the Layout's Wires |  |
+
 ## AI review
 
 | Command | What it does | |

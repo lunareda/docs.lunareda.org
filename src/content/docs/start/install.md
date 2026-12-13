@@ -20,6 +20,8 @@ FerroWave, the waveform viewer, comes built into FerroSchem.
 This page gets the exact file names and the web app's address once the release is out.
 :::
 
+The web app also works on [phones and tablets](/guides/phone/).
+
 ## Install ngspice for simulation
 
 FerroSchem draws, checks and netlists schematics on its own. To **simulate** them on the desktop it

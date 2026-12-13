@@ -23,11 +23,11 @@ FerroSchem looks for a symbol in three places, in this order:
    anything with the same name further down.
 2. **PDKs and your library folders:** open-source PDKs under `$PDK_ROOT`, the folders in
    `$XSCHEM_LIBRARY_PATH`, and any folder you pass with `--lib`.
-3. **Built-in parts:** 28 basic parts that are always there, such as resistors, capacitors,
+3. **Built-in parts:** 35 basic parts that are always there, such as resistors, capacitors,
    sources, diodes, transistors, an ideal op-amp, supplies and pins.
 
 PDK libraries are read only when a symbol from them is first used, so a large PDK does not slow
-down start-up.
+down start-up. [Set up a PDK](/guides/pdks/) shows how to add one.
 
 ## xschemrc and project settings
 
