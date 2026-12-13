@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Oxide theme for the docs, matching ferroeda.org and FerroSchem's dark palette.
+   System fonts only, so the docs download no web fonts. */
+
+:root {
+  --sl-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Dark (default) */
+  --sl-color-accent-low: #4a2410;
+  --sl-color-accent: #fe8019;
+  --sl-color-accent-high: #fec38f;
+  --sl-color-white: #fbf1c7;
+  --sl-color-gray-1: #ebdbb2;
+  --sl-color-gray-2: #d5c4a1;
+  --sl-color-gray-3: #a89984;
+  --sl-color-gray-4: #7c6f64;
+  --sl-color-gray-5: #3c3836;
+  --sl-color-gray-6: #282828;
+  --sl-color-black: #1d2021;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #f9dcc0;
+  --sl-color-accent: #af3a03;
+  --sl-color-accent-high: #6b2400;
+  --sl-color-white: #1d2021;
+  --sl-color-gray-1: #282828;
+  --sl-color-gray-2: #3c3836;
+  --sl-color-gray-3: #665c54;
+  --sl-color-gray-4: #928374;
+  --sl-color-gray-5: #d5c4a1;
+  --sl-color-gray-6: #f2e5bc;
+  --sl-color-gray-7: #f9f0d0;
+  --sl-color-black: #fbf1c7;
+}
+
+.site-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Key caps in tables */
+kbd {
+  font-family: var(--sl-font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--sl-color-gray-5);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-gray-1);
+  white-space: nowrap;
+}

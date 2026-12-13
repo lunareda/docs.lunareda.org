@@ -1,0 +1,43 @@
+---
+title: FerroEDA docs
+description: How to install and use FerroSchem and FerroWave, open-source schematic capture and waveform viewing.
+template: splash
+hero:
+  tagline: Install FerroSchem, draw your first schematic, simulate it with ngspice and read the results in FerroWave.
+  actions:
+    - text: Install FerroSchem
+      link: /start/install/
+      icon: right-arrow
+    - text: Your first schematic
+      link: /start/first-schematic/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <Card title="FerroSchem" icon="pencil">
+    Schematic capture and netlisting. Opens and saves xschem `.sch` and `.sym` files, and has its
+    own text format, `.fsch` and `.fsym`, that reads well in a diff.
+  </Card>
+  <Card title="FerroWave" icon="seti:pipeline">
+    The waveform viewer. Plots operating point, DC sweeps, transient and AC results, with cursors,
+    measurements and corner overlays. In the first release it is built into FerroSchem.
+  </Card>
+  <Card title="Everything is a command" icon="seti:shell">
+    Every edit is a named command. The app, the command line, scripts and AI agents all use the
+    same commands, so anything you can click you can also script.
+  </Card>
+  <Card title="Desktop and browser" icon="laptop">
+    Runs on Windows, macOS and Linux, and as a web app that keeps working offline.
+  </Card>
+</CardGrid>
+
+## Where to go next
+
+<CardGrid>
+  <LinkCard title="Work with xschem files" href="/guides/xschem/" description="Open existing schematics, symbol libraries and PDKs." />
+  <LinkCard title="Simulate with ngspice" href="/guides/simulation/" description="Run operating point, DC, transient and AC analyses." />
+  <LinkCard title="Keyboard shortcuts" href="/reference/shortcuts/" description="Every key the canvas and the waveform viewer use." />
+  <LinkCard title="Command line" href="/reference/cli/" description="Render, netlist, check and simulate without opening the app." />
+</CardGrid>
