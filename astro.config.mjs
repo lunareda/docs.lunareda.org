@@ -15,7 +15,7 @@ export default defineConfig({
       customCss: ["./src/styles/oxide.css"],
       components: { Footer: "./src/components/Footer.astro" },
       social: [{ icon: "github", label: "FerroEDA on GitHub", href: "https://github.com/ferro-eda" }],
-      editLink: { baseUrl: "https://github.com/ferro-eda/docs/edit/main/" },
+      editLink: { baseUrl: "https://github.com/ferro-eda/docs.ferroeda.org/edit/main/" },
       lastUpdated: false,
       pagefind: true,
       sidebar: [
