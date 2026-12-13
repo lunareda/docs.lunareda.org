@@ -10,7 +10,7 @@ export default defineConfig({
     starlight({
       title: "FerroEDA docs",
       description: "How to install and use FerroSchem and FerroWave.",
-      logo: { src: "./src/assets/logo.svg", replacesTitle: false },
+      logo: { light: "./src/assets/logo-light.svg", dark: "./src/assets/logo-dark.svg", replacesTitle: false },
       favicon: "/favicon.svg",
       customCss: ["./src/styles/oxide.css"],
       components: { Footer: "./src/components/Footer.astro" },
