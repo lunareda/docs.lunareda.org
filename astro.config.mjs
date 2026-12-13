@@ -13,6 +13,7 @@ export default defineConfig({
       logo: { src: "./src/assets/logo.svg", replacesTitle: false },
       favicon: "/favicon.svg",
       customCss: ["./src/styles/oxide.css"],
+      components: { Footer: "./src/components/Footer.astro" },
       social: [{ icon: "github", label: "FerroEDA on GitHub", href: "https://github.com/ferro-eda" }],
       editLink: { baseUrl: "https://github.com/ferro-eda/docs/edit/main/" },
       lastUpdated: false,

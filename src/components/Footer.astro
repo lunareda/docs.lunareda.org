@@ -1,0 +1,23 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Starlight's own footer, with a line on how the docs are licensed under it.
+import Default from "@astrojs/starlight/components/Footer.astro";
+---
+
+<Default><slot /></Default>
+<p class="licence">
+  These docs are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the
+  code that builds them under <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a>.
+  The FerroEDA, FerroSchem and FerroWave names and logo are not covered by either licence.
+</p>
+
+<style>
+  .licence {
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+  .licence a {
+    color: inherit;
+  }
+</style>

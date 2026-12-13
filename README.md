@@ -40,3 +40,13 @@ option, check it in the ferroschem source first:
 - [ ] Add the YouTube links to `start/tutorials.md`.
 - [ ] Point `docs.ferroeda.org` at GitHub Pages (a `public/CNAME` file and a DNS record), make
       the repo public and run the deploy workflow.
+
+## Licence
+
+- **Content** (the words, code samples and pictures in `src/content/docs/`): Creative Commons
+  Attribution 4.0 International (CC BY 4.0), in [`LICENSE-CONTENT`](LICENSE-CONTENT). Credit
+  "FerroEDA" and link to docs.ferroeda.org when you reuse it.
+- **Code** (configuration, components, styles and scripts that build the site): GPL-3.0-or-later,
+  in [`LICENSE`](LICENSE).
+- The FerroEDA, FerroSchem and FerroWave names and the logo are covered by neither licence; they
+  follow the FerroEDA brand and trademark policy.
