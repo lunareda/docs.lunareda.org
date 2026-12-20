@@ -1,6 +1,6 @@
 ---
 title: File formats
-description: FerroSchem's own .fsch and .fsym files, and the xschem files it reads and writes.
+description: FerroSchem's own .fsch and .fsym files, the xschem files it reads and writes, and the other files it works with.
 ---
 
 | Extension | What it holds | Written by |
@@ -9,10 +9,26 @@ description: FerroSchem's own .fsch and .fsym files, and the xschem files it rea
 | `.fsym` | A symbol in FerroSchem's own format | FerroSchem |
 | `.sch` | An xschem schematic | FerroSchem and xschem |
 | `.sym` | An xschem symbol | FerroSchem and xschem |
-| `ferroschem.toml` | Project settings | You, or FerroSchem from an `xschemrc` |
+| `ferroschem.toml` or `ferroschem.yaml` | [Workspace](/guides/workspaces/) and project settings | You, or FerroSchem from an `xschemrc` |
+| `ferroschem.local.toml` or `.yaml` | Workspace settings for one computer only | You, or FerroSchem |
+| `xschemrc` | xschem project settings | xschem; FerroSchem reads it |
 
 Both formats hold the same design, so you can convert either way without losing anything. See
 [Convert between formats](/guides/xschem/#convert-between-formats).
+
+FerroSchem also reads and writes these files from other tools:
+
+| Extension | What it holds | FerroSchem |
+| --- | --- | --- |
+| `.spice`, `.cir`, `.lib` | SPICE netlists and model files | Writes netlists; imports [model files](/guides/models/) |
+| `.v`, `.sv`, `.vh` | Verilog | Writes netlists; edits, checks and simulates sources |
+| `.vhd`, `.vhdl` | VHDL | Writes netlists; edits, checks and simulates sources |
+| `.va` | Verilog-A models | Compiles them with OpenVAF |
+| `.raw` | ngspice results | Reads and writes |
+| `.vcd`, `.fst` | Digital waveforms from Verilog and VHDL simulators | Reads |
+| `.gds`, `.gds.gz` | GDSII layouts | Reads; checks `.gds` |
+| `.mag` | Magic layouts | Reads and checks (desktop) |
+| `.lyp` | KLayout layer properties | Reads |
 
 ## `.fsch` and `.fsym`
 

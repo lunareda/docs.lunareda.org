@@ -1,16 +1,17 @@
 ---
 title: Command line
-description: The ferroschem-cli tool renders, netlists, checks, converts and simulates schematics without opening the app.
+description: The ferroschem-cli tool renders, netlists, checks, converts and simulates schematics, runs layout checks and digital simulations, and manages workspaces without opening the app.
 ---
 
 `ferroschem-cli` does everything the app does, without a window. Use it in scripts, in continuous
-integration, or to let an agent drive FerroSchem.
+integration, or to let an agent drive FerroSchem. It comes with every download; see the install
+page for your system to put it on your `PATH`.
 
 ```sh
-ferroschem-cli --help
+ferroschem-cli help
 ```
 
-Options that most commands share:
+Options that most design commands share:
 
 | Option | What it does |
 | --- | --- |
@@ -21,7 +22,16 @@ Options that most commands share:
 | `--no-rcfile` | Ignore any `xschemrc`. |
 | `--json` | Print the result as JSON instead of text. |
 
-## render
+Two options work with every command:
+
+| Option | What it does |
+| --- | --- |
+| `--workspace <dir>` | Use this [workspace](/guides/workspaces/) instead of the one found from the input file. |
+| `--tool <name>=<path>` | Use this program or folder for one run, such as `--tool ngspice=/opt/ngspice/bin/ngspice`. See [Toolchains](/toolchains/#how-ferroschem-finds-a-tool) for the names. |
+
+## Design commands
+
+### render
 
 Draw a schematic or symbol to an SVG or PNG file.
 
@@ -30,9 +40,10 @@ ferroschem-cli render amp.sch -o amp.svg
 ferroschem-cli render amp.sch -o amp.png --palette paper --width 1600 --grid
 ```
 
-`--palette` picks the colours: `dark_ic`, `light_cad` or `paper`.
+`--palette` picks the colours: `dark_ic`, `light_cad` or `paper`. `--width`, `--height` and
+`--padding` set the size; `--format svg|png` overrides the file extension.
 
-## netlist
+### netlist
 
 Write a SPICE, Verilog or VHDL netlist.
 
@@ -47,11 +58,16 @@ ferroschem-cli netlist counter.sch --format verilog -o counter.v
 | `--format spice\|verilog\|vhdl` | The netlist language. SPICE is the default. |
 | `--flat` | Write one flat netlist with no subcircuits. |
 | `--top-is-subckt` | Wrap the top sheet in a subcircuit. |
+| `--uppercase-subckt` | Write subcircuit names in upper case. |
+| `--no-spiceprefix` | Leave out the parts' `spiceprefix`. |
 | `--lvs-netlist` | Write a netlist meant for layout-versus-schematic checks. |
+| `--lvs-ignore` | Apply the parts' `lvs_ignore` properties. |
+| `--verilog-1995` / `--verilog-2001` | The Verilog dialect. |
+| `--bitblast` | Write each bit of a bus as its own signal (Verilog). |
 | `--split-files` | Write each module to a file of its own (Verilog and VHDL). |
 | `--strict` | Stop on problems instead of warning. |
 
-## erc
+### erc
 
 Run the electrical rules check: shorted nets, inputs that nothing drives, and nets with more than
 one driver.
@@ -63,7 +79,7 @@ ferroschem-cli erc amp.sch --hierarchy
 `--hierarchy` checks every sheet below the top one too, and `--check-grid <step>` reports anything
 off the grid. With `--strict`, warnings fail the check as well.
 
-## export
+### export
 
 Convert between FerroSchem's own format and xschem's.
 
@@ -72,7 +88,7 @@ ferroschem-cli export amp.sch -o amp.fsch --format native
 ferroschem-cli export amp.fsch -o amp.sch --format xschem
 ```
 
-## make-symbol
+### make-symbol
 
 Make a symbol for a schematic from its pins, so you can use it as a subcircuit.
 
@@ -81,9 +97,23 @@ ferroschem-cli make-symbol opamp.sch -o opamp.sym
 ```
 
 `--layout classic` puts inputs on the left and outputs on the right; `--layout power-tb` also puts
-supply pins on the top and bottom.
+supply pins on the top and bottom. `--width` and `--spacing` set the size, and
+`--no-preserve-props` leaves out the schematic's properties.
 
-## exec
+### lib
+
+List, search and look at the parts in your symbol libraries.
+
+```sh
+ferroschem-cli lib list --lib ~/pdk/symbols
+ferroschem-cli lib search nmos --kind pdk
+ferroschem-cli lib inspect devices/res.sym --png res.png
+```
+
+`--kind` is one of `project`, `pdk`, `user` and `builtin`; `--library`, `--category` and
+`--limit` narrow the list.
+
+### exec
 
 Run any [command](/reference/commands/) on a file, then save, render or netlist the result.
 
@@ -93,9 +123,11 @@ ferroschem-cli exec --new --batch edits.json -o new.fsch --render new.svg
 ```
 
 `--batch <file>` runs a list of commands from a JSON file as one undo step, and `--batch -` reads
-it from standard input.
+it from standard input. `--netlist <out>` writes a netlist of the result.
 
-## sim
+## Simulation
+
+### sim
 
 Simulate a schematic with ngspice, or open results from a `.raw` file.
 
@@ -109,21 +141,84 @@ ferroschem-cli sim --raw amp.raw --signal "v(out)" --plot bode.svg
 
 | Option | What it does |
 | --- | --- |
-| `--op` | Operating point |
+| `--op` | Operating point; `--op-summary` prints it as a table |
 | `--tran <step> <stop> [start]` | Transient |
 | `--ac <dec\|oct\|lin> <points> <f0> <f1>` | AC sweep |
 | `--dc <source> <start> <stop> <step>` | DC sweep |
 | `--corner <name[:temp[:section]]>` | Add a corner. Repeat it for more. |
-| `--signal <name>` | A signal to plot or print. Repeat it for more. |
+| `--spiceinit <path>` | Use this ngspice start-up file, such as a PDK's. |
+| `--signal <name>` | A signal to plot or print. Repeat it for more, or give a list with `--signals a,b`. |
 | `--measure <signal>` | Report measurements of a signal, such as its minimum, maximum, rise time, overshoot and settling. Repeat it for more signals. |
 | `--plot <file.svg\|png>` | Save a plot of the signals. |
 | `--raw-out <file>` | Keep ngspice's raw results. |
 | `--deck-out <file>` | Keep the netlist that was simulated. |
 | `--overlay-raw <file>` | Draw another run's results on the same plot. |
+| `--max-points <N>` | Most points per signal to read from a large `.raw` file. |
 | `--no-currents` | Save node voltages only, which makes large runs smaller. |
 | `--timeout <secs>` | Stop a run that takes too long. |
 
-## layout
+### hdl
+
+Work with Verilog and VHDL. See [Verilog and VHDL](/guides/digital/).
+
+```sh
+ferroschem-cli hdl sources
+ferroschem-cli hdl lint counter.v
+ferroschem-cli hdl sim tb_counter.v counter.v --dump fst --end 1e-6
+ferroschem-cli hdl symbol --module counter counter.v --out counter.fsym
+```
+
+| Subcommand | What it does |
+| --- | --- |
+| `sources` | List the project's Verilog and VHDL files |
+| `lint` | Compile the sources and list the problems |
+| `sim` | Run a testbench and write its waveform |
+| `symbol` | Make a schematic symbol from a module's ports |
+
+| Option | What it does |
+| --- | --- |
+| `--simulator icarus\|verilator\|ghdl` | The simulator. Icarus Verilog is the default for Verilog. |
+| `--top <name>` | The top module or entity. |
+| `--source <pattern>`, `--include <dir>`, `--define <name=value>` | Sources, include folders and defines. |
+| `--standard 2001\|2005\|2012` | The Verilog standard. |
+| `--vhdl-standard 93\|02\|08` | The VHDL standard. |
+| `--dump fst\|vcd` | The waveform format. |
+| `--end <secs>` | How long to run. |
+| `--schematic <file.sch>` | Compile the schematic's Verilog and VHDL blocks with the sources. |
+| `--trusted` | Allow code that runs programs or reaches outside the project. |
+| `--log <file>` | Keep the simulator's own log. |
+
+### sim-bridge
+
+Lets the web app run simulations on your own computer, with your installed ngspice, OpenVAF,
+Verilog and VHDL simulators and PDKs, instead of the copy of ngspice inside the browser. It listens
+only on your own machine, on port 17410 by default, answers only the FerroSchem web app, and needs
+a token. Without `--token` it makes one and prints it.
+
+```sh
+ferroschem-cli sim-bridge
+ferroschem-cli sim-bridge --token <token> --port 17410
+```
+
+Then pick **Local Bridge (sim-bridge)** in the web app's **Preferences > Simulation** and enter the
+token.
+
+| Option | What it does |
+| --- | --- |
+| `--port <N>` | The port to listen on. |
+| `--token <tok>` | The token the web app must send. |
+| `--allow-origin <origin>` | Also answer this web address, such as your own copy of the web app. |
+| `--sandbox-includes <dir>` | A folder that netlists may include files from. Repeat it for more. |
+| `--ngspice <bin>`, `--openvaf <bin>` | The programs to run. |
+| `--osdi-cache <dir>` | Where compiled Verilog-A models are kept. |
+| `--trust-hdl` | Allow Verilog and VHDL code that runs programs or reaches outside the run. |
+| `--timeout <secs>` | Stop a run that takes too long. |
+
+## Layout checks
+
+[Check a layout](/guides/layout/) explains each check.
+
+### layout
 
 Look at a GDSII or Magic layout without opening a layout tool.
 
@@ -132,9 +227,17 @@ ferroschem-cli layout inspect inv.gds --pdk sky130A --cells
 ferroschem-cli layout render inv.gds --pdk sky130A -o inv.png
 ```
 
-## drc, lvs and pex
+| Option | What it does |
+| --- | --- |
+| `--cell <name>` | The cell to look at. |
+| `--cells` | For `inspect`, list every cell in the file. |
+| `--layer-properties <file.lyp>` | For `inspect`, use these layer names and colours. |
+| `-o <out.png\|out.svg>` | For `render`, the picture to write. |
+| `--view <x0,y0,x1,y1>` | For `render`, the area to draw. |
+| `--layer <name>` | For `render`, draw only this layer. Repeat it for more. |
+| `--width N`, `--height N` | For `render`, the picture's size. |
 
-Check a layout with KLayout, Magic and Netgen. [Check a layout](/guides/layout/) explains each one.
+### drc, lvs and pex
 
 ```sh
 ferroschem-cli drc inv.gds --pdk sky130A
@@ -142,39 +245,92 @@ ferroschem-cli lvs inv.gds inv.sch --pdk sky130A
 ferroschem-cli pex inv.gds --pdk sky130A -o inv_pex.spice
 ```
 
+Options for all three:
+
 | Option | What it does |
 | --- | --- |
 | `--pdk <name>` | The PDK to use, such as `sky130A`. The default is the `PDK` variable. |
 | `--pdk-root <dir>` | The folder that holds your PDKs. The default is `PDK_ROOT`. |
 | `--cell <name>` | The layout cell to check. |
-| `--tool klayout\|magic` | The tool for `drc`. |
-| `--render <file.svg\|png>` | Draw the layout with the `drc` violations marked. |
-| `--black-box <cell>` | For `lvs`, compare this cell by its pins only. |
-| `--resistance` | For `pex`, extract the wires' resistance as well as capacitance. |
-| `--testbench <file>` | For `pex`, simulate this testbench with and without the layout's wires. |
 | `--timeout <secs>` | Stop a tool that takes too long. |
 | `--log <file>` | Keep the tool's own log. |
+| `--json` | Print the full report as JSON. |
 
-## lib
+`drc <file.gds|file.mag>`:
 
-List, search and look at the parts in your symbol libraries.
+| Option | What it does |
+| --- | --- |
+| `--tool klayout\|magic` | The tool. KLayout for `.gds` and Magic for `.mag` by default. |
+| `--deck <file>` | A KLayout rule deck instead of the PDK's. |
+| `--deck-option <name=value>` | A setting for the KLayout deck. Repeat it for more. |
+| `--max-markers <N>` | Most violations to list. |
+| `--render <file.svg\|png>` | Draw the layout with the violations marked. |
 
-```sh
-ferroschem-cli lib list --lib ~/pdk/symbols
-ferroschem-cli lib search nmos --kind pdk
-ferroschem-cli lib inspect devices/res.sym --png res.png
-```
+`lvs <file.gds|file.mag> <design.sch|netlist.spice>`:
 
-## mcp
+| Option | What it does |
+| --- | --- |
+| `--tool netgen\|klayout` | Magic and Netgen (the default), or the PDK's KLayout LVS deck. |
+| `--schematic-cell <name>` | The schematic's cell, when its name differs from the layout's. |
+| `--include <file.spice>` | More SPICE files with subcircuits the schematic uses. Repeat it for more. |
+| `--black-box <cell>` | Compare this cell by its pins only. Repeat it for more. |
+| `--deck-option <name=value>` | A setting for the KLayout deck. |
+| `--max-differences <N>` | Most differences to list. |
+| `--layout-netlist <out.spice>` | Keep the netlist found in the layout. |
+| `--lib <dir>`, `--rcfile <file>` | Libraries and `xschemrc` for the schematic. |
+
+`pex <file.gds|file.mag>`:
+
+| Option | What it does |
+| --- | --- |
+| `-o <out.spice>` | Write the netlist with the layout's wires. |
+| `--resistance` | Extract the wires' resistance as well as capacitance. |
+| `--testbench <tb.sch\|tb.spice>` | Simulate this testbench with and without the layout's wires. |
+| `--tran <step,stop>` | The transient run for the testbench. |
+| `--signals <a,b,...>` | The signals to compare. |
+| `--plot <out.png\|out.svg>` | Plot both runs. |
+| `--port <layout=schematic>` | Match a layout pin to a testbench net with another name. Repeat it for more. |
+
+All three exit with 0 for a clean result, 2 for violations or a mismatch, and 1 when the check did
+not finish.
+
+## Workspaces
+
+See [Workspaces](/guides/workspaces/).
+
+| Command | What it does |
+| --- | --- |
+| `new <dir> [--name <name>] [--pdk <name>]` | Make a new workspace folder. `--yaml` writes YAML; `--no-git`, `--no-ci` and `--no-hooks` leave those parts out. |
+| `init [<dir>]` | Add a workspace file to an existing folder. |
+| `check` | Check the workspace's files and settings. Non-zero exit on errors. |
+| `doctor [--fix [--yes]]` | Check this computer: tools, versions, and whether mixed analog and digital runs work. `--fix` offers safe fixes. |
+| `tools [--versions]` | List the tool paths in use and where each came from. |
+| `config list\|get\|set\|unset` | Read and change workspace settings. `--local` uses the local file. |
+| `pdk use <name> [--corner <corner>] [--root <dir>]` | Set the workspace's PDK. |
+| `lib add <dir>` | Add a symbol library folder. |
+| `list` | List the testbenches, corners and members. |
+| `test [<testbench>]... [--corner <name>]` | Simulate testbenches and check their limits. Non-zero exit when one fails. |
+| `clean [--dry-run] [--hdl-cache]` | Remove generated output. |
+| `lock [--check]` | Record the tool versions, or compare against the record. |
+| `watch [check\|test]` | Run `check` or `test` again when a file changes. |
+| `completions <bash\|zsh\|fish>` | Print a shell completion script. |
+
+## Agents and other programs
+
+### mcp
 
 Run FerroSchem as an MCP server for an AI agent. See [Use your own AI agent](/guides/agents/).
 
 ```sh
 ferroschem-cli mcp --open amp.fsch
 ferroschem-cli mcp --connect
+ferroschem-cli mcp --connect --assistant
 ```
 
-## rpc and connect
+`--connect` works on the schematic open in the desktop app. `--assistant` holds the agent to the
+same limits as the built-in assistant.
+
+### rpc and connect
 
 `rpc` runs a FerroSchem session that reads JSON-RPC commands from standard input, for your own
 tools. `connect` sends one command to the desktop app that is already running.
@@ -183,15 +339,3 @@ tools. `connect` sends one command to the desktop app that is already running.
 ferroschem-cli connect --ping
 ferroschem-cli connect net.list
 ```
-
-## sim-bridge
-
-Lets the web app run simulations on your own computer, with your installed ngspice, OpenVAF and
-PDKs, instead of the copy of ngspice inside the browser. It listens only on your own machine and
-needs a token.
-
-```sh
-ferroschem-cli sim-bridge --token <token>
-```
-
-Then pick **Local bridge** in the web app's Preferences.

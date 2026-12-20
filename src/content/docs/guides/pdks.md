@@ -1,6 +1,6 @@
 ---
 title: Set up a PDK
-description: Use the open-source SKY130, GF180MCU and IHP SG13G2 PDKs in FerroSchem.
+description: Use the open-source SKY130, GF180MCU and IHP SG13G2 PDKs in FerroSchem, or the SkyWater 130 nm core pack it downloads for you.
 ---
 
 A PDK, or process design kit, holds the symbols, device models and rules of a chip factory's
@@ -17,11 +17,28 @@ process. FerroSchem uses the xschem files inside the PDK, so there is nothing to
 The example schematics that come with these three PDKs are part of FerroSchem's netlist tests. Other
 PDKs with xschem symbols may work too.
 
-SKY130 and GF180MCU need to be installed in the form
-[open_pdks](http://opencircuitdesign.com/open_pdks/) makes, which adds the xschem files.
-[Ciel](https://github.com/fossi-foundation/ciel) downloads ready-made versions.
+There are two ways to get one:
 
-## Tell FerroSchem where it is
+- **The SkyWater 130 nm core pack**, downloaded from inside FerroSchem. Quick, small, and enough for
+  analog schematics and simulation with SKY130.
+- **A full PDK**, downloaded with ciel. Needed for GF180MCU and IHP, for SKY130's digital cells, and
+  for [layout checks](/guides/layout/). See [PDKs with ciel](/toolchains/pdks/).
+
+## The SkyWater 130 nm core pack
+
+The core pack holds SKY130's own `sky130_fd_pr` symbols, its ngspice device models and its
+`xschemrc`, about 12 MB, under the Apache-2.0 licence. It leaves out the large standard-cell and
+memory libraries.
+
+1. Open **Home > Libraries**.
+2. Under **Optional PDK Packs**, click **Install** on **SkyWater 130A Analog Core Pack**.
+3. When it is installed, its parts show up in the component picker (<kbd>A</kbd>).
+
+It works in the desktop app and in the web app, where it is kept in the browser's storage and
+works offline. **Remove** takes it out again. A full `sky130A` PDK found on your computer comes
+before the pack.
+
+## Use a full PDK
 
 Set two variables before you start FerroSchem: the folder that holds your PDKs, and the one to use.
 
@@ -30,6 +47,10 @@ export PDK_ROOT=~/pdks
 export PDK=sky130A
 ```
 
+FerroSchem also finds PDKs in `~/.ciel`, where ciel puts them by default. You can set the folder in
+**Preferences > Tools > PDK root folder** instead, or per project in a
+[workspace](/guides/workspaces/). **Home > Libraries** lists the PDKs and libraries found.
+
 The PDK's symbols then show up in the component picker, under <kbd>A</kbd>. Check from the command
 line with:
 
@@ -37,8 +58,8 @@ line with:
 ferroschem-cli lib search nfet_01v8
 ```
 
-That finds a SKY130 transistor. For GF180MCU search for `nfet_03v3`, and for IHP `sg13_lv_nmos`. If the
-total is 0, check the two variables.
+That finds a SKY130 transistor. For GF180MCU search for `nfet_03v3`, and for IHP `sg13_lv_nmos`. If
+nothing is found, check the two variables.
 
 :::caution
 Change `PDK` when you change PDKs. The IHP and GF180MCU start-up files read it, and stop with an error
@@ -70,9 +91,19 @@ library for the ones yours has.
 If the PDK has an ngspice start-up file, pass it with `--spiceinit <path>`.
 
 :::note
-The IHP transistor models are written in Verilog-A. ngspice needs them compiled with OpenVAF first; the
-IHP PDK's own instructions show how.
+The IHP transistor models are written in Verilog-A. ngspice needs them compiled with
+[OpenVAF](/toolchains/verilog-a/) first; the IHP PDK's own instructions show how.
 :::
+
+## Large PDK symbols
+
+Some PDK helper symbols, such as SKY130's corner block, are large and have no pins. **View >
+Compact Helper Blocks** draws them as small badges. Only the drawing changes; the files and the
+netlist keep the real symbol.
+
+Long parameter labels on PDK transistors can be hidden too: **View > Parameter Labels** for the
+whole sheet, or one label at a time: right-click it and choose **Hide This Label**. The Inspector
+has **Hide Params** for one part. The properties stay in the file.
 
 ## Next
 

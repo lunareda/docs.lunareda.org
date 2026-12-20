@@ -3,8 +3,10 @@ title: Use it on a phone or tablet
 description: The touch gestures and the phone layout of the FerroSchem web app.
 ---
 
-The FerroSchem web app also runs in the browser of a phone or tablet. There is nothing to install, and
-your files stay on your device. To open it like an app, use your browser's **Add to Home Screen**.
+The [FerroSchem web app](/install/web/) also runs in the browser of a phone or tablet, at
+[schem.ferroeda.org](https://schem.ferroeda.org). There is nothing to install, and your files stay on
+your device. To open it like an app, use your browser's **Add to Home Screen** or **Install app**
+option; see [Install it as an app](/install/web/#install-it-as-an-app).
 
 A tablet shows the same layout as a laptop, with bigger buttons once you touch the screen. A phone gets a
 layout of its own.
@@ -17,7 +19,8 @@ layout of its own.
 - **Selection bar:** select something and **Rotate**, **Mirror**, **Move**, **Copy**, **Delete** and
   **Properties** appear above the dock.
 - **Fit:** the round button brings the whole schematic into view.
-- **Sheets:** the Browser, the Inspector, the ERC results and Find slide in over the canvas.
+- **Sheets:** the Browser, the Inspector, the ERC results, Find and the other panels slide in over
+  the canvas.
 - **Pages:** the waveforms and the script console fill the screen. While one is open, tabs at the top switch
   between it and the schematic.
 

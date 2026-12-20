@@ -1,6 +1,6 @@
 ---
 title: Check a layout
-description: Run DRC, LVS and parasitic extraction on a GDS or Magic layout from FerroSchem.
+description: View a GDSII or Magic layout, and run DRC, LVS and parasitic extraction from the FerroSchem app or the command line.
 ---
 
 FerroSchem runs open-source layout tools for you and reads their reports. It answers three questions
@@ -10,25 +10,94 @@ about a finished layout:
 - **LVS:** is the layout the same circuit as the schematic?
 - **Extraction:** how does the circuit behave with the layout's own wires added?
 
-These checks run from the command line. FerroSchem reads GDSII (`.gds`) and Magic (`.mag`) layouts; it
-does not edit them. FerroLayout, our own layout editor, is planned.
+It also shows the layout itself, in a viewer built on FerroLayout, FerroEDA's layout viewer. The
+viewer reads GDSII (`.gds`, and gzip-compressed `.gds.gz`) and Magic (`.mag`) files; it does not
+edit them. A layout editor is planned.
+
+The checks run in the desktop app and from the command line. The web app can show a GDSII layout,
+but it cannot start the layout tools, so it runs no checks and does not open `.mag` files.
 
 ## Before you start
 
-Install the tools you need and a PDK:
+Install the tools you need and a full PDK:
 
 | Check | Tools |
 | --- | --- |
-| DRC | [KLayout](https://www.klayout.de/) or [Magic](http://opencircuitdesign.com/magic/) |
-| LVS | Magic and [Netgen](http://opencircuitdesign.com/netgen/) |
+| DRC | Magic or KLayout |
+| LVS | Magic and Netgen, or KLayout |
 | Extraction | Magic, and ngspice to simulate the result |
 
-They have to be on your `PATH`. To use another copy, set `KLAYOUT_BIN`, `MAGIC_BIN` or `NETGEN_BIN` to its
-full path.
+[Layout tools](/toolchains/layout/) shows how to install them, and [PDKs with ciel](/toolchains/pdks/)
+how to get a PDK with its rule files. The SkyWater core pack that FerroSchem downloads holds no
+rule files, so it is not enough here.
 
-Set `PDK_ROOT` as in [Set up a PDK](/guides/pdks/), and name the PDK with `--pdk` or the `PDK` variable.
+Set `PDK_ROOT` and `PDK` as in [Set up a PDK](/guides/pdks/#use-a-full-pdk), or name them in the
+check's settings.
 
-## Look at a layout
+## In the app
+
+### Open a layout
+
+- **Home > Start > FerroLayout** opens a `.gds` or `.mag` file.
+- **View > Layout** shows the **Layout** panel; its **Open Layout...** does the same.
+
+The **Layout** panel draws the layout with the PDK's layers. Along its top:
+
+- **Display mode:** **Clean** (conductors and vias, in stack order), **Routing** (metals and vias
+  only), **Devices** (wells, implants, diffusion, poly and contacts) or **PDK** (the PDK's own
+  layer colours and fills).
+- **Tools:** **Ruler** to measure, **Net** to highlight the whole net of a wire you click, and
+  **Section** to see the cut through the layer stack between two points you click.
+- **Gates** marks each transistor as N or P, with its width and length when you hover over it.
+- The **layer list** turns layers on and off, and the **cell tree** picks the cell to show.
+
+With the pointer over the layout:
+
+| Key | What it does |
+| --- | --- |
+| <kbd>F</kbd> | Fit the cell in view |
+| <kbd>+</kbd> / <kbd>-</kbd> | Zoom in and out |
+| Arrow keys | Pan |
+| <kbd>G</kbd> | Show or hide the grid |
+| <kbd>M</kbd> | Show or hide the DRC markers |
+| <kbd>R</kbd> / <kbd>N</kbd> / <kbd>X</kbd> | Ruler, Net or Section tool |
+| <kbd>K</kbd> | Clear the rulers |
+| <kbd>0</kbd> / <kbd>1</kbd> / <kbd>2</kbd> | Show the hierarchy that many levels deep |
+| <kbd>F2</kbd> | Show the whole hierarchy |
+
+### Run a check
+
+Choose **Inspect > Layout Checks (DRC, LVS)**. The **Layout Checks** panel has one page each for
+**DRC**, **LVS** and **Extraction**.
+
+1. Pick the layout under **Layout**: the one already open, or **Open...** for another.
+2. Under **Settings**, check the **Cell** (the top cell), the **PDK**, the **PDK root** and the
+   **Time limit**.
+3. On the DRC page, pick **Rules from** **Magic** or **KLayout**. On the LVS page, pick **Compare
+   with** **Magic and Netgen** or **KLayout**; LVS compares against the schematic sheet shown now.
+   On the Extraction page, tick **Wire resistance too** to extract resistance as well as
+   capacitance.
+4. Press **Run DRC**, **Run LVS** or **Extract**. **Stop** ends a run.
+
+When a tool it needs is missing, the panel says so before you run.
+
+### Read the results
+
+Each page ends in one of three states: **Passed**, **Problems found**, or **Did not finish**. A run
+that did not finish is never shown as clean: something was not checked.
+
+- **DRC:** click a violation in the list to show it on the layout.
+- **LVS:** the panel shows the device and net counts on each side; click a difference to select it
+  on the schematic.
+- **Extraction:** **Extracted netlist** shows the netlist with the layout's wires.
+  **Simulate Before and After** runs your testbench with and without them and plots both in
+  FerroWave.
+
+**Tool log** shows what the tool itself printed.
+
+## On the command line
+
+### Look at a layout
 
 ```sh
 ferroschem-cli layout inspect inv.gds --pdk sky130A
@@ -38,24 +107,27 @@ ferroschem-cli layout render inv.gds --pdk sky130A -o inv.png
 `inspect` lists the cell's size and layers, and `--cells` lists every cell in the file. `render` draws a
 cell to PNG or SVG. For a file with many cells, pick one with `--cell <name>`.
 
-## DRC
+### DRC
 
 ```sh
 ferroschem-cli drc inv.gds --pdk sky130A
 ferroschem-cli drc inv.mag --pdk sky130A --tool magic --render drc.png
 ```
 
-KLayout is the default for GDSII files. The two tools do not check exactly the same rules, so run both
-before you send a chip out. `--render` draws the layout with the violations marked.
+KLayout is the default for GDSII files and Magic for `.mag` files. The two tools do not check
+exactly the same rules, so run both before you send a chip out. `--render` draws the layout with the
+violations marked.
 
-## LVS
+### LVS
 
 ```sh
 ferroschem-cli lvs comparator.mag comparator.sch --pdk sky130A
+ferroschem-cli lvs comparator.gds comparator.sch --pdk gf180mcuD --tool klayout
 ```
 
-Magic works out the circuit from the layout, FerroSchem writes the netlist of the schematic, and Netgen
-compares the two. You can give a SPICE file in place of the schematic. A mismatch is one of these:
+With the default, Magic works out the circuit from the layout, FerroSchem writes the netlist of the
+schematic, and Netgen compares the two. `--tool klayout` runs the PDK's own KLayout LVS deck
+instead. You can give a SPICE file in place of the schematic. A mismatch is one of these:
 
 | Kind | Usual cause |
 | --- | --- |
@@ -67,7 +139,7 @@ compares the two. You can give a SPICE file in place of the schematic. A mismatc
 For parts that exist only for simulation, such as an estimated wire capacitor, set the property
 `lvs_ignore=open` to leave the part out or `lvs_ignore=short` to join its pins.
 
-## Extraction
+### Extraction
 
 ```sh
 ferroschem-cli pex ringosc.mag --pdk sky130A -o ringosc_pex.spice
@@ -79,7 +151,7 @@ The first command writes a netlist with the wires' capacitance. The second simul
 and without it and plots both. Add `--resistance` to include the wires' resistance too; the simulation
 takes longer.
 
-## Clean, not clean, or not finished
+### Clean, not clean, or not finished
 
 A tool that stops early can look like a clean result. FerroSchem reports that as its own case:
 
@@ -89,11 +161,12 @@ A tool that stops early can look like a clean result. FerroSchem reports that as
 | 2 | Violations found | A mismatch |
 | 1 | The check did not finish | The check did not finish |
 
+Every option is in the [command-line reference](/reference/cli/#drc-lvs-and-pex).
+
 ## Known limits
 
-- LVS uses Magic and Netgen. The KLayout LVS decks of the PDKs are not connected yet.
-- With recent versions of the IHP PDK, LVS can report property errors on a layout that is correct.
-- Magic does not extract every GF180MCU device, such as its n-well resistor, so a design that uses one
-  cannot match.
+- The checks read `.gds` and `.mag` files. Unpack a `.gds.gz` file to `.gds` before checking it;
+  the viewer opens it as it is. OASIS files are not supported yet.
+- Magic does not extract every GF180MCU device, such as its n-well resistor, so a design that uses
+  one cannot match through Magic and Netgen. Use `--tool klayout` for it.
 - The GF180MCU rule deck for KLayout needs KLayout 0.30 or newer.
-- OASIS files and compressed GDS files are not supported yet.

@@ -1,6 +1,6 @@
 ---
 title: FerroEDA docs
-description: How to install and use FerroSchem and FerroWave, open-source schematic capture and waveform viewing.
+description: How to install and use FerroSchem and FerroWave, open-source schematic capture, simulation and waveform viewing.
 template: splash
 hero:
   tagline: Install FerroSchem, draw your first schematic, simulate it with ngspice and read the results in FerroWave.
@@ -10,10 +10,13 @@ hero:
     alt: A CMOS inverter drawn in FerroSchem
   actions:
     - text: Install FerroSchem
-      link: /start/install/
+      link: /install/
       icon: right-arrow
     - text: Your first schematic
       link: /start/first-schematic/
+      variant: minimal
+    - text: Open the web app
+      link: https://schem.ferroeda.org
       variant: minimal
 ---
 
@@ -25,26 +28,36 @@ import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
     own text format, `.fsch` and `.fsym`, that reads well in a diff.
   </Card>
   <Card title="FerroWave" icon="seti:pipeline">
-    The waveform viewer. Plots operating point, DC sweeps, transient and AC results, with cursors,
-    measurements and corner overlays. In the first release it is built into FerroSchem.
+    The waveform viewer, built into FerroSchem. Plots operating point, DC sweeps, transient and AC
+    results and VCD and FST files, with cursors, measurements and corner overlays.
+  </Card>
+  <Card title="Analog, digital and layout" icon="setting">
+    Simulates with ngspice, runs Verilog and VHDL alongside analog circuits, and checks layouts with
+    Magic, KLayout and Netgen.
   </Card>
   <Card title="Everything is a command" icon="seti:shell">
     Every edit is a named command. The app, the command line, scripts and AI agents all use the
     same commands, so anything you can click you can also script.
   </Card>
   <Card title="Desktop and browser" icon="laptop">
-    Runs on Windows, macOS and Linux, and as a web app that keeps working offline. The web app has
+    Runs on macOS, Windows and Linux, and as a web app that keeps working offline. The web app has
     touch controls and a layout for phones.
+  </Card>
+  <Card title="Your own AI, if you want it" icon="star">
+    Bring a model service, a model on your own computer or an MCP agent, and review every edit before
+    it lands. Or switch AI off entirely.
   </Card>
 </CardGrid>
 
 ## Where to go next
 
 <CardGrid>
+  <LinkCard title="Install FerroSchem" href="/install/" description="macOS, Windows, Linux, Raspberry Pi, or the web app." />
+  <LinkCard title="Toolchains" href="/toolchains/" description="ngspice, PDKs, Verilog and VHDL simulators, OpenVAF and the layout tools." />
   <LinkCard title="Work with xschem files" href="/guides/xschem/" description="Open existing schematics and symbol libraries." />
   <LinkCard title="Set up a PDK" href="/guides/pdks/" description="Use SKY130, GF180MCU or IHP SG13G2." />
-  <LinkCard title="Simulate with ngspice" href="/guides/simulation/" description="Run operating point, DC, transient and AC analyses." />
-  <LinkCard title="Check a layout" href="/guides/layout/" description="DRC, LVS and extraction with Magic, KLayout and Netgen." />
-  <LinkCard title="Keyboard shortcuts" href="/reference/shortcuts/" description="Every key the canvas and the waveform viewer use." />
-  <LinkCard title="Command line" href="/reference/cli/" description="Render, netlist, check and simulate without opening the app." />
+  <LinkCard title="Simulate with ngspice" href="/guides/simulation/" description="Run operating point, DC, transient, AC and noise analyses." />
+  <LinkCard title="Verilog and VHDL" href="/guides/digital/" description="Digital testbenches, and digital blocks inside analog runs." />
+  <LinkCard title="Check a layout" href="/guides/layout/" description="View layouts, and run DRC, LVS and extraction with Magic, KLayout and Netgen." />
+  <LinkCard title="Command line" href="/reference/cli/" description="Render, netlist, check, simulate and verify without opening the app." />
 </CardGrid>

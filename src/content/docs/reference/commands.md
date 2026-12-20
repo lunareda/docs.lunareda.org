@@ -5,7 +5,8 @@ description: Every FerroSchem command, the same ones the app, the command line, 
 
 Everything you do in FerroSchem is a command with a name such as `sch.wire.add`. The app, the
 command line, Lua and Tcl scripts, the Python package and AI agents all run the same commands,
-so anything you can click you can also script.
+so anything you can click you can also script. This page lists all 175 commands in FerroSchem
+0.1.0.
 
 ## Run a command
 
@@ -24,7 +25,7 @@ ferroschem-cli exec inverter.fsch \
 ferroschem-cli exec --new --cmd cmd.list --json
 ```
 
-In the app, press <kbd>S</kbd> for the command palette and search by name.
+In the app, press <kbd>Ctrl</kbd>+<kbd>K</kbd> for the command palette and search by name.
 
 Commands marked **edits** change the document and can be undone.
 
@@ -65,6 +66,9 @@ Commands marked **edits** change the document and can be undone.
 | `sch.instance.rotate` | Rotate Instances | edits |
 | `sch.instance.flip` | Flip Instances | edits |
 | `sch.instance.delete` | Delete Instances | edits |
+| `sch.instance.move_label` | Move Component Label | edits |
+| `sch.instance.reset_labels` | Reset Component Label Positions | edits |
+| `sch.instance.set_label_visibility` | Show/Hide Component Labels | edits |
 | `sch.prop.set` | Set Property | edits |
 | `sch.prop.remove` | Remove Property | edits |
 
@@ -79,6 +83,8 @@ Commands marked **edits** change the document and can be undone.
 | `sel.box` | Select By Box |  |
 
 ## Edit and history
+
+See [Undo history and recovery](/guides/history/).
 
 | Command | What it does | |
 | --- | --- | --- |
@@ -95,6 +101,13 @@ Commands marked **edits** change the document and can be undone.
 | `edit.redo` | Redo | edits |
 | `edit.history.list` | List History Snapshots |  |
 | `edit.history.goto` | Jump To History Snapshot | edits |
+| `edit.history.diff` | Diff History Snapshots |  |
+| `edit.history.bookmark` | Bookmark History Snapshot |  |
+| `edit.history.restore` | Restore History Snapshot as New Edit | edits |
+| `edit.history.restore_branch` | Recover Overwritten History Branch | edits |
+| `edit.history.export` | Export History For Keeping |  |
+| `edit.history.import` | Import Kept History |  |
+| `edit.history.clear` | Clear History |  |
 
 ## Drawing shapes and text
 
@@ -156,6 +169,7 @@ Commands marked **edits** change the document and can be undone.
 | `net.highlight.remove` | Unhighlight Net |  |
 | `net.highlight.clear` | Clear Net Highlights |  |
 | `net.highlight.list` | List Highlighted Nets |  |
+| `net.highlight.boundary` | Highlight Analog and Digital Boundary Nets |  |
 
 ## Checks
 
@@ -171,13 +185,16 @@ Commands marked **edits** change the document and can be undone.
 | `netlist.verilog` | Generate Verilog Netlist |  |
 | `netlist.vhdl` | Generate VHDL Netlist |  |
 
-## Rendering
+## Rendering and view
 
 | Command | What it does | |
 | --- | --- | --- |
 | `view.render` | Render SVG / PNG |  |
+| `view.compact_helpers` | Compact Helper Blocks |  |
 
 ## Simulation
+
+See [Simulate with ngspice](/guides/simulation/).
 
 | Command | What it does | |
 | --- | --- | --- |
@@ -186,6 +203,7 @@ Commands marked **edits** change the document and can be undone.
 | `sim.prepare` | Prepare SPICE Simulation Deck |  |
 | `sim.run` | Run SPICE Simulation |  |
 | `sim.load_raw` | Load Simulation .raw Data |  |
+| `wave.load` | Load Waveform File (.raw, .vcd, .fst) |  |
 | `sim.clear` | Clear Simulation Results |  |
 | `sim.corners.list` | List Simulation Corners |  |
 | `sim.corners.set` | Set Simulation Corners |  |
@@ -203,6 +221,41 @@ Commands marked **edits** change the document and can be undone.
 | `sim.veriloga.compile` | Compile Verilog-A (.va) via OpenVAF to OSDI |  |
 | `sim.xspice.compile` | Compile XSPICE Code Model (.cm) |  |
 
+## Models
+
+See [External component models](/guides/models/).
+
+| Command | What it does | |
+| --- | --- | --- |
+| `model.inspect` | Inspect External SPICE Model File |  |
+| `model.convert` | Convert External SPICE Model for ngspice |  |
+| `model.validate` | Test External SPICE Model in a Small Circuit |  |
+| `model.validate.judge` | Judge a Model Test Circuit Run |  |
+| `model.import` | Import External SPICE Model as Symbols |  |
+| `model.list` | List Imported External Models |  |
+| `model.remove` | Remove Imported External Models |  |
+| `model.fetch.request` | Ask to Download a Model File |  |
+| `model.fetch.list` | List Model Downloads |  |
+| `model.fetch.status` | Show a Model Download |  |
+| `model.fetch.approve` | Allow a Model Download |  |
+| `model.fetch.reject` | Refuse a Model Download |  |
+| `model.sources.list` | List Model Download Sites |  |
+| `model.sources.set` | Set Model Download Sites |  |
+
+## Verilog and VHDL
+
+See [Verilog and VHDL](/guides/digital/).
+
+| Command | What it does | |
+| --- | --- | --- |
+| `hdl.sources.list` | List Verilog and VHDL Sources |  |
+| `hdl.inspect` | Show a Module's Ports and Parameters |  |
+| `hdl.lint` | Check HDL Sources |  |
+| `hdl.sim.prepare` | Prepare a Digital Simulation |  |
+| `hdl.sim.run` | Run a Digital Simulation |  |
+| `hdl.symbol.generate` | Make a Symbol from a Module |  |
+| `hdl.sim.status` | Show Digital Simulators |  |
+
 ## Layout checks
 
 See [Check a layout](/guides/layout/).
@@ -215,11 +268,14 @@ See [Check a layout](/guides/layout/).
 | `layout.close` | Close Layout |  |
 | `verify.drc.klayout` | Run DRC with KLayout |  |
 | `verify.drc.magic` | Run DRC with Magic |  |
-| `verify.lvs.run` | Run LVS with Magic and Netgen |  |
+| `verify.lvs.run` | Run LVS |  |
 | `verify.pex.extract` | Extract Parasitics with Magic |  |
 | `verify.pex.simulate` | Simulate With and Without the Layout's Wires |  |
+| `verify.pex.decks` | Testbench With and Without the Extracted Wires |  |
 
 ## AI review
+
+See [Use your own AI agent](/guides/agents/).
 
 | Command | What it does | |
 | --- | --- | --- |
@@ -229,6 +285,20 @@ See [Check a layout](/guides/layout/).
 | `ai.proposal.list` | List Staged AI Proposals |  |
 | `ai.proposal.approve` | Approve Staged AI Proposal | edits |
 | `ai.proposal.reject` | Reject Staged AI Proposal |  |
+
+## Workspaces and tools
+
+See [Workspaces](/guides/workspaces/) and [Toolchains](/toolchains/).
+
+| Command | What it does | |
+| --- | --- | --- |
+| `workspace.info` | Workspace Information |  |
+| `workspace.load` | Load Workspace from Files |  |
+| `workspace.close` | Close Workspace |  |
+| `workspace.trust_tools` | Trust Workspace Tool Paths |  |
+| `workspace.settings` | Workspace Settings |  |
+| `workspace.check` | Check Workspace |  |
+| `tools.status` | Tool Paths in Use |  |
 
 ## Project settings
 
@@ -244,6 +314,20 @@ See [Check a layout](/guides/layout/).
 | Command | What it does | |
 | --- | --- | --- |
 | `script.eval` | Evaluate Script (Lua / Tcl) | edits |
+
+## Updates
+
+See [Updates](/install/updates/).
+
+| Command | What it does | |
+| --- | --- | --- |
+| `app.update.check` | Check for Updates |  |
+| `app.update.status` | Update Status |  |
+| `app.update.download` | Download Update |  |
+| `app.update.cancel` | Cancel Update Download |  |
+| `app.update.install` | Install Update and Restart |  |
+| `app.update.skip` | Skip This Update |  |
+| `app.update.auto_check` | Check for Updates Automatically |  |
 
 ## App window
 

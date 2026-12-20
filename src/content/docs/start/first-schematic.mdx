@@ -14,21 +14,27 @@ so the output is high when the input is low.
 <Image class="for-dark" src={dark} alt="The finished inverter: a PMOS above an NMOS, with the supply and input sources on the left and the load on the right." />
 <Image class="for-light" src={light} alt="The finished inverter: a PMOS above an NMOS, with the supply and input sources on the left and the load on the right." />
 
-You only need FerroSchem and [ngspice](/start/install/#install-ngspice-for-simulation). On macOS, use
-<kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
+You only need FerroSchem and [ngspice](/toolchains/ngspice/); the [web app](/install/web/) has
+ngspice built in. On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
 
 To skip the drawing, download the finished [inverter.fsch](/examples/inverter.fsch) and go to
 [Check it](#5-check-it).
 
 ## 1. Start a schematic
 
-Press <kbd>Ctrl</kbd>+<kbd>N</kbd> for a new tab. The canvas opens with a grid; press <kbd>G</kbd>
-to hide or show it.
+Press <kbd>Ctrl</kbd>+<kbd>N</kbd> for a new tab, or choose **New Schematic** on **Home > Start**.
+The canvas opens with a grid; press <kbd>Shift</kbd>+<kbd>G</kbd> to hide or show it.
 
 ## 2. Place the parts
 
 Press <kbd>A</kbd> to open the component picker, search for a part by name, and click on the canvas to
-place it. Press <kbd>R</kbd> to rotate a part, or <kbd>X</kbd> and <kbd>Y</kbd> to flip it.
+place it. While a part follows the pointer, press <kbd>Space</kbd> to rotate it, or <kbd>X</kbd> and
+<kbd>Y</kbd> to flip it. To rotate a part already placed, select it and press
+<kbd>Shift</kbd>+<kbd>R</kbd>.
+
+Common parts have a key of their own: <kbd>V</kbd> places a voltage source, <kbd>C</kbd> a capacitor,
+<kbd>G</kbd> a ground, <kbd>Shift</kbd>+<kbd>V</kbd> a supply, <kbd>Shift</kbd>+<kbd>N</kbd> an NMOS
+and <kbd>Shift</kbd>+<kbd>P</kbd> a PMOS. See [all the keys](/reference/shortcuts/#place-a-part-with-one-key).
 
 | Part | How many | What it is for |
 | --- | --- | --- |
@@ -92,8 +98,8 @@ to save an xschem file.
 
 ## 7. Simulate it
 
-1. Choose **Simulate → Setup & Log** and pick the transient analysis, `.tran`.
-2. Set **Step** to `0.01n` and **Stop** to `20n`.
+1. Choose **Simulate → Setup & Log**, and under **Mode** pick the transient analysis, `.tran`.
+2. Set **Step** to `0.01n` and **Stop** to `20n`, then **Apply**.
 3. Press <kbd>F5</kbd>. The results open in the **Waveforms** tab.
 4. Press <kbd>P</kbd> for the probe tool and click the `IN` and `OUT` wires to plot them.
 

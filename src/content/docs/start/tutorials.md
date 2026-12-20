@@ -1,16 +1,31 @@
 ---
-title: Video tutorials
-description: Short videos that walk through FerroSchem and FerroWave.
+title: Tutorials and examples
+description: Walk-throughs and example designs for learning FerroSchem, from a first inverter to a SKY130 buck converter.
 ---
 
-Video tutorials start with the first release on 29 December 2026. This page will list them in
-order, from installing FerroSchem to simulating a full design.
+## Start here
 
-Planned topics:
+- [Your first schematic](/start/first-schematic/): draw a CMOS inverter, check it, simulate it and
+  read the result.
 
-1. Install FerroSchem and open your first schematic.
-2. Draw an inverter: place parts, wire them and set their values.
-3. Bring in an existing xschem project and its symbol libraries.
-4. Simulate with ngspice and read the results in FerroWave.
-5. Build a hierarchy with subcircuits and symbols of your own.
-6. Let your own AI agent make an edit, and review it before it lands.
+## Examples in the app
+
+**Home > Examples** has 17 ready-made designs to open, study and change. Filter them by level,
+**Basic**, **Intermediate** or **Advanced**, and by kind: **Analog**, **IC**, **Digital**,
+**Mixed-Signal** and **Symbol**. The examples are checked with the electrical rules check and
+ngspice in FerroSchem's own tests, so the circuits among them are ready to simulate with
+<kbd>F5</kbd>.
+
+## A full design: a SKY130 buck converter
+
+The FerroSchem repository has a tutorial workspace for a synchronous buck converter in the
+SkyWater SKY130 process. It starts by characterising the transistors and works toward a
+closed-loop converter whose control blocks are digital, simulated together with the analog parts:
+[tutorial/sky130-buck-converter](https://github.com/ferro-eda/ferroschem/tree/main/tutorial/sky130-buck-converter).
+
+It needs the full `sky130A` PDK ([PDKs with ciel](/toolchains/pdks/)), ngspice and Icarus Verilog
+([Toolchains](/toolchains/)).
+
+## Videos
+
+Video walk-throughs are listed here as they are published.

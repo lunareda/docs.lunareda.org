@@ -4,8 +4,8 @@ description: Open xschem schematics and symbols, use their libraries and PDKs, a
 ---
 
 FerroSchem reads and writes xschem's `.sch` schematics and `.sym` symbols, so you can open an
-existing xschem project, edit it and hand it back. FerroSchem is a separate project and is not
-affiliated with xschem or its author.
+existing xschem project, edit it and hand it back. FerroSchem is a separate project, not
+affiliated with the xschem project.
 
 ## Open a file
 
@@ -23,8 +23,9 @@ FerroSchem looks for a symbol in three places, in this order:
    anything with the same name further down.
 2. **PDKs and your library folders:** open-source PDKs under `$PDK_ROOT`, the folders in
    `$XSCHEM_LIBRARY_PATH`, and any folder you pass with `--lib`.
-3. **Built-in parts:** 35 basic parts that are always there, such as resistors, capacitors,
-   sources, diodes, transistors, an ideal op-amp, supplies and pins.
+3. **Built-in parts:** 55 basic parts that are always there, such as resistors, capacitors,
+   sources, diodes, transistors, an ideal op-amp, behavioural blocks, digital gates, supplies and
+   pins, and 30 starter models of everyday components.
 
 PDK libraries are read only when a symbol from them is first used, so a large PDK does not slow
 down start-up. [Set up a PDK](/guides/pdks/) shows how to add one.
@@ -60,3 +61,7 @@ ferroschem-cli export amp.fsch -o amp.sch --format xschem
 
 FerroSchem's SPICE netlists are compared against xschem's own output in its test suite, for flat
 and hierarchical designs.
+
+Two xschem features are not supported yet, and FerroSchem warns when a design uses them instead of
+writing a different netlist without a word: a `bus_replacement_char` other than the default, and
+generator symbols whose script uses `@lab`.
