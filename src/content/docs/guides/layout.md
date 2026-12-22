@@ -71,6 +71,7 @@ Choose **Inspect > Layout Checks (DRC, LVS)**. The **Layout Checks** panel has o
 **DRC**, **LVS** and **Extraction**.
 
 1. Pick the layout under **Layout**: the one already open, or **Open...** for another.
+   In the desktop app you can also type a path and press <kbd>Enter</kbd>.
 2. Under **Settings**, check the **Cell** (the top cell), the **PDK**, the **PDK root** and the
    **Time limit**.
 3. On the DRC page, pick **Rules from** **Magic** or **KLayout**. On the LVS page, pick **Compare
