@@ -83,6 +83,9 @@ With the pointer over the layout:
 Choose **Inspect > Layout Checks (DRC, LVS)**. The **Layout Checks** panel has one page each for
 **DRC**, **LVS** and **Extraction**.
 
+The panel floats at first. The buttons in its header dock it at a side or at the bottom, where it
+stays beside the layout as well as beside the schematic.
+
 1. Check the layout. The panel follows what you look at: the layout in front, or the one that
    belongs to the schematic shown. **Open layout** lists every open layout, **Open...** opens
    another, and in the desktop app you can also type a path and press <kbd>Enter</kbd>.
