@@ -20,8 +20,15 @@ FerroWave also opens results that came from somewhere else:
 - ngspice `.raw` files, binary or text.
 - **VCD** and **FST** files, the value dumps that Verilog and VHDL simulators write.
 
-Open one from **Home > Start > FerroWave**, with **Simulate > Import waveforms**, or by dropping the
-file on the window. It reads large files as a stream and keeps only the signals and samples it needs
+Open them from **Home > Start > FerroWave**, with **Simulate > Open Waveform Files...**, or by
+dropping them on the window. You can pick several files at once. Each opens in a tab of its own,
+named after the file, in the same row as the schematics.
+
+To compare two results in one plot, open one and add the other with the overlay button in its
+toolbar. To probe the nets of a schematic in results you already have, show the schematic and choose
+**Simulate > Import waveforms**: the file then takes the place of that schematic's own results.
+
+FerroWave reads large files as a stream and keeps only the signals and samples it needs
 to draw, so big runs open without running out of memory.
 
 ## Move around the plot

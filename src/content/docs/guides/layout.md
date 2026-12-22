@@ -14,8 +14,8 @@ It also shows the layout itself, in a viewer built on FerroLayout, FerroEDA's la
 viewer reads GDSII (`.gds`, and gzip-compressed `.gds.gz`) and Magic (`.mag`) files; it does not
 edit them. A layout editor is planned.
 
-The checks run in the desktop app and from the command line. The web app can show a GDSII layout,
-but it cannot start the layout tools, so it runs no checks and does not open `.mag` files.
+The checks run in the desktop app and from the command line. The web app shows GDSII layouts and
+sends checks to the [Local Bridge](#in-the-web-app); it does not open `.mag` files.
 
 ## Before you start
 
@@ -38,10 +38,23 @@ check's settings.
 
 ### Open a layout
 
-- **Home > Start > FerroLayout** opens a `.gds` or `.mag` file.
-- **View > Layout** shows the **Layout** panel; its **Open Layout...** does the same.
+- **Home > Start > FerroLayout** opens `.gds` or `.mag` files. You can pick several at once.
+- Drop the files on the window. Schematics can be among them.
 
-The **Layout** panel draws the layout with the PDK's layers. Along its top:
+Each layout opens in a tab of its own, named after the file, in the same row as the schematics.
+Opening a file again goes to its tab and reads the file again, so do this after a change in Magic or
+KLayout. In the web app, which sees file names without their folders, a second file of the same name
+takes the place of the first.
+
+A layout belongs to the schematic with the same name: `inv.gds` goes with `inv.fsch`. When you go to
+the layout's tab, its schematic is the one behind it, and <kbd>Esc</kbd> goes back there. A layout
+with another name goes with the schematic that was shown when you opened it, unless that one has a
+layout already.
+
+To see layout and schematic side by side, pick another place for the layout in the switcher at the
+top of its tab.
+
+The tab draws the layout with the PDK's layers. Along its top:
 
 - **Display mode:** **Clean** (conductors and vias, in stack order), **Routing** (metals and vias
   only), **Devices** (wells, implants, diffusion, poly and contacts) or **PDK** (the PDK's own
@@ -70,17 +83,23 @@ With the pointer over the layout:
 Choose **Inspect > Layout Checks (DRC, LVS)**. The **Layout Checks** panel has one page each for
 **DRC**, **LVS** and **Extraction**.
 
-1. Pick the layout under **Layout**: the one already open, or **Open...** for another.
-   In the desktop app you can also type a path and press <kbd>Enter</kbd>.
+1. Check the layout. The panel follows what you look at: the layout in front, or the one that
+   belongs to the schematic shown. **Open layout** lists every open layout, **Open...** opens
+   another, and in the desktop app you can also type a path and press <kbd>Enter</kbd>.
 2. Under **Settings**, check the **Cell** (the top cell), the **PDK**, the **PDK root** and the
    **Time limit**.
 3. On the DRC page, pick **Rules from** **Magic** or **KLayout**. On the LVS page, pick **Compare
-   with** **Magic and Netgen** or **KLayout**; LVS compares against the schematic sheet shown now.
+   with** **Magic and Netgen** or **KLayout**. **Against** names the schematic that LVS compares
+   the layout with; pick another open schematic there if it is not the right one. When you have
+   gone down into a subcircuit, that sheet is compared.
    On the Extraction page, tick **Wire resistance too** to extract resistance as well as
    capacitance.
 4. Press **Run DRC**, **Run LVS** or **Extract**. **Stop** ends a run.
 
 When a tool it needs is missing, the panel says so before you run.
+
+Each layout keeps its own results. You can go to another schematic or layout while a check runs;
+its results wait with the layout it ran on.
 
 ### In the web app
 
@@ -101,7 +120,7 @@ that did not finish is never shown as clean: something was not checked.
 - **Extraction:** **Extracted netlist** shows the netlist with the layout's wires.
   **Simulate Before and After** runs your testbench with and without them and plots both in
   FerroWave. For this, open a test sheet that holds the symbol of the cell with its supplies and
-  signals.
+  signals, and pick the cell's layout under **Open layout**.
 
 **Tool log** shows what the tool itself printed.
 
