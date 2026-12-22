@@ -36,7 +36,7 @@ memory libraries.
 
 It works in the desktop app and in the web app, where it is kept in the browser's storage and
 works offline. **Remove** takes it out again. A full `sky130A` PDK found on your computer comes
-before the pack.
+before the pack. If your PDK folder holds other PDKs but not SKY130, the pack is used beside them.
 
 ## Use a full PDK
 
