@@ -86,7 +86,11 @@ Convert between FerroSchem's own format and xschem's.
 ```sh
 ferroschem-cli export amp.sch -o amp.fsch --format native
 ferroschem-cli export amp.fsch -o amp.sch --format xschem
+ferroschem-cli export amp.fsch -o amp_xschem --format xschem-project
 ```
+
+`xschem-project` writes the [whole design](/guides/xschem/#export-a-design-for-xschem) into a new or
+empty folder.
 
 ### make-symbol
 
@@ -190,8 +194,8 @@ ferroschem-cli hdl symbol --module counter counter.v --out counter.fsym
 
 ### sim-bridge
 
-Lets the web app run simulations on your own computer, with your installed ngspice, OpenVAF,
-Verilog and VHDL simulators and PDKs, instead of the copy of ngspice inside the browser. It listens
+Lets the web app run simulations and [layout checks](/guides/layout/) on your own computer, with your
+installed ngspice, OpenVAF, Verilog and VHDL simulators, Magic, KLayout, Netgen and PDKs, instead of the copy of ngspice inside the browser. It listens
 only on your own machine, on port 17410 by default, answers only the FerroSchem web app, and needs
 a token. Without `--token` it makes one and prints it.
 
@@ -213,6 +217,28 @@ token.
 | `--osdi-cache <dir>` | Where compiled Verilog-A models are kept. |
 | `--trust-hdl` | Allow Verilog and VHDL code that runs programs or reaches outside the run. |
 | `--timeout <secs>` | Stop a run that takes too long. |
+
+#### Use the bridge from another device
+
+The bridge listens only on its own computer. To reach it from a phone or another computer, put
+something you control in front of it:
+
+1. Run an HTTPS proxy, or a private network that offers HTTPS, on the computer of the bridge and let
+   it pass requests on to `127.0.0.1:17410`. With the open-source proxy Caddy:
+
+   ```text
+   bridge.example.org {
+     reverse_proxy 127.0.0.1:17410
+   }
+   ```
+
+2. In the web app's **Preferences > Simulation**, enter that address as **Bridge URL**, and
+   the token. The address has to start with `https://`.
+3. If you serve your own copy of the web app, start the bridge with
+   `--allow-origin https://your-address`.
+
+Whoever has the address and the token can run the tools on that computer. Use a long token, do not
+share it, prefer a private network over the open internet, and leave `--trust-hdl` off.
 
 ## Layout checks
 

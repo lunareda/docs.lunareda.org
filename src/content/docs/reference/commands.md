@@ -44,6 +44,7 @@ Commands marked **edits** change the document and can be undone.
 | `doc.netlist_block.set` | Set Document Netlist Block | edits |
 | `doc.netlist_block.remove` | Remove Document Netlist Block | edits |
 | `doc.export` | Export Document |  |
+| `doc.export_xschem` | Export Design for xschem |  |
 | `doc.grid.set` | Configure Grid & Snap |  |
 | `doc.find` | Find Across Sheet / Hierarchy |  |
 | `doc.replace` | Find & Replace Across Sheet / Hierarchy | edits |

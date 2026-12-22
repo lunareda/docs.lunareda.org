@@ -81,6 +81,14 @@ Choose **Inspect > Layout Checks (DRC, LVS)**. The **Layout Checks** panel has o
 
 When a tool it needs is missing, the panel says so before you run.
 
+### In the web app
+
+The tools cannot run inside a web page, so the web app sends the check to the
+[Local Bridge](/reference/cli/#sim-bridge) on the computer that has the tools and the PDK. Open the
+layout in the web app, then run the check as above; the results are the same as in the desktop app.
+The PDK's place and the tools are the bridge's own, so the panel does not ask for them. A layout can
+have up to 64 MB and must not be compressed.
+
 ### Read the results
 
 Each page ends in one of three states: **Passed**, **Problems found**, or **Did not finish**. A run
@@ -91,7 +99,8 @@ that did not finish is never shown as clean: something was not checked.
   on the schematic.
 - **Extraction:** **Extracted netlist** shows the netlist with the layout's wires.
   **Simulate Before and After** runs your testbench with and without them and plots both in
-  FerroWave.
+  FerroWave. For this, open a test sheet that holds the symbol of the cell with its supplies and
+  signals.
 
 **Tool log** shows what the tool itself printed.
 

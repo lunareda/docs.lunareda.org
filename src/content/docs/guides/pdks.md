@@ -27,7 +27,7 @@ There are two ways to get one:
 ## The SkyWater 130 nm core pack
 
 The core pack holds SKY130's own `sky130_fd_pr` symbols, its ngspice device models and its
-`xschemrc`, about 12 MB, under the Apache-2.0 licence. It leaves out the large standard-cell and
+`xschemrc`, about 7 MB, under the Apache-2.0 licence. It leaves out the large standard-cell and
 memory libraries.
 
 1. Open **Home > Libraries**.

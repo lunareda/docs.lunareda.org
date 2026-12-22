@@ -16,8 +16,8 @@ Nothing to download or install, and it works on computers, tablets and phones.
 
 Programs installed on your computer, such as Verilog and VHDL simulators, OpenVAF and the layout
 tools, cannot run from a web page. To use them from the web app, run the
-[Local Bridge](/reference/cli/#sim-bridge) on your computer. Layout checks need the desktop app or
-the command line.
+[Local Bridge](/reference/cli/#sim-bridge) on your computer. The bridge can also be
+[used from another device](/reference/cli/#use-the-bridge-from-another-device).
 
 ## Where your files go
 

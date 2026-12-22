@@ -45,6 +45,18 @@ On the command line:
 ferroschem-cli netlist inverter.sch --rcfile ~/designs/xschemrc -o inverter.spice
 ```
 
+## Export a design for xschem
+
+**File > Export for xschem...** writes the whole design in xschem's format: the top sheet, every
+sheet below it and every symbol they use, in one folder that xschem opens by itself. The desktop app
+asks where to put the folder and never writes over an earlier export. The web app downloads the
+folder as a zip.
+
+Open the top `.sch` file from inside that folder. Parts of a PDK stay references to the PDK's own
+xschem library, so start xschem with the PDK's `xschemrc`.
+
+**Save As** with a `.sch` name writes only the sheet shown, for use beside files you already have.
+
 ## Convert between formats
 
 The `export` command converts a file without opening the app:
@@ -55,6 +67,9 @@ ferroschem-cli export amp.sch -o amp.fsch --format native
 
 # and back
 ferroschem-cli export amp.fsch -o amp.sch --format xschem
+
+# the whole design, in a new folder
+ferroschem-cli export amp.fsch -o amp_xschem --format xschem-project
 ```
 
 ## Netlists match xschem
