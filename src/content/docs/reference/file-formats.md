@@ -30,6 +30,16 @@ FerroSchem also reads and writes these files from other tools:
 | `.mag` | Magic layouts | Reads and checks (desktop) |
 | `.lyp` | KLayout layer properties | Reads |
 
+## Open a file
+
+Choose **File > Open...**, or drop files on the window, several at once if you like. FerroSchem opens
+each one by its kind:
+
+- Schematics, symbols, layouts and waveforms open in tabs of their own.
+- Verilog and VHDL open in the [Digital Sources panel](/guides/digital/#the-digital-sources-panel).
+- SPICE model files open in the [Import Model File](/guides/models/) dialog.
+- Lua and Tcl scripts open in the Script Console. They run only when you say so.
+
 ## `.fsch` and `.fsym`
 
 FerroSchem's own files are plain text written as S-expressions: nested lists in brackets. Each

@@ -18,7 +18,7 @@ them against those numbers.
 ## Import a model file
 
 1. Choose **Edit > Import Model File...** and pick the file: a `.lib`, `.mod`, `.cir`, `.sub` or
-   similar text file, or a `.zip` that holds one.
+   similar text file, or a `.zip` that holds one. You can also drop the text file on the window.
 2. The **Import Model File** dialog shows what the file holds:
    - **Model:** the models in the file; pick one to look at.
    - **Problems:** anything that stops it from working, line by line.
@@ -57,7 +57,8 @@ dialog says so.
 
 The dialog records each file's licence: open, under its maker's own terms, or unknown. A model
 under its maker's terms is for use on your computer; keep it out of shared repositories.
-FerroSchem's workspace files keep such models out of git by default.
+The app keeps imported models with its own settings, not in your design's folder, so committing the
+design does not share them.
 
 ## Let the AI find a model
 

@@ -32,13 +32,15 @@ how to get a PDK with its rule files. The SkyWater core pack that FerroSchem dow
 rule files, so it is not enough here.
 
 Set `PDK_ROOT` and `PDK` as in [Set up a PDK](/guides/pdks/#use-a-full-pdk), or name them in the
-check's settings.
+check's settings. A check runs with the PDK that the layout is drawn for: when several PDKs are
+installed, FerroSchem finds it from the layout's own layers. If you name a PDK that does not fit the
+layout, the check stops and says so, because the wrong rules can call a bad layout clean.
 
 ## In the app
 
 ### Open a layout
 
-- **Home > Start > FerroLayout** opens `.gds` or `.mag` files. You can pick several at once.
+- **File > Open Layout...** or **Home > Start > FerroLayout** opens `.gds` or `.mag` files. You can pick several at once.
 - Drop the files on the window. Schematics can be among them.
 
 Each layout opens in a tab of its own, named after the file, in the same row as the schematics.

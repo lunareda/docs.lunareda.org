@@ -78,8 +78,9 @@ ferroschem-cli sim amp.sch --tran 1n 2u --corner tt:27:tt --corner ss:125:ss --c
 ## Behavioural and compiled models
 
 - **Behavioural sources:** place a ready-made behavioural part and set its equation.
-- **Verilog-A:** FerroSchem compiles Verilog-A files with OpenVAF and loads the result into
-  ngspice. Install [OpenVAF](/toolchains/verilog-a/) on the desktop to use them.
+- **Verilog-A:** FerroSchem compiles a Verilog-A file with OpenVAF, makes a symbol for it, and
+  loads the compiled model whenever a design uses that symbol. There is no menu entry for this yet:
+  see [Use a Verilog-A model](/toolchains/verilog-a/#use-a-verilog-a-model).
 - **Code models:** on the desktop, ngspice code models written in C can be compiled and used as
   parts. This needs a [C compiler](/toolchains/verilog-a/#a-c-compiler-for-code-models).
 - **Verilog and VHDL blocks:** see [Verilog and VHDL](/guides/digital/).

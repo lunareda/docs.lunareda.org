@@ -21,8 +21,8 @@ designs and long runs, or GHDL for VHDL. See [Verilog and VHDL simulators](/tool
 Open it with **View > Digital Sources**. It holds your Verilog (`.v`, `.sv`, `.vh`) and VHDL (`.vhd`,
 `.vhdl`) files in plain-text tabs with highlighting, line numbers and find.
 
-- **Open...** adds files; **Project Sources** adds the ones in the open project or workspace; the
-  **New** starts a Verilog testbench.
+- **Open...** adds files, and so does dropping them on the window. **Project Sources** adds the
+  ones in the open project or workspace, and **New** starts a Verilog testbench.
 - **Save**, **Reload from Disk** and **Close File** act on the file shown. A file changed on disk is
   read again.
 - Below the file: the **Simulator**, the **Waveform** format (VCD or FST), how long to **Run for**,

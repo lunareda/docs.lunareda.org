@@ -44,6 +44,21 @@ every platform.
 The OSDI libraries OpenVAF writes must suit your ngspice: use a current OpenVAF with a current
 ngspice. If ngspice refuses an `.osdi` file, the two versions do not match.
 
+## Use a Verilog-A model
+
+Compile the file with the `sim.veriloga.compile` command, from the command line:
+
+```sh
+ferroschem-cli exec --new --cmd sim.veriloga.compile '{"path":"diode.va"}' --json
+```
+
+The answer holds the symbol as text in `generated_fsym`. Save that text as a `.fsym` file in your
+project, such as `diode.fsym`, and place it like any other symbol; the model's parameters are its
+properties. Files that the model includes are found beside it.
+
+The symbol names the compiled library, which stays on the computer that compiled it. After you
+change the `.va` file, or on another computer, compile it again and use the new symbol.
+
 ## A C compiler for code models
 
 FerroSchem looks for a program called `cc`, or the one named in the `CC` variable.
