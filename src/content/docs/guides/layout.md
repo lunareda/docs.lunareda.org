@@ -27,7 +27,7 @@ Install the tools you need and a full PDK:
 | LVS | Magic and Netgen, or KLayout |
 | Extraction | Magic, and ngspice to simulate the result |
 
-[Layout tools](/toolchains/layout/) shows how to install them, and [PDKs with ciel](/toolchains/pdks/)
+The page for your system under [Toolchains](/toolchains/) shows how to install them, and [PDKs with ciel](/guides/pdks/#download-a-pdk)
 how to get a PDK with its rule files. The SkyWater core pack that FerroSchem downloads holds no
 rule files, so it is not enough here.
 
@@ -166,9 +166,12 @@ instead. You can give a SPICE file in place of the schematic. A mismatch is one 
 | Kind | Usual cause |
 | --- | --- |
 | `property` | A size was changed on one side only |
-| `pin` | A label is missing or misspelt |
+| `pin` | A label is missing, misspelt or on the wrong layer |
 | `device` | A part was forgotten |
 | `net` | A wrong connection. One mistake can show up as several nets, so start with the one that has the fewest connections |
+
+For SKY130, put each pin's label on the metal's *pin* layer, such as `met1.pin` 68/16 or `li1.pin` 67/16.
+Magic takes a label on the metal itself (68/20) as the name of a net, not as a pin.
 
 For parts that exist only for simulation, such as an estimated wire capacitor, set the property
 `lvs_ignore=open` to leave the part out or `lvs_ignore=short` to join its pins.
@@ -203,4 +206,6 @@ Every option is in the [command-line reference](/reference/cli/#drc-lvs-and-pex)
   the viewer opens it as it is. OASIS files are not supported yet.
 - Magic does not extract every GF180MCU device, such as its n-well resistor, so a design that uses
   one cannot match through Magic and Netgen. Use `--tool klayout` for it.
+- Magic can report `rpm.1` for SKY130's narrow poly resistors although they keep to the rules. If
+  KLayout reports no violation there, it is a false alarm.
 - The GF180MCU rule deck for KLayout needs KLayout 0.30 or newer.

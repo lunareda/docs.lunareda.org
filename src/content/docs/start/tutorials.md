@@ -23,7 +23,7 @@ SkyWater SKY130 process. It starts by characterising the transistors and works t
 closed-loop converter whose control blocks are digital, simulated together with the analog parts:
 [tutorial/sky130-buck-converter](https://github.com/ferro-eda/ferroschem/tree/main/tutorial/sky130-buck-converter).
 
-It needs the full `sky130A` PDK ([PDKs with ciel](/toolchains/pdks/)), ngspice and Icarus Verilog
+It needs the full `sky130A` PDK ([PDKs with ciel](/guides/pdks/#download-a-pdk)), ngspice and Icarus Verilog
 ([Toolchains](/toolchains/)).
 
 ## Videos

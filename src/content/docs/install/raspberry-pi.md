@@ -81,8 +81,8 @@ newest graphics drivers.
 
 ## Tools
 
-ngspice and the other tools install with apt as on Debian. See [Toolchains](/toolchains/), which
-has a Raspberry Pi OS line for each tool.
+ngspice and the other tools install with apt as on Debian. See
+[Tools on Raspberry Pi](/toolchains/raspberry-pi/).
 
 ## Settings and uninstalling
 

@@ -14,7 +14,7 @@ so the output is high when the input is low.
 <Image class="for-dark" src={dark} alt="The finished inverter: a PMOS above an NMOS, with the supply and input sources on the left and the load on the right." />
 <Image class="for-light" src={light} alt="The finished inverter: a PMOS above an NMOS, with the supply and input sources on the left and the load on the right." />
 
-You only need FerroSchem and [ngspice](/toolchains/ngspice/); the [web app](/install/web/) has
+You only need FerroSchem and [ngspice](/toolchains/); the [web app](/install/web/) has
 ngspice built in. On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
 
 To skip the drawing, download the finished [inverter.fsch](/examples/inverter.fsch) and go to
@@ -98,7 +98,8 @@ to save an xschem file.
 
 ## 7. Simulate it
 
-1. Choose **Simulate → Setup & Log**, and under **Mode** pick the transient analysis, `.tran`.
+1. Choose **Simulate → Setup & Log** and tick **Temporary Override**. Under **Mode**, pick the
+   transient analysis, `.tran`.
 2. Set **Step** to `0.01n` and **Stop** to `20n`, then **Apply**.
 3. Press <kbd>F5</kbd>. The results open in the **Waveforms** tab.
 4. Press <kbd>P</kbd> for the probe tool and click the `IN` and `OUT` wires to plot them.

@@ -48,7 +48,10 @@ folder the installer used. To run it from any terminal, add that folder to your 
 
 The installer and the portable archive both come with ngspice 47 in an `ngspice` folder beside
 the app. FerroSchem uses it when it finds no other ngspice. For another version, install ngspice
-yourself: see [ngspice](/toolchains/ngspice/). The other tools are in [Toolchains](/toolchains/).
+yourself: see [ngspice](/toolchains/windows/#ngspice).
+
+For PDKs, Verilog, VHDL, Verilog-A, layout checks and Python, see
+[Tools on Windows](/toolchains/windows/).
 
 ## Update
 

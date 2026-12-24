@@ -82,5 +82,5 @@ Pinch to zoom in time, and drag with one finger to pan or to move a cursor. See
 
 ## From Python
 
-FerroSchem's [Python package](/toolchains/scripting/#the-python-package) can drive FerroSchem from a
+FerroSchem's [Python package](/guides/python/#the-python-package) can drive FerroSchem from a
 script and turn simulation results into NumPy arrays for your own analysis.

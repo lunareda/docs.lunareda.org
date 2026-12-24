@@ -103,6 +103,7 @@ ferroschem-cli watch test   # run the tests again whenever a file changes
 
 `test` exits non-zero when a limit fails, so a build service can run it. A limit passes when every
 value of its signal over the run stays between `min` and `max` (for an AC run, its magnitude in dB).
+Device currents are saved only when a limit looks at a current, such as `i(r1)`.
 
 ## xschem projects
 

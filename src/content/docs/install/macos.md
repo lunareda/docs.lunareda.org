@@ -66,8 +66,8 @@ If `~/.local/bin` is not on your `PATH` yet, add `export PATH="$HOME/.local/bin:
 
 FerroSchem comes with ngspice 47, inside the app and in the portable archive, and uses it when it
 finds no other ngspice. For another version, install it with Homebrew: see
-[ngspice](/toolchains/ngspice/). The other tools are in
-[Toolchains](/toolchains/).
+[ngspice](/toolchains/macos/#ngspice). The other tools are in
+[Tools on macOS](/toolchains/macos/).
 
 An app opened by double-clicking does not get the `PATH` and variables of your
 terminal. FerroSchem asks your login shell for them once at start, so tools installed with

@@ -22,7 +22,7 @@ There are two ways to get one:
 - **The SkyWater 130 nm core pack**, downloaded from inside FerroSchem. Quick, small, and enough for
   analog schematics and simulation with SKY130.
 - **A full PDK**, downloaded with ciel. Needed for GF180MCU and IHP, for SKY130's digital cells, and
-  for [layout checks](/guides/layout/). See [PDKs with ciel](/toolchains/pdks/).
+  for [layout checks](/guides/layout/). See [Download a PDK](#download-a-pdk).
 
 ## The SkyWater 130 nm core pack
 
@@ -37,6 +37,24 @@ memory libraries.
 It works in the desktop app and in the web app, where it is kept in the browser's storage and
 works offline. **Remove** takes it out again. A full `sky130A` PDK found on your computer comes
 before the pack. If your PDK folder holds other PDKs but not SKY130, the pack is used beside them.
+
+## Download a PDK
+
+[ciel](https://github.com/fossi-foundation/ciel) downloads ready-built PDKs, with their xschem files. The
+page for your system under [Toolchains](/toolchains/) has the steps.
+
+| PDK family (`--pdk-family`) | Folders it makes | Use in FerroSchem |
+| --- | --- | --- |
+| `sky130` | `sky130A`, `sky130B` | `sky130A` |
+| `gf180mcu` | `gf180mcuA` to `gf180mcuD` | `gf180mcuD` |
+| `ihp-sg13` | `ihp-sg13g2` | `ihp-sg13g2` |
+
+ciel puts them in `~/.ciel`, or in the folder named by `PDK_ROOT` if you set it first.
+`ciel ls --pdk-family sky130` shows the versions you have, and `ciel enable` switches between them.
+
+The IHP PDK also works straight from [its repository](https://github.com/IHP-GmbH/IHP-Open-PDK): put its
+`ihp-sg13g2` folder, or a link to it, in your PDK folder. Its transistors are Verilog-A models and need
+OpenVAF.
 
 ## Use a full PDK
 
@@ -92,7 +110,7 @@ If the PDK has an ngspice start-up file, pass it with `--spiceinit <path>`.
 
 :::note
 The IHP transistor models are written in Verilog-A. ngspice needs them compiled with
-[OpenVAF](/toolchains/verilog-a/) first; the IHP PDK's own instructions show how.
+[OpenVAF](/toolchains/) first; the IHP PDK's own instructions show how.
 :::
 
 ## Large PDK symbols

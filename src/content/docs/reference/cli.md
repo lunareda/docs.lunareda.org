@@ -27,7 +27,7 @@ Two options work with every command:
 | Option | What it does |
 | --- | --- |
 | `--workspace <dir>` | Use this [workspace](/guides/workspaces/) instead of the one found from the input file. |
-| `--tool <name>=<path>` | Use this program or folder for one run, such as `--tool ngspice=/opt/ngspice/bin/ngspice`. See [Toolchains](/toolchains/#how-ferroschem-finds-a-tool) for the names. |
+| `--tool <name>=<path>` | Use this program or folder for one run, such as `--tool ngspice=/opt/ngspice/bin/ngspice`. See [Toolchains](/toolchains/finding-tools/) for the names. |
 
 ## Design commands
 
@@ -149,7 +149,7 @@ ferroschem-cli sim --raw amp.raw --signal "v(out)" --plot bode.svg
 | `--tran <step> <stop> [start]` | Transient |
 | `--ac <dec\|oct\|lin> <points> <f0> <f1>` | AC sweep |
 | `--dc <source> <start> <stop> <step>` | DC sweep |
-| `--corner <name[:temp[:section]]>` | Add a corner. Repeat it for more. |
+| `--corner <name[:temp[:section]]>` | Add a corner. A name alone means the workspace's corner of that name. Repeat it for more. |
 | `--spiceinit <path>` | Use this ngspice start-up file, such as a PDK's. |
 | `--signal <name>` | A signal to plot or print. Repeat it for more, or give a list with `--signals a,b`. |
 | `--measure <signal>` | Report measurements of a signal, such as its minimum, maximum, rise time, overshoot and settling. Repeat it for more signals. |
@@ -159,7 +159,7 @@ ferroschem-cli sim --raw amp.raw --signal "v(out)" --plot bode.svg
 | `--overlay-raw <file>` | Draw another run's results on the same plot. |
 | `--max-points <N>` | Most points per signal to read from a large `.raw` file. |
 | `--no-currents` | Save node voltages only, which makes large runs smaller. |
-| `--timeout <secs>` | Stop a run that takes too long. |
+| `--timeout <secs>` | Stop a run that takes longer. 300 unless set, 3600 at most. |
 
 ### hdl
 
@@ -205,7 +205,7 @@ ferroschem-cli sim-bridge --token <token> --port 17410
 ```
 
 Then pick **Local Bridge (sim-bridge)** in the web app's **Preferences > Simulation** and enter the
-token.
+token. **Test Health** shows whether the bridge answers and the token is right.
 
 | Option | What it does |
 | --- | --- |
@@ -216,7 +216,7 @@ token.
 | `--ngspice <bin>`, `--openvaf <bin>` | The programs to run. |
 | `--osdi-cache <dir>` | Where compiled Verilog-A models are kept. |
 | `--trust-hdl` | Allow Verilog and VHDL code that runs programs or reaches outside the run. |
-| `--timeout <secs>` | Stop a run that takes too long. |
+| `--timeout <secs>` | The longest a Verilog, VHDL or Verilog-A job may take, 300 seconds unless set. A simulation follows **Timeout (ms)** in the web app. |
 
 #### Use the bridge from another device
 

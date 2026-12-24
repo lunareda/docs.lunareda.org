@@ -9,7 +9,7 @@ FerroSchem writes a SPICE netlist of your schematic, runs it through
 ## Before you start
 
 - **Desktop:** FerroSchem runs the ngspice installed on your computer, or the copy of ngspice 47
-  that comes in some downloads. See [ngspice](/toolchains/ngspice/). If it finds none, it shows how
+  that comes in some downloads. See [ngspice](/toolchains/). If it finds none, it shows how
   to install it for your system.
 - **Web app:** a copy of ngspice runs inside the browser. It loads the first time you simulate,
   and works offline after that. To use your computer's own ngspice, OpenVAF and PDKs from the
@@ -37,6 +37,27 @@ ngspice's log, the netlist that was run and the run's status.
 
 FerroSchem asks ngspice to save device currents as well as node voltages, so you can plot the
 current in a resistor or a transistor terminal, not only in sources.
+
+### Circuits that switch, such as converters
+
+ngspice's usual way to step a transient run, Trapezoidal, can ring from one time step to the next in a circuit
+that switches hard, or stop with *Timestep too small*. For such a circuit, choose **Gear** under **Integration
+method** in **Simulate > Setup & Log**. Keep Trapezoidal for oscillators and filters, because Gear also damps
+ringing that is real.
+
+If a start-up still stops, enter `1` for **trtol** and click **Apply**. ngspice then takes smaller steps, so the
+run is slower. Its default is 7.
+
+The desktop app saves both in the open [workspace](/guides/workspaces/), so everyone who opens it gets the same
+results. They are in `ferroschem.toml`, for the command line too:
+
+```toml
+[sim]
+method = "gear"
+trtol = 1
+```
+
+A `method` or `trtol` in the schematic's own `.options` line goes first.
 
 ## See the operating point on the schematic
 
@@ -79,11 +100,33 @@ ferroschem-cli sim amp.sch --tran 1n 2u --corner tt:27:tt --corner ss:125:ss --c
 
 - **Behavioural sources:** place a ready-made behavioural part and set its equation.
 - **Verilog-A:** FerroSchem compiles a Verilog-A file with OpenVAF, makes a symbol for it, and
-  loads the compiled model whenever a design uses that symbol. There is no menu entry for this yet:
-  see [Use a Verilog-A model](/toolchains/verilog-a/#use-a-verilog-a-model).
+  loads the compiled model whenever a design uses that symbol. See
+  [Use a Verilog-A model](#use-a-verilog-a-model).
 - **Code models:** on the desktop, ngspice code models written in C can be compiled and used as
-  parts. This needs a [C compiler](/toolchains/verilog-a/#a-c-compiler-for-code-models).
+  parts. This needs a C compiler; see [Toolchains](/toolchains/).
 - **Verilog and VHDL blocks:** see [Verilog and VHDL](/guides/digital/).
+
+## Use a Verilog-A model
+
+This needs OpenVAF; see [Toolchains](/toolchains/). There is no menu entry for it yet, so compile the
+file from the command line:
+
+```sh
+ferroschem-cli exec --new --cmd sim.veriloga.compile '{"path":"diode.va"}' --json
+```
+
+In PowerShell, write a `\` before each quote inside the braces:
+
+```powershell
+ferroschem-cli exec --new --cmd sim.veriloga.compile '{\"path\":\"diode.va\"}' --json
+```
+
+The answer holds the symbol as text in `generated_fsym`. Save that text as a `.fsym` file in your
+project, such as `diode.fsym`, and place it like any other symbol; the model's parameters are its
+properties. Files that the model includes are found beside it.
+
+The symbol names the compiled library, which stays on the computer that compiled it. After you
+change the `.va` file, or on another computer, compile it again and use the new symbol.
 
 ## From the command line
 

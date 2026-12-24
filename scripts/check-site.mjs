@@ -5,8 +5,9 @@
 // Run with `npm run check`. Exits 1 on any problem.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative, extname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const DIST = new URL("../dist/", import.meta.url).pathname;
+const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const PAGE_BUDGET = 200_000; // one page's HTML
 
 function walk(dir) {

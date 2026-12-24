@@ -61,7 +61,7 @@ the app are checked with FerroSchem's own signature; see [Updates](/install/upda
 
 - FerroSchem draws, checks and netlists schematics with nothing else installed.
 - To simulate, FerroSchem needs ngspice. The web app has its own copy. On the desktop, see
-  [ngspice](/toolchains/ngspice/).
+  [ngspice](/toolchains/).
 - For PDKs, Verilog and VHDL, Verilog-A or layout checks, see [Toolchains](/toolchains/).
 
 ## Build from source

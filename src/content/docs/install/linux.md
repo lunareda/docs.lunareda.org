@@ -76,7 +76,7 @@ ln -sf "$PWD/ferroschem-cli" ~/.local/bin/ferroschem-cli
 
 Every download (`.deb`, AppImage and `.tar.gz`) comes with ngspice 47, and FerroSchem uses it when
 it finds no other ngspice. For another version, install ngspice from your distribution: see
-[ngspice](/toolchains/ngspice/). The other tools are in [Toolchains](/toolchains/).
+[ngspice](/toolchains/linux/#ngspice). The other tools are in [Tools on Linux](/toolchains/linux/).
 
 ## Update
 

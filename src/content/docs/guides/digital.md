@@ -14,7 +14,7 @@ FerroSchem works with digital designs in three ways:
   them in one run.
 
 The last two need a simulator on your computer: Icarus Verilog (the default), Verilator for large
-designs and long runs, or GHDL for VHDL. See [Verilog and VHDL simulators](/toolchains/digital/).
+designs and long runs, or GHDL for VHDL. See [Toolchains](/toolchains/).
 
 ## The Digital Sources panel
 
@@ -52,9 +52,12 @@ pin's direction and logic family, and the run lists every converter it added. A 
 hand always wins. The logic levels follow the PDK's core supply (1.8 V on SKY130, 1.2 V on IHP,
 3.3 V on GF180MCU), and can be changed per block.
 
-Blocks inside an analog run need a recent ngspice: see
-[which version](/toolchains/ngspice/#which-version). `ferroschem-cli doctor` says whether each
+Blocks inside an analog run need a recent ngspice, such as the one that comes with FerroSchem. `ferroschem-cli doctor` says whether each
 simulator can run inside ngspice on your computer.
+
+Verilog blocks run in Icarus Verilog. To use Verilator for them, which takes longer to build a block and is faster in
+long runs, set it in the [workspace](/guides/workspaces/): `ferroschem-cli config set digital.simulator verilator`. If
+that one is missing, FerroSchem uses the other.
 
 ## Safety
 
