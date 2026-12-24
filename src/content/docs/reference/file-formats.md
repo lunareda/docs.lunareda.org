@@ -37,7 +37,8 @@ Choose **File > Open...**, or drop files on the window, several at once if you l
 each one by its kind:
 
 - Schematics, symbols, layouts, waveforms, and [Verilog and VHDL](/guides/digital/#write) open in tabs of their own.
-- SPICE model files open in the [Import Model File](/guides/models/) dialog.
+- SPICE model files open in the [Import Model File](/guides/models/) dialog. Picked in the
+  **Workspace** panel, they open as text instead.
 - Lua and Tcl scripts open in the Script Console. They run only when you say so.
 
 ## `.fsch` and `.fsym`

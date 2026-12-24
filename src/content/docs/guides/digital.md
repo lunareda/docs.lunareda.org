@@ -136,10 +136,13 @@ When something is missing, the panel says what it is.
 
 ## Use a module as a block
 
-1. Open the module's file.
-2. In the Digital panel, pick the module under **Block** and press **Make Symbol**. FerroSchem makes a symbol from the
-   module's ports and parameters, and places it.
-3. Wire it into your schematic like any other part.
+1. Open the module's file. When the file has several modules, click in the one you want.
+2. Press **Make Symbol** above the text. FerroSchem makes a symbol from the module's ports and
+   parameters, saves it as `<module>.fsym` in `designs/`, and shows the schematic.
+3. Click where the block goes, and wire it like any other part.
+
+**Make Symbol** in the Digital panel does the same for a module picked from the **Block** list, which
+has the modules of all your sources. Testbenches are left out: they have no ports.
 
 To see a block's source, descend into it as into a subcircuit, or right-click it and choose
 **Show in Source**.
