@@ -278,7 +278,7 @@ Options for all three:
 | `--pdk <name>` | The PDK to use, such as `sky130A`. The default is the `PDK` variable. |
 | `--pdk-root <dir>` | The folder that holds your PDKs. The default is `PDK_ROOT`. |
 | `--cell <name>` | The layout cell to check. |
-| `--timeout <secs>` | Stop a tool that takes too long. |
+| `--timeout <secs>` | Stop a tool that takes longer. 600 unless set, 21600 at most. |
 | `--log <file>` | Keep the tool's own log. |
 | `--json` | Print the full report as JSON. |
 
@@ -297,7 +297,7 @@ Options for all three:
 | Option | What it does |
 | --- | --- |
 | `--tool netgen\|klayout` | Magic and Netgen (the default), or the PDK's KLayout LVS deck. |
-| `--schematic-cell <name>` | The schematic's cell, when its name differs from the layout's. |
+| `--schematic-cell <name>` | The schematic's cell, when its name differs from the layout's, or when you name a testbench. Use the testbench when only its supply symbol makes a net such as `VDD` global. |
 | `--include <file.spice>` | More SPICE files with subcircuits the schematic uses. Repeat it for more. |
 | `--black-box <cell>` | Compare this cell by its pins only. Repeat it for more. |
 | `--deck-option <name=value>` | A setting for the KLayout deck. |

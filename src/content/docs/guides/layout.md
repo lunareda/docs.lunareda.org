@@ -92,7 +92,7 @@ stays beside the layout as well as beside the schematic.
    belongs to the schematic shown. **Open layout** lists every open layout, **Open...** opens
    another, and in the desktop app you can also type a path and press <kbd>Enter</kbd>.
 2. Under **Settings**, check the **Cell** (the top cell), the **PDK**, the **PDK root** and the
-   **Time limit**.
+   **Time limit**. It is 10 minutes at first; the rules of a large layout can take longer.
 3. On the DRC page, pick **Rules from** **Magic** or **KLayout**. On the LVS page, pick **Compare
    with** **Magic and Netgen** or **KLayout**. **Against** names the schematic that LVS compares
    the layout with; pick another open schematic there if it is not the right one. When you have
@@ -121,7 +121,9 @@ that did not finish is never shown as clean: something was not checked.
 
 - **DRC:** click a violation in the list to show it on the layout.
 - **LVS:** the panel shows the device and net counts on each side; click a difference to select it
-  on the schematic.
+  on the schematic. If a note says that a supply such as `VDD` is one net in the layout but several in
+  the schematic, the supply symbol is only in your testbench. Open the testbench, go down into the
+  cell and run LVS there.
 - **Extraction:** **Extracted netlist** shows the netlist with the layout's wires.
   **Simulate Before and After** runs your testbench with and without them and plots both in
   FerroWave. For this, open a test sheet that holds the symbol of the cell with its supplies and
