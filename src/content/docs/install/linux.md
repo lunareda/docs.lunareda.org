@@ -36,14 +36,13 @@ chmod +x FerroSchem_0.1.0_linux-x64.AppImage
 ./FerroSchem_0.1.0_linux-x64.AppImage
 ```
 
-An AppImage needs version 2 of the FUSE library. Most desktops have it; if the AppImage says it
-cannot mount itself, install it:
+An AppImage uses FUSE to open itself. Desktop systems come with it; if the AppImage says it cannot
+mount itself, install it:
 
 | Distribution | Command |
 | --- | --- |
-| Ubuntu 24.04 and newer | `sudo apt install libfuse2t64` |
-| Ubuntu 22.04, Debian 12 | `sudo apt install libfuse2` |
-| Fedora | `sudo dnf install fuse-libs` |
+| Debian and Ubuntu | `sudo apt install fuse3` |
+| Fedora | `sudo dnf install fuse3` |
 
 Without FUSE you can still run it with `./FerroSchem_0.1.0_linux-x64.AppImage --appimage-extract-and-run`.
 
