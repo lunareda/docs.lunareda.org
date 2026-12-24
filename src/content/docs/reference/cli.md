@@ -170,6 +170,8 @@ ferroschem-cli hdl sources
 ferroschem-cli hdl lint counter.v
 ferroschem-cli hdl sim tb_counter.v counter.v --dump fst --end 1e-6
 ferroschem-cli hdl symbol --module counter counter.v --out counter.fsym
+ferroschem-cli hdl test
+ferroschem-cli hdl layout --top counter --clock-port clk --clock-period 20 --pdk sky130A
 ```
 
 | Subcommand | What it does |
@@ -177,7 +179,11 @@ ferroschem-cli hdl symbol --module counter counter.v --out counter.fsym
 | `sources` | List the project's Verilog and VHDL files |
 | `lint` | Compile the sources and list the problems |
 | `sim` | Run a testbench and write its waveform |
+| `test` | Run every testbench of the project, or the ones you name, and say which pass |
+| `format` | Lay Verilog files out with Verible. `--check` only says which files would change. |
 | `symbol` | Make a schematic symbol from a module's ports |
+| `draw` | Draw a module as a schematic, with Yosys |
+| `layout` | Make a layout from Verilog with LibreLane. See [Make a layout](/guides/digital/#make-a-layout). |
 
 | Option | What it does |
 | --- | --- |
@@ -191,6 +197,19 @@ ferroschem-cli hdl symbol --module counter counter.v --out counter.fsym
 | `--schematic <file.sch>` | Compile the schematic's Verilog and VHDL blocks with the sources. |
 | `--trusted` | Allow code that runs programs or reaches outside the project. |
 | `--log <file>` | Keep the simulator's own log. |
+
+For `layout`, which reads the same settings from `[digital.layout]` in the
+[workspace file](/guides/digital/#settings):
+
+| Option | What it does |
+| --- | --- |
+| `--clock-port <name>`, `--clock-period <ns>` | The clock, and how fast it must be. |
+| `--utilization <percent>` | How full the area may be. |
+| `--pdk <name>`, `--pdk-root <dir>`, `--cell-library <name>` | The process and its standard cells. |
+| `--out <dir>` | Where the results go. `layout/<module>` unless set. |
+| `--container`, `--no-container` | Always or never use LibreLane's container. |
+
+`test` and `layout` exit non-zero when a test fails or the layout has problems.
 
 ### sim-bridge
 

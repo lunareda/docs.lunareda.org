@@ -57,6 +57,11 @@ A **PDK** is found in `~/.ciel`, `~/.volare`, `~/pdks` or `~/pdk`. On macOS and 
 | Magic | `MAGIC_BIN` | `magic` |
 | Netgen | `NETGEN_BIN` | `netgen` |
 | KLayout | `KLAYOUT_BIN` | `klayout` |
+| LibreLane | `LIBRELANE_BIN` | `librelane` |
+| OpenROAD | `OPENROAD_BIN` | `openroad` |
+| Yosys | `YOSYS_BIN` | `yosys` |
+| Docker or Podman | `DOCKER_BIN` | `docker` |
+| Verible | `VERIBLE_BIN` | `verible` |
 | Python | `FERROSCHEM_PYTHON_BIN` | `python` |
 | Tcl shell | `TCLSH_BIN` | `tclsh` |
 | PDK root folder | `PDK_ROOT` | `pdk_root` |

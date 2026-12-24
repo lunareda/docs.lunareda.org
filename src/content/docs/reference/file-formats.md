@@ -28,6 +28,7 @@ FerroSchem also reads and writes these files from other tools:
 | `.vcd`, `.fst` | Digital waveforms from Verilog and VHDL simulators | Reads |
 | `.gds`, `.gds.gz` | GDSII layouts | Reads; checks `.gds` |
 | `.mag` | Magic layouts | Reads and checks (desktop) |
+| `.def`, `.lef` | Placed and routed blocks, and the outlines of cells | Reads (desktop) |
 | `.lyp` | KLayout layer properties | Reads |
 
 ## Open a file
@@ -35,8 +36,7 @@ FerroSchem also reads and writes these files from other tools:
 Choose **File > Open...**, or drop files on the window, several at once if you like. FerroSchem opens
 each one by its kind:
 
-- Schematics, symbols, layouts and waveforms open in tabs of their own.
-- Verilog and VHDL open in the [Digital Sources panel](/guides/digital/#the-digital-sources-panel).
+- Schematics, symbols, layouts, waveforms, and [Verilog and VHDL](/guides/digital/#write) open in tabs of their own.
 - SPICE model files open in the [Import Model File](/guides/models/) dialog.
 - Lua and Tcl scripts open in the Script Console. They run only when you say so.
 

@@ -11,11 +11,13 @@ about a finished layout:
 - **Extraction:** how does the circuit behave with the layout's own wires added?
 
 It also shows the layout itself, in a viewer built on FerroLayout, FerroEDA's layout viewer. The
-viewer reads GDSII (`.gds`, and gzip-compressed `.gds.gz`) and Magic (`.mag`) files; it does not
-edit them. A layout editor is planned.
+viewer reads GDSII (`.gds`, and gzip-compressed `.gds.gz`), Magic (`.mag`), DEF (`.def`) and LEF (`.lef`)
+files; it does not edit them. A layout editor is planned.
 
 The checks run in the desktop app and from the command line. The web app shows GDSII layouts and
-sends checks to the [Local Bridge](#in-the-web-app); it does not open `.mag` files.
+sends checks to the [Local Bridge](#in-the-web-app); it does not open `.mag`, `.def` or `.lef` files.
+
+To make a layout from Verilog, see [Verilog and VHDL](/guides/digital/#make-a-layout).
 
 ## Before you start
 

@@ -251,10 +251,25 @@ See [Verilog and VHDL](/guides/digital/).
 | --- | --- | --- |
 | `hdl.sources.list` | List Verilog and VHDL Sources |  |
 | `hdl.inspect` | Show a Module's Ports and Parameters |  |
+| `hdl.source.read` | Read a Verilog or VHDL Source |  |
+| `hdl.source.edit` | Edit a Verilog or VHDL Source |  |
+| `hdl.outline` | List What Sources Declare |  |
+| `hdl.definition` | Find Where a Name Is Declared |  |
+| `hdl.rename` | Rename a Name in the Sources |  |
+| `hdl.format` | Format a Verilog Source |  |
 | `hdl.lint` | Check HDL Sources |  |
+| `hdl.test.run` | Run Every Testbench |  |
 | `hdl.sim.prepare` | Prepare a Digital Simulation |  |
 | `hdl.sim.run` | Run a Digital Simulation |  |
 | `hdl.symbol.generate` | Make a Symbol from a Module |  |
+| `hdl.schematic.make` | Draw a Schematic from a Verilog Module |  |
+| `hdl.layout.run` | Make a Layout from Verilog |  |
+| `hdl.layout.status` | Show How Layouts Can Be Made Here |  |
+| `hdl.layout.report` | Show the Results of the Last Layout Run |  |
+| `hdl.layout.find` | Find Nets and Cells of a Made Layout by Name |  |
+| `hdl.layout.at` | Name the Net and Cell at a Place of a Made Layout |  |
+| `hdl.path.find` | Find Where a Signal Path Is Declared |  |
+| `hdl.path.list` | List What a Name Is Called in the Design |  |
 | `hdl.sim.status` | Show Digital Simulators |  |
 
 ## Layout checks

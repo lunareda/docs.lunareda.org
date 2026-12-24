@@ -26,6 +26,14 @@ closed-loop converter whose control blocks are digital, simulated together with 
 It needs the full `sky130A` PDK ([PDKs with ciel](/guides/pdks/#download-a-pdk)), ngspice and Icarus Verilog
 ([Toolchains](/toolchains/)).
 
+## From Verilog to a chip
+
+[pwm-led-driver](https://github.com/ferro-eda/ferroschem-examples/tree/main/pwm-led-driver) starts with a
+small block in Verilog. It is tested, made into a layout, placed in a schematic beside a transistor stage, and
+simulated together with it. The finished chip passes its layout checks. The other workspaces in
+[ferroschem-examples](https://github.com/ferro-eda/ferroschem-examples) are analog circuits, designed from the
+transistors up.
+
 ## Videos
 
 Video walk-throughs are listed here as they are published.

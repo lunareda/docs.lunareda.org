@@ -19,8 +19,12 @@ the path to a tool. It stays out of version control. YAML works too: `ferroschem
 
   ```sh
   ferroschem-cli new my-chip --pdk sky130A   # a new folder with designs/, a .gitignore and CI checks
+  ferroschem-cli new my-block --kind digital  # one for Verilog: rtl/, tb/ and a counter to start from
   ferroschem-cli init                         # a ferroschem.toml in the folder you are in
   ```
+
+In the app, choose **Analog**, **Digital** or **Mixed**; on the command line, `--kind`. A digital workspace also
+has `[digital]` settings; see [Verilog and VHDL](/guides/digital/#start-a-digital-workspace).
 
 `new` also makes a git repository; `--no-git`, `--no-ci` and `--no-hooks` leave those parts out.
 

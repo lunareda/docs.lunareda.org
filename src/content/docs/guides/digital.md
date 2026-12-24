@@ -1,44 +1,158 @@
 ---
 title: Verilog and VHDL
-description: Run Verilog and VHDL testbenches, place modules as schematic blocks, and simulate digital blocks inside an analog circuit.
+description: Write, check and test Verilog and VHDL, make a chip layout from Verilog, and use digital blocks in schematics and mixed simulations.
 ---
 
-FerroSchem works with digital designs in three ways:
+FerroSchem covers a digital design from the first line of code to a finished layout, and brings the
+result together with analog circuits:
 
-- **Digital gates on the schematic.** The built-in `digital` parts (gates, a flip-flop, a
-  multiplexer, and bridges between analog and digital) run in ngspice itself, on the desktop and in
-  the web app.
-- **Verilog and VHDL testbenches**, run on their own by a digital simulator, with the waveform shown
-  in FerroWave.
-- **Verilog and VHDL blocks inside a schematic**, simulated together with the analog circuit around
-  them in one run.
+- **Write** Verilog and VHDL in tabs beside your schematics.
+- **Test** it with testbenches in Verilog, VHDL or Python, and read the waveforms.
+- **Make a layout** from Verilog.
+- **Use a module as a block** in a schematic, and simulate both at once.
 
-The last two need a simulator on your computer: Icarus Verilog (the default), Verilator for large
-designs and long runs, or GHDL for VHDL. See [Toolchains](/toolchains/).
+Digital gates drawn on a schematic need none of this: the built-in `digital` parts (gates, a flip-flop,
+a multiplexer, and bridges between analog and digital) run in ngspice itself, also in the web app.
 
-## The Digital Sources panel
+## What you need
 
-Open it with **View > Digital Sources**. It holds your Verilog (`.v`, `.sv`, `.vh`) and VHDL (`.vhd`,
-`.vhdl`) files in plain-text tabs with highlighting, line numbers and find.
+| To do this | Install |
+| --- | --- |
+| Write, and rename through all files | Nothing |
+| Check and run Verilog | Icarus Verilog (the default), or Verilator for large designs |
+| Check and run VHDL | GHDL |
+| Run tests written in Python | Python 3 with [cocotb](https://www.cocotb.org/) 2 |
+| Format Verilog | [Verible](https://github.com/chipsalliance/verible) |
+| Draw a schematic from Verilog | [Yosys](https://github.com/YosysHQ/yosys) |
+| Make a layout | [LibreLane](https://librelane.readthedocs.io) and a PDK; see [below](#what-a-layout-needs) |
 
-- **Open...** adds files, and so does dropping them on the window. **Project Sources** adds the
-  ones in the open project or workspace, and **New** starts a Verilog testbench.
-- **Save**, **Reload from Disk** and **Close File** act on the file shown. A file changed on disk is
-  read again.
-- Below the file: the **Simulator**, the **Waveform** format (VCD or FST), how long to **Run for**,
-  and **Trust this design** (see [Safety](#safety)).
-- **Check** compiles the sources and lists the problems; click one to go to its line.
-- **Run** runs the testbench and opens its waveform in FerroWave.
+See [Toolchains](/toolchains/). **Preferences > Tools** shows what FerroSchem found.
 
-## Make a block from a module
+## Start a digital workspace
 
-1. Open the module's file in the Digital Sources panel.
-2. Under **Block**, pick the module and press **Make Symbol**. FerroSchem makes a symbol from the
+Choose **File > New Workspace...** and pick **Digital**, or **Mixed** for digital and analog
+together. The new folder has a counter in `rtl/`, a testbench in `tb/`, and settings for its layout,
+so everything below can be tried at once. On the command line:
+
+```sh
+ferroschem-cli new my-block --kind digital --pdk sky130A
+```
+
+The workspace file says which files belong to the design:
+
+```toml
+[digital]
+sources = ["rtl/*.v", "tb/*.v"]
+```
+
+The browser at the left lists these files and the tree of modules. You can also open files with
+**File > Open...** or drop them on the window.
+
+## Write
+
+Each file opens in a tab of its own.
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Suggest names. Choosing a module writes its instance with all ports |
+| <kbd>F12</kbd>, or <kbd>Ctrl</kbd>+click | Go to where a name is declared |
+| <kbd>F2</kbd> | Rename it in every source that uses it |
+| <kbd>Ctrl</kbd>+<kbd>/</kbd> | Comment lines out, or back in |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Indent the selected lines more or less |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> | Search all files of the workspace |
+
+On a Mac, use <kbd>Cmd</kbd> in place of <kbd>Ctrl</kbd>, except for <kbd>Ctrl</kbd>+<kbd>Space</kbd>.
+
+- FerroSchem checks the sources when you pause, and marks lines with problems. Click a message to go to
+  its line. Clear **Check while typing** to check only when you press **Check**.
+- **Format** lays the file out with Verible.
+- **Beside** shows the file next to another tab.
+- **Schematic** draws the module at the cursor as registers, operators and gates, with Yosys. The drawing shows what the code
+  means. It is not kept up to date by itself: press the button again after a change. In it,
+  right-click a part and choose **Show in Source** to go to its line.
+
+Unsaved files are asked about when you close them, and come back after a crash.
+
+## Test
+
+Open the Digital panel with **View > Digital Sources**.
+
+- **Run** runs the testbench and opens its waveforms in FerroWave.
+- **Tests** lists every testbench of the design. **Run All** runs them one after another, and each
+  one shows whether it passed.
+- **Run Settings** holds the simulator, the waveform format, how long to run, and **Trust this
+  design** (see [Safety](#safety)).
+
+A testbench fails when it reports an error, for example with `$error` or `$fatal` in Verilog or a
+failed `assert` in VHDL. A Python file with cocotb tests is a testbench too.
+
+To go from a wave to the code, right-click the signal and choose **Show in Source...**. In the code,
+right-click a name and choose **Show in Waveforms**.
+
+## Make a layout
+
+With a PDK and the tools installed, FerroSchem turns a Verilog or SystemVerilog module into a layout
+of the PDK's standard cells. LibreLane does the work, with Yosys, OpenROAD, Magic, KLayout and Netgen.
+
+1. Open **Layout** in the Digital panel.
+2. Pick the **Module**, the **PDK**, the **Clock** port and its **Period (ns)**. **Utilization (%)** says how full
+   the area may be; leave it empty to start.
+3. Press **Make Layout**. The panel shows each step. A small block takes about a minute.
+
+The panel then shows whether the block is clean and fast enough for its clock, with its size, number of cells,
+timing and power, and the number of errors from routing, DRC and LVS. **Open Layout** shows it.
+
+The results are in `layout/<module>/`: the layout (GDSII, DEF and LEF), the netlists and a report. Keep
+them with your design.
+
+Point at the layout to read the net and the cell there. In the code, right-click a name and choose **Show in
+Layout** to see its wires. A name that synthesis merged into other logic has none, and the panel says so.
+
+### Settings
+
+They can be kept in the workspace file:
+
+```toml
+[digital.layout]
+top = "counter"
+clock_port = "clk"
+clock_period_ns = 20
+utilization = 40
+# Any setting of LibreLane, by its own name
+options = { "PL_TARGET_DENSITY_PCT" = 50 }
+```
+
+### What a layout needs
+
+LibreLane starts many other programs. There are two ways to have them:
+
+- **Installed on your computer**, which FerroSchem uses first. LibreLane's own
+  [Nix installation](https://librelane.readthedocs.io/en/latest/installation/nix_installation/index.html)
+  brings all of them.
+- **In LibreLane's container**, when they are not installed. This needs LibreLane itself, and
+  Docker or Podman running. The first run downloads the container, about 3 GB.
+
+When something is missing, the panel says what it is.
+
+## Use a module as a block
+
+1. Open the module's file.
+2. In the Digital panel, pick the module under **Block** and press **Make Symbol**. FerroSchem makes a symbol from the
    module's ports and parameters, and places it.
 3. Wire it into your schematic like any other part.
 
-To see a block's source, descend into it as into a subcircuit. From the command line,
-`ferroschem-cli hdl symbol --module <name>` does the same.
+To see a block's source, descend into it as into a subcircuit, or right-click it and choose
+**Show in Source**.
+
+When the module has a finished layout, its symbol gets supply pins too. The block can then be part
+of a chip: [LVS](/guides/layout/) with Netgen compares the block's inside as well, against the netlist from
+its layout run. KLayout's LVS cannot be used for such a chip, because it leaves out cells without
+devices.
+
+The example
+[pwm-led-driver](https://github.com/ferro-eda/ferroschem-examples/tree/main/pwm-led-driver) shows all of it:
+Verilog, tests, layout, symbol, a transistor stage beside the block, the mixed simulation, and
+the finished chip.
 
 ## Mixed analog and digital runs
 
@@ -63,21 +177,27 @@ that one is missing, FerroSchem uses the other.
 
 A testbench is a program. Before a run, FerroSchem refuses code that reaches outside the run: a
 Verilog `$system` call, foreign C functions, and file names outside the project folder. The refusal
-names the file and line. If you wrote the code and trust it, tick **Trust this design** (or pass
+names the file and line. A Python test can do anything a program can, so it runs only in a design you
+trust. If you wrote the code and trust it, tick **Trust this design** (or pass
 `--trusted` on the command line).
 
 ## In the web app
 
-The built-in digital gates simulate in the browser. Verilog and VHDL need a simulator on your
-computer: run the [Local Bridge](/reference/cli/#sim-bridge) and the web app sends the runs to it.
+You can write Verilog and VHDL in the browser, and the built-in digital gates simulate there. Checking and
+running Verilog and VHDL need a simulator on your computer: run the
+[Local Bridge](/reference/cli/#sim-bridge) and the web app sends the runs to it. Formatting,
+drawing a schematic from Verilog and making a layout need the desktop app or the command line.
 
 ## From the command line
 
 ```sh
 ferroschem-cli hdl sources                       # the Verilog and VHDL files of the project
-ferroschem-cli hdl lint counter.v                # compile and list the problems
+ferroschem-cli hdl lint                          # compile and list the problems
+ferroschem-cli hdl test                          # run every testbench: pass or fail
 ferroschem-cli hdl sim tb_counter.v counter.v --dump fst
-ferroschem-cli hdl sim tb.vhd counter.vhd --simulator ghdl
+ferroschem-cli hdl format rtl/counter.v          # needs Verible
+ferroschem-cli hdl layout                        # Verilog to a finished layout
+ferroschem-cli hdl draw --module counter         # a schematic from Verilog; needs Yosys
 ferroschem-cli netlist counter.sch --format verilog -o counter.v
 ```
 

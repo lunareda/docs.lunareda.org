@@ -26,6 +26,9 @@ Each page installs the same tools, in the same order.
 | Design for a real chip process | A PDK: SKY130, GF180MCU or IHP SG13G2 |
 | Run Verilog | [Icarus Verilog](https://steveicarus.github.io/iverilog/), or [Verilator](https://www.veripool.org/verilator/) for large designs |
 | Run VHDL | [GHDL](https://github.com/ghdl/ghdl) |
+| Make a layout from Verilog | [LibreLane](https://librelane.readthedocs.io), with its tools or its container; see [What a layout needs](/guides/digital/#what-a-layout-needs) |
+| Draw a schematic from Verilog | [Yosys](https://github.com/YosysHQ/yosys) |
+| Format Verilog | [Verible](https://github.com/chipsalliance/verible) |
 | Use Verilog-A models, such as the IHP transistors | [OpenVAF](https://openvaf.github.io/) |
 | Use ngspice code models written in C | A C compiler |
 | Look at a layout and edit it | Nothing |

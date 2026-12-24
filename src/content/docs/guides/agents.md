@@ -49,6 +49,8 @@ The chat panel has two modes:
 - **Review** (the default): an AI edit waits as a proposal. FerroSchem shows it as a diff on the
   canvas, with what it adds, removes and changes. Approve it to apply it as **one** undo step, or
   reject it and nothing changes. The **AI Assistant** button shows how many proposals wait.
+  An edit of a Verilog or VHDL file is shown as its changed lines. Approving it puts the text in the
+  file's tab, where you can undo it; nothing is saved until you save.
 - **Auto**: AI edits apply straight away, each as one undo step. Auto is off every time FerroSchem
   starts.
 
@@ -93,8 +95,11 @@ above.
 The AI Assistant panel, a coding assistant, and an MCP client started with `--assistant` all work
 under the same limits. They cannot approve or reject their own edits, undo or redo, open or create
 documents, change the AI settings, allow model downloads or change the download sites, import or
-remove models, install updates, compile Verilog-A and C code models, or run layout checks and
-Verilog and VHDL simulations. Those stay with you.
+remove models, install updates, compile Verilog-A and C code models, run layout checks, or make
+layouts from Verilog. Those stay with you.
+
+With Verilog and VHDL they can read the open files, propose edits, check the sources and run the
+testbenches. They cannot trust a design for you, so code that reaches outside the run stays refused.
 
 An MCP client started without `--assistant` is trusted like you at the command line, and can run
 every command.
