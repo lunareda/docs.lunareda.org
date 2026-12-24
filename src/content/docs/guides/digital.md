@@ -96,7 +96,7 @@ of the PDK's standard cells. LibreLane does the work, with Yosys, OpenROAD, Magi
 
 1. Open **Layout** in the Digital panel.
 2. Pick the **Module**, the **PDK**, the **Clock** port and its **Period (ns)**. **Utilization (%)** says how full
-   the area may be; leave it empty to start.
+   the area may be; 45 is a good start.
 3. Press **Make Layout**. The panel shows each step. A small block takes about a minute.
 
 The panel then shows whether the block is clean and fast enough for its clock, with its size, number of cells,
