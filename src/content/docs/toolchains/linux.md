@@ -1,12 +1,14 @@
 ---
 title: Tools on Linux
-description: Install ngspice, a PDK, Verilog and VHDL simulators, OpenVAF, Magic, Netgen, KLayout and Python for FerroSchem on Ubuntu, Debian and Fedora.
+description: Install ngspice, a PDK, Verilog and VHDL simulators, OpenVAF, Magic, Netgen, KLayout and Python for FerroSchem on Ubuntu.
 ---
 
 FerroSchem draws, checks and simulates on its own. Install the tools below only for the work you do.
 Each section stands on its own, except where it says so.
 
-This page is for 64-bit x86 Linux. For a Raspberry Pi, see [Tools on Raspberry Pi](/toolchains/raspberry-pi/).
+This page is for 64-bit x86 Linux, and its steps were tested on Ubuntu 26.04. Other distributions have the
+same tools, but their package names and versions differ. For a Raspberry Pi, see
+[Tools on Raspberry Pi](/toolchains/raspberry-pi/).
 
 ## What you need
 
@@ -16,7 +18,7 @@ This page is for 64-bit x86 Linux. For a Raspberry Pi, see [Tools on Raspberry P
 | Design for a real chip process | [A PDK](#a-pdk) |
 | Run Verilog or VHDL | [Icarus Verilog, Verilator or GHDL](#verilog-and-vhdl) |
 | Use Verilog-A or C models | [OpenVAF or a C compiler](#verilog-a-and-c-models) |
-| Check a layout | [Magic, Netgen or KLayout](#layout-tools) |
+| Check a layout | [KLayout, or Magic and Netgen](#layout-tools) |
 | Run Python scripts | [Python 3](#python-and-tcl) |
 
 ## Before you start
@@ -28,7 +30,7 @@ your `PATH`:
 mkdir -p ~/.local/bin
 ```
 
-To build a tool from source on Ubuntu or Debian, you also need:
+To build a tool from source, you also need:
 
 ```sh
 sudo apt install build-essential git
@@ -36,19 +38,15 @@ sudo apt install build-essential git
 
 ## ngspice
 
-FerroSchem comes with ngspice 47 and uses it when it finds no other. An ngspice you install wins, also
-when it is older:
+FerroSchem comes with ngspice 47 and uses it when it finds no other. **You do not need to install ngspice.**
 
-| System | Install | Version |
-| --- | --- | --- |
-| Fedora | `sudo dnf install ngspice` | 47 |
-| Debian 13 | `sudo apt install ngspice` | 44 |
-| Ubuntu 24.04 | `sudo apt install ngspice` | 42 |
-
-On Ubuntu and Debian, the copy in FerroSchem is the better choice:
-[Verilog and VHDL blocks](/guides/digital/) need a newer one than those systems have.
+Ubuntu's own package (`sudo apt install ngspice`) is version 45.2. If you install it, FerroSchem uses it
+instead of its own copy. It gives the same results, but SKY130 takes much longer to load: a single inverter
+took almost 4 minutes on our computer, and about half a minute with version 47.
 
 ### Build ngspice from source
+
+To have version 47 for work outside FerroSchem too, build it:
 
 ```sh
 sudo apt install build-essential bison flex autoconf automake libtool libreadline-dev
@@ -57,16 +55,18 @@ curl -LO https://downloads.sourceforge.net/project/ngspice/ng-spice-rework/47/ng
 tar -xzf ngspice-47.tar.gz
 cd ngspice-47
 mkdir release && cd release
-../configure --enable-xspice --enable-cider --with-readline=yes
+../configure --enable-xspice --enable-cider --with-readline=yes --without-x
 make -j"$(nproc)"
 sudo make install
 ```
+
+`--without-x` leaves out ngspice's own plot windows. FerroSchem does not use them.
 
 ## A PDK
 
 [ciel](https://github.com/fossi-foundation/ciel) downloads ready-built PDKs.
 
-1. Install it with pipx. On Fedora, use `sudo dnf install pipx` for the first line:
+1. Install it with pipx:
 
    ```sh
    sudo apt install pipx
@@ -81,46 +81,79 @@ sudo make install
    ciel enable --pdk-family sky130 <version>
    ```
 
-For the other PDKs, use `--pdk-family gf180mcu` or `--pdk-family ihp-sg13`. FerroSchem finds the PDKs
-in `~/.ciel` by itself. [Set up a PDK](/guides/pdks/) shows how to use one.
+For the other PDKs, use `--pdk-family gf180mcu` or `--pdk-family ihp-sg13`. IHP needs
+[one more step](#ihp-sg13g2-transistors). All three together take about 7 GB.
+
+FerroSchem finds the PDKs in `~/.ciel` by itself. [Set up a PDK](/guides/pdks/) shows how to use one.
 
 ## Verilog and VHDL
 
-| Simulator | Ubuntu, Debian | Fedora |
-| --- | --- | --- |
-| Icarus Verilog, the default for Verilog | `sudo apt install iverilog` | `sudo dnf install iverilog` |
-| Verilator, for large designs and long runs | `sudo apt install verilator build-essential` | `sudo dnf install verilator gcc-c++ make` |
-| GHDL, for VHDL | `sudo apt install ghdl ghdl-llvm clang` | `sudo dnf install ghdl` |
+| Simulator | Install |
+| --- | --- |
+| Icarus Verilog, the default for Verilog | `sudo apt install iverilog` |
+| Verilator, for large designs, long runs and Verilog blocks | `sudo apt install verilator build-essential` |
+| GHDL, for VHDL | `sudo apt install ghdl ghdl-llvm clang` |
 
-Ubuntu 24.04 has GHDL 4. It runs VHDL testbenches, but a VHDL block in a schematic needs GHDL 5.
+All three run testbenches. For a [block in a schematic](/guides/digital/), use Verilator or GHDL: Ubuntu's
+Icarus Verilog lacks the library that ngspice needs for it. Choose Verilator in your
+[workspace](/guides/workspaces/):
+
+```sh
+ferroschem-cli config set digital.simulator verilator
+```
 
 ## Verilog-A and C models
 
-**Verilog-A** models need OpenVAF. Download the Linux program from the
-[OpenVAF download page](https://openvaf.github.io/download), then:
+**Verilog-A** models need OpenVAF, and OpenVAF needs a library of LLVM 18:
 
 ```sh
-tar -xzf openvaf_*_linux_amd64.tar.gz
-mv openvaf ~/.local/bin/
+sudo apt install libllvm18
 ```
 
-**Code models** written in C need a C compiler: `sudo apt install build-essential`, or
-`sudo dnf install gcc` on Fedora.
+From the [OpenVAF-Reloaded releases](https://github.com/OpenVAF/OpenVAF-Reloaded/releases), download the file
+that ends in `linux-x86_64.tar.gz`. Then, in the folder with the download:
+
+```sh
+tar -xzf openvaf-r-*-linux-x86_64.tar.gz
+mv openvaf-r-*-linux-x86_64/bin/openvaf-r ~/.local/bin/openvaf
+```
+
+The last line also renames the program: FerroSchem looks for `openvaf`.
+
+**Code models** written in C need a C compiler: `sudo apt install build-essential`.
+
+### IHP SG13G2 transistors
+
+The IHP PDK comes with its transistor models as Verilog-A source. Compile them once, with the script that
+the PDK brings along:
+
+```sh
+cd ~/.ciel/ihp-sg13g2/libs.tech/verilog-a
+bash openvaf-compile-va.sh
+```
+
+The folder `~/.ciel/ihp-sg13g2/libs.tech/ngspice/osdi` then holds six `.osdi` files.
 
 ## Layout tools
 
-| Tool | Ubuntu | Debian 13 | Fedora |
-| --- | --- | --- | --- |
-| KLayout | The `.deb` from the [KLayout download page](https://www.klayout.de/build.html) | `sudo apt install klayout` | The `.rpm` from the same page |
-| Magic | [Build it](#build-magic) | [Build it](#build-magic) | `sudo dnf install magic` |
-| Netgen | `sudo apt install netgen-lvs` | `sudo apt install netgen-lvs` | [Build it](#build-netgen) |
+| Tool | How to get it |
+| --- | --- |
+| KLayout, for DRC and LVS | [Install the project's package](#install-klayout) |
+| Magic, for DRC and extraction | [Build it](#build-magic) |
+| Netgen, for LVS | [Build it](#build-netgen) |
 
-Ubuntu's own Magic and KLayout packages are too old for the newest PDK files.
+KLayout is the quick way to check a layout; only extraction needs Magic.
 
-On Ubuntu and Debian the program is called `netgen-lvs`. Link it to the name FerroSchem looks for:
+Do not use Ubuntu's own packages of Magic and Netgen. Its Magic is too old for the PDK files, and FerroSchem
+does not understand the reports of its Netgen. The Ubuntu package called `netgen` is another program.
+
+### Install KLayout
+
+From the [KLayout download page](https://www.klayout.de/build.html), download the `.deb` for your Ubuntu
+version. Then, in the folder with the download:
 
 ```sh
-ln -sf /usr/bin/netgen-lvs ~/.local/bin/netgen
+sudo apt install ./klayout_*_amd64.deb
 ```
 
 ### Build Magic
@@ -138,12 +171,13 @@ sudo make install
 
 ### Build Netgen
 
-It needs the same packages as Magic.
+It needs the same packages as Magic. The `CFLAGS` setting is for Ubuntu's new C compiler, which refuses
+Netgen's older code without it:
 
 ```sh
 git clone https://github.com/RTimothyEdwards/netgen
 cd netgen
-./configure
+CFLAGS="-O2 -std=gnu17" ./configure
 make
 sudo make install
 ```
@@ -151,8 +185,7 @@ sudo make install
 ## Python and Tcl
 
 Python 3 is already installed. For the [Python package](/guides/python/), also run
-`sudo apt install python3-venv` on Ubuntu and Debian. For Tcl, use `sudo apt install tcl` or
-`sudo dnf install tcl`.
+`sudo apt install python3-venv`. For Tcl, use `sudo apt install tcl`.
 
 ## Check it
 
