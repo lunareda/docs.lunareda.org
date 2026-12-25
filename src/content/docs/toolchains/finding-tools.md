@@ -34,6 +34,7 @@ Paths in a workspace file are used only after you trust that workspace once; see
 | System | Folders |
 | --- | --- |
 | macOS and Linux | `/opt/homebrew/bin`, `/usr/local/bin`, `~/.local/bin`, `/opt/oss-cad-suite/bin` and similar |
+| macOS, also | KLayout in **Applications** |
 | Windows | The folders of ngspice, Icarus Verilog, GHDL, KLayout and Python under `C:\Program Files`, `C:\Spice64\bin`, your account's own programs folder, and `C:\msys64\ucrt64\bin` |
 
 An app you open with a double-click does not get your terminal's `PATH`. On macOS and Linux, FerroSchem asks
