@@ -61,6 +61,9 @@ On a schematic, these keys pick a part and start placing it:
 | Key | What it does |
 | --- | --- |
 | <kbd>M</kbd> | Move the selection |
+| <kbd>Shift</kbd>+<kbd>M</kbd> | Drag the selection with connected wires (rubberband) |
+| <kbd>Tab</kbd> (while moving) | Cycle wire rubberband mode for the current drag (Off / Ortho / Straight) |
+| <kbd>U</kbd> | Cycle default wire rubberband mode (Off / Ortho / Straight) |
 | <kbd>Shift</kbd>+<kbd>R</kbd> or <kbd>Ctrl</kbd>+<kbd>R</kbd> | Rotate |
 | <kbd>X</kbd> or <kbd>Shift</kbd>+<kbd>F</kbd> | Flip left to right |
 | <kbd>Y</kbd> | Flip top to bottom |
@@ -101,7 +104,9 @@ With the pointer over a FerroSignal plot:
 | --- | --- |
 | <kbd>F</kbd> | Fit every trace in view |
 | <kbd>+</kbd> / <kbd>-</kbd> | Zoom along the X axis |
-| <kbd>Shift</kbd>+<kbd>+</kbd> / <kbd>Shift</kbd>+<kbd>-</kbd> | Zoom along the Y axis |
+| <kbd>Alt</kbd>+<kbd>+</kbd> / <kbd>Alt</kbd>+<kbd>-</kbd> | Zoom along the Y axis |
+| Right-drag, <kbd>Space</kbd>+drag, <kbd>Alt</kbd>+drag, or middle-drag | Pan X and Y freely |
+| Drag on plot | 2D box zoom (<kbd>Esc</kbd> cancels) |
 | <kbd>[</kbd> / <kbd>]</kbd> or <kbd>Page Up</kbd> / <kbd>Page Down</kbd> | Pan left and right |
 | <kbd>Backspace</kbd> | Undo the last zoom |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Undo and redo view changes |

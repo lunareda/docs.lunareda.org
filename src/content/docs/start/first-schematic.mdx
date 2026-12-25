@@ -125,8 +125,8 @@ to save an xschem file.
 
 1. Press <kbd>S</kbd>, or choose **Simulate → SPICE Directive / Analysis...**. **Transient** is already
    chosen: it shows how voltages change over time.
-2. Set **Stop Time** to `20n`, and leave the rest as it is.
-3. Press **Save & Run**. The choice is kept on the sheet as a `.tran` line, so from now on
+2. Set **Stop Time** to `20n`, and leave the rest as it is (**Print Step TSTEP** stays `auto`, which computes `Stop Time / 1000` = `20p` in the `.tran 20p 20n` preview).
+3. Press **Save & Run** (or **Save to Schematic** to save without running yet). The choice is kept on the sheet as a `.tran` line, so from now on
    <kbd>F5</kbd>, or **Run** at the top, is enough.
 
 <Shot small src={analysis} alt="The Add Simulation Command window: Transient with a stop time of 20n." />
