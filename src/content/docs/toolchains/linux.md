@@ -1,6 +1,6 @@
 ---
 title: Tools on Linux
-description: Install ngspice, a PDK, Verilog and VHDL simulators, OpenVAF, Magic, Netgen, KLayout and Python for FerroSchem on Ubuntu.
+description: Install ngspice, a PDK, Verilog and VHDL tools, LibreLane, OpenVAF, Magic, Netgen, KLayout and Python for FerroSchem on Ubuntu.
 ---
 
 FerroSchem draws, checks and simulates on its own. Install the tools below only for the work you do.
@@ -17,6 +17,8 @@ same tools, but their package names and versions differ. For a Raspberry Pi, see
 | Draw, check and simulate | Nothing: ngspice comes with FerroSchem |
 | Design for a real chip process | [A PDK](#a-pdk) |
 | Run Verilog or VHDL | [Icarus Verilog, Verilator or GHDL](#verilog-and-vhdl) |
+| Format or draw Verilog, or test it with Python | [Verible, Yosys or cocotb](#more-tools-for-verilog) |
+| Make a layout from Verilog | [LibreLane](#librelane) |
 | Use Verilog-A or C models | [OpenVAF or a C compiler](#verilog-a-and-c-models) |
 | Check a layout | [KLayout, or Magic and Netgen](#layout-tools) |
 | Run Python scripts | [Python 3](#python-and-tcl) |
@@ -49,7 +51,7 @@ took almost 4 minutes on our computer, and about half a minute with version 47.
 To have version 47 for work outside FerroSchem too, build it:
 
 ```sh
-sudo apt install build-essential bison flex autoconf automake libtool libreadline-dev
+sudo apt install build-essential curl bison flex autoconf automake libtool libreadline-dev
 
 curl -LO https://downloads.sourceforge.net/project/ngspice/ng-spice-rework/47/ngspice-47.tar.gz
 tar -xzf ngspice-47.tar.gz
@@ -94,13 +96,89 @@ FerroSchem finds the PDKs in `~/.ciel` by itself. [Set up a PDK](/guides/pdks/) 
 | Verilator, for large designs, long runs and Verilog blocks | `sudo apt install verilator build-essential` |
 | GHDL, for VHDL | `sudo apt install ghdl ghdl-llvm clang` |
 
-All three run testbenches. For a [block in a schematic](/guides/digital/), use Verilator or GHDL: Ubuntu's
-Icarus Verilog lacks the library that ngspice needs for it. Choose Verilator in your
-[workspace](/guides/workspaces/):
+All three run testbenches. For a [block in a schematic](/guides/digital/), install Verilator or GHDL: Ubuntu's
+Icarus Verilog lacks the library that ngspice needs for it, so FerroSchem uses Verilator there by itself.
+
+## More tools for Verilog
+
+### Verible
+
+It formats Verilog. From the [Verible releases](https://github.com/chipsalliance/verible/releases), download the file
+that ends in `linux-static-x86_64.tar.gz`. Then, in the folder with the download:
 
 ```sh
-ferroschem-cli config set digital.simulator verilator
+tar -xzf verible-*-linux-static-x86_64.tar.gz
+mv verible-*/bin/verible-verilog-format ~/.local/bin/
 ```
+
+### Yosys
+
+It draws a schematic from Verilog:
+
+```sh
+sudo apt install yosys
+```
+
+### cocotb
+
+It runs tests written in Python, with Icarus Verilog or Verilator. Ubuntu does not let you add packages to its own Python, so
+cocotb gets an environment of its own:
+
+```sh
+sudo apt install python3-venv python3-dev
+python3 -m venv ~/.local/opt/cocotb
+~/.local/opt/cocotb/bin/python -m pip install cocotb
+```
+
+Then tell FerroSchem to use it. In the app, open **Preferences > Tools** and set **Python** to
+`/home/<you>/.local/opt/cocotb/bin/python`. On the command line, in the folder of your workspace:
+
+```sh
+ferroschem-cli config set tools.python "~/.local/opt/cocotb/bin/python" --local
+```
+
+### LibreLane
+
+It makes a layout from Verilog, and starts many other programs to do so. It also needs [a PDK](#a-pdk). Choose one way.
+
+**With a container,** when you already use Docker or Podman:
+
+1. For Docker, install [Docker Engine](https://docs.docker.com/engine/install/ubuntu/), and
+   [let your account use it](https://docs.docker.com/engine/install/linux-postinstall/). `docker run hello-world`
+   must work without `sudo`.
+2. Install LibreLane with pipx:
+
+   ```sh
+   sudo apt install pipx
+   pipx install librelane
+   pipx ensurepath
+   ```
+
+The first layout downloads the container, so it takes much longer than the next ones. The download has 1.8 GB and
+takes about 8 GB on your disk.
+
+**With Nix,** which brings all the programs:
+
+1. Install Nix with the command under **Installing Nix** on
+   [LibreLane's page for Linux](https://librelane.readthedocs.io/en/latest/installation/nix_installation/installation_linux.html). Use
+   that command and not Ubuntu's package: it also sets where the finished programs come from.
+2. Open a new terminal, and install LibreLane:
+
+   ```sh
+   nix profile install github:librelane/librelane/3.1.1
+   ```
+
+This takes about 6 GB on your disk. The download can take a while.
+
+To try either one, make a new digital workspace and its layout:
+
+```sh
+ferroschem-cli new my-block --kind digital --pdk sky130A
+cd my-block
+ferroschem-cli hdl layout
+```
+
+[Make a layout](/guides/digital/#make-a-layout) shows the same in the app.
 
 ## Verilog-A and C models
 
@@ -115,10 +193,8 @@ that ends in `linux-x86_64.tar.gz`. Then, in the folder with the download:
 
 ```sh
 tar -xzf openvaf-r-*-linux-x86_64.tar.gz
-mv openvaf-r-*-linux-x86_64/bin/openvaf-r ~/.local/bin/openvaf
+mv openvaf-r-*-linux-x86_64/bin/openvaf-r ~/.local/bin/
 ```
-
-The last line also renames the program: FerroSchem looks for `openvaf`.
 
 **Code models** written in C need a C compiler: `sudo apt install build-essential`.
 
@@ -140,12 +216,12 @@ The folder `~/.ciel/ihp-sg13g2/libs.tech/ngspice/osdi` then holds six `.osdi` fi
 | --- | --- |
 | KLayout, for DRC and LVS | [Install the project's package](#install-klayout) |
 | Magic, for DRC and extraction | [Build it](#build-magic) |
-| Netgen, for LVS | [Build it](#build-netgen) |
+| Netgen, for LVS | `sudo apt install netgen-lvs` |
 
 KLayout is the quick way to check a layout; only extraction needs Magic.
 
-Do not use Ubuntu's own packages of Magic and Netgen. Its Magic is too old for the PDK files, and FerroSchem
-does not understand the reports of its Netgen. The Ubuntu package called `netgen` is another program.
+Do not use Ubuntu's own package of Magic: it is too old for the PDK files. The Ubuntu package called `netgen` is
+another program; the right one is `netgen-lvs`.
 
 ### Install KLayout
 
@@ -171,7 +247,7 @@ sudo make install
 
 ### Build Netgen
 
-It needs the same packages as Magic. The `CFLAGS` setting is for Ubuntu's new C compiler, which refuses
+You only need this for a newer version than Ubuntu's. It needs the same packages as Magic. The `CFLAGS` setting is for Ubuntu's new C compiler, which refuses
 Netgen's older code without it:
 
 ```sh
@@ -192,6 +268,9 @@ Python 3 is already installed. For the [Python package](/guides/python/), also r
 ```sh
 ferroschem-cli doctor
 ```
+
+On Ubuntu it lists one problem at the end, about Icarus Verilog inside analog simulations. That is normal, and Verilator does
+that job.
 
 In the app, **Preferences > Tools** shows each tool with its path and version. After you install
 something, click **Detect again**. If a tool is missing there, see

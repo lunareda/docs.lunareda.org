@@ -21,7 +21,8 @@ The chip. On the left Verilog code, on the right transistors. Tap any picture to
 </Shot>
 
 **You need** what the [digital tutorial](/start/digital-pwm/) needs, [ngspice](/toolchains/), and
-[Magic and Netgen](/toolchains/) for the layout checks. On macOS, use <kbd>Cmd</kbd> wherever this page says
+[Magic and Netgen](/toolchains/) for the layout checks. On Ubuntu, install
+[Verilator](/toolchains/linux/#verilog-and-vhdl) too: Ubuntu's Icarus Verilog cannot run beside ngspice. On macOS, use <kbd>Cmd</kbd> wherever this page says
 <kbd>Ctrl</kbd>.
 
 The finished design: [download my-pwm.zip](/examples/my-pwm.zip), or see it
@@ -32,8 +33,8 @@ The finished design: [download my-pwm.zip](/examples/my-pwm.zip), or see it
 Open the workspace `my-pwm` from the digital tutorial. It has the block's code in `rtl/pwm.v` and its finished
 layout in `layout/pwm/`. If you have not done that tutorial, open the downloaded one.
 
-Open the workspace files with the first button at the top left, press **New Schematic in Workspace...**, and name the sheet
-`pwm_driver`.
+In the workspace files on the left, press **New Schematic in Workspace...**, and name the sheet `pwm_driver`. If the files are
+not shown, press the first button at the top left.
 
 ## 2. Turn the code into a part
 
@@ -95,7 +96,7 @@ Press <kbd>S</kbd>. FerroSchem warns that the clock would repeat about 250,000 t
 
 <Shot small src={analysis} alt="The simulation window: Transient with a stop time of 1.4u and the rest on auto." />
 
-ngspice simulates the transistors, and Icarus Verilog runs your code beside it. FerroSchem puts the converters between the two, and both
+ngspice simulates the transistors, and your Verilog simulator runs your code beside it. FerroSchem puts the converters between the two, and both
 come out on one time axis:
 
 <Shot src={run} alt="The waveforms: led is high for 100 of every 320 nanoseconds, above the clock.">
