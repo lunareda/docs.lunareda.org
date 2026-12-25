@@ -5,6 +5,7 @@ import starlight from "@astrojs/starlight";
 export default defineConfig({
   site: "https://docs.ferromicro.org",
   trailingSlash: "always",
+  devToolbar: { enabled: false },
   build: { format: "directory" },
   integrations: [
     starlight({
@@ -26,6 +27,9 @@ export default defineConfig({
           label: "Start here",
           items: [
             { label: "Your first schematic", slug: "start/first-schematic" },
+            { label: "Analog: an amplifier", slug: "start/analog-amplifier" },
+            { label: "Digital: a PWM block", slug: "start/digital-pwm" },
+            { label: "Mixed: Verilog and transistors", slug: "start/mixed-led-driver" },
             { label: "Tutorials and examples", slug: "start/tutorials" },
           ],
         },

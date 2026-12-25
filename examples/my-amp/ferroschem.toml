@@ -1,0 +1,29 @@
+# FerroSchem workspace settings. Commit this file with the design.
+# Paths for this machine only go in ferroschem.local.toml, which is not committed.
+
+[workspace]
+schema = 1
+
+[project]
+name = "my-amp"
+
+[pdk]
+name = "sky130A"
+# corner = "tt"
+
+[libraries]
+search_paths = ["designs"]
+
+# [tools]
+# Outside programs. Leave a tool out to have it found on PATH.
+# ngspice = "ngspice"
+
+# [corners.tt]
+# lib = "tt"
+# temperature = 27
+
+# [testbenches.example]
+# file = "designs/tb_example.sch"
+# analysis = "tran 1n 1u"
+# corners = ["tt"]
+# limits = { "v(out)" = { min = 0, max = 1.8 } }

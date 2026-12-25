@@ -1,0 +1,146 @@
+---
+title: "Mixed: Verilog and transistors in one chip"
+description: Put a Verilog block beside a transistor stage, simulate both at once, and check the chip layout they make together.
+---
+
+import Shot from "../../../components/Shot.astro";
+import symbol from "../../../assets/tutorials/mixed/symbol.webp";
+import driver from "../../../assets/tutorials/mixed/driver.webp";
+import testbench from "../../../assets/tutorials/mixed/testbench.webp";
+import analysis from "../../../assets/tutorials/mixed/analysis.webp";
+import run from "../../../assets/tutorials/mixed/run.webp";
+import placed from "../../../assets/tutorials/mixed/placed.webp";
+import chip from "../../../assets/tutorials/mixed/chip.webp";
+import lvs from "../../../assets/tutorials/mixed/lvs.webp";
+
+Most chips are part digital and part analog. This tutorial puts the two together: the PWM block from the
+[digital tutorial](/start/digital-pwm/) gets an output stage of transistors, and both are simulated in one run.
+
+<Shot src={driver} alt="The chip's schematic: the PWM block on the left, and two inverters of transistors that drive the output led on the right.">
+The chip. On the left Verilog code, on the right transistors. Tap any picture to see it in full size.
+</Shot>
+
+**You need** what the [digital tutorial](/start/digital-pwm/) needs, [ngspice](/toolchains/), and
+[Magic and Netgen](/toolchains/) for the layout checks. On macOS, use <kbd>Cmd</kbd> wherever this page says
+<kbd>Ctrl</kbd>.
+
+The finished design: [download my-pwm.zip](/examples/my-pwm.zip), or see it
+[on GitHub](https://github.com/ferromicro/docs.ferromicro.org/tree/main/examples/my-pwm). It is the same workspace as in the digital tutorial.
+
+## 1. Open the workspace
+
+Open the workspace `my-pwm` from the digital tutorial. It has the block's code in `rtl/pwm.v` and its finished
+layout in `layout/pwm/`. If you have not done that tutorial, open the downloaded one.
+
+Open the workspace files with the first button at the top left, press **New Schematic in Workspace...**, and name the sheet
+`pwm_driver`.
+
+## 2. Turn the code into a part
+
+1. Go to the tab of `pwm.v` and press **Make Symbol** above the code.
+2. FerroSchem goes back to your sheet, with the new part at the pointer. Click to place it.
+
+<Shot small src={symbol} alt="The symbol of the block: clk, rst_n and duty[3:0] on the left, out on the right, VPWR and VGND at the bottom." />
+
+The pins come from the code. `duty[3:0]` is a **bus**: four wires drawn as one. `VPWR` and `VGND` are not in the
+code: they are there because the block has a layout, and a layout needs a supply.
+
+The part is still your Verilog. To get to the code, right-click it and choose **Show in Source**.
+
+## 3. Add the output stage
+
+The gates in the block are small. To drive something bigger, they need stronger transistors behind them. Two inverters in a row
+do that, the second six times wider than the first.
+
+Place these parts with <kbd>A</kbd> and wire them with <kbd>W</kbd>, as in the picture at the top:
+
+| Part | Name | `W` | `nf` | `body` |
+| --- | --- | --- | --- | --- |
+| `pfet3_01v8` | M1 | `2` | `1` | `VPWR` |
+| `nfet3_01v8` | M2 | `1` | `1` | `VGND` |
+| `pfet3_01v8` | M3 | `12` | `4` | `VPWR` |
+| `nfet3_01v8` | M4 | `6` | `4` | `VGND` |
+
+- `L` is `0.15` for all of them, the shortest this process allows.
+- `nf` is the number of fingers: a wide transistor is folded into several narrow ones side by side.
+- The `3` in `pfet3` means three pins. The fourth, the body, goes to the net you name in `body`.
+
+Then add an `ipin` for `clk`, `rst_n` and `duty[3:0]`, an `opin` for `led`, and an `iopin` for `VPWR` and `VGND`. Two
+`lab_pin` with the names `VPWR` and `VGND` connect the supply pins of the block.
+
+Check it with **Inspect → Run ERC**, save it, and choose **Schematic → Make Symbol (Power Top/Bottom)**. Save the symbol too.
+
+## 4. Build a test sheet
+
+Make a sheet `tb_driver` and place:
+
+| Part | Value | What it is for |
+| --- | --- | --- |
+| `pwm_driver` | | Your chip, with a `vdd` on top and a `gnd` at the bottom |
+| `vsource` V1 | `1.8` | The supply |
+| `vsource` V2 | `pulse(0 1.8 10n 0.1n 0.1n 9.9n 20n)` | The clock: 20 ns for each period, so 50 MHz |
+| `vsource` V3 | `pulse(0 1.8 34n 0.1n)` | The reset. It ends after 34 ns |
+| `capa` | `200f` | The load on `led` |
+| `corner` | `tt` | The transistor models of the PDK |
+
+Name the nets with `lab_pin`: `clk`, `rst_n` and `led`. On `duty[3:0]` goes the name `0,VDD,0,VDD`. That is one net for each of
+the four wires, from bit 3 down to bit 0. It reads 0101, which is 5.
+
+<Shot src={testbench} alt="The test sheet with the chip, its supply, clock and reset sources, and the load capacitor." />
+
+## 5. Simulate both at once
+
+Press <kbd>S</kbd>. FerroSchem warns that the clock would repeat about 250,000 times until the Stop Time it starts with. Set
+**Stop Time** to `1.4u`, which is enough for four pulses, and press **Save & Run**.
+
+<Shot small src={analysis} alt="The simulation window: Transient with a stop time of 1.4u and the rest on auto." />
+
+ngspice simulates the transistors, and Icarus Verilog runs your code beside it. FerroSchem puts the converters between the two, and both
+come out on one time axis:
+
+<Shot src={run} alt="The waveforms: led is high for 100 of every 320 nanoseconds, above the clock.">
+To give the clock a plot of its own, right-click `v(clk)` in the legend and choose **Move to Pane > New Pane**.
+</Shot>
+
+`led` is high for 100 ns of every 320 ns. That is 5 of 16 clock periods, just what `duty` asks for. The first round stays low,
+because the block takes a new `duty` only at the end of a round.
+
+To try another brightness, change the name on `duty[3:0]`. `VDD,0,0,0` is 8, so half of the time.
+
+## 6. Start the chip layout
+
+Go to `pwm_driver.fsch` and choose **File > New Layout**. Turn on **Schematic** and press **Place missing devices**:
+
+<Shot src={placed} alt="The finished layout of the block in the middle, and the four transistors at its lower left corner. Thin lines show what is still to be wired." />
+
+FerroSchem takes the block's finished layout and places it like any other device. The four transistors are the small group at the lower
+left. That is how much smaller they are than the digital block.
+
+What is left is wiring, with the same tools as in the [analog tutorial](/start/analog-amplifier/#8-wire-it). It takes a while, so
+this page goes on with the finished one.
+
+## 7. Check the finished chip
+
+The downloaded workspace has the chip fully wired. Open it, go to `pwm_driver.fsch`, and then open `pwm_driver.gds`:
+
+<Shot small src={chip} alt="The finished chip: the digital block, and below it the transistors, joined by a few long wires." />
+
+Press **Checks**, then **Run DRC**, and **Run LVS** on the **LVS** page:
+
+<Shot small src={lvs} alt="The Layout Checks panel: the layout matches the schematic, with 5 devices and 11 nets." />
+
+LVS counts five devices: the four transistors and the block. It looks inside the block too, and compares its gates with those made
+from your Verilog.
+
+## What you have done
+
+You have seen the whole way of a mixed chip: code becomes a part, the part works beside transistors, both are simulated
+together, and one check covers the layout of both.
+
+## Next
+
+- [Verilog and VHDL](/guides/digital/#mixed-analog-and-digital-runs): more on mixed runs
+- [Draw and check a layout](/guides/layout/)
+- [pwm-led-driver](https://github.com/ferromicro/ferroschem-examples/tree/main/pwm-led-driver): the same chip, checked at seven
+  corners
+- [Tutorials and examples](/start/tutorials/): bigger designs to open and study

@@ -1,0 +1,215 @@
+---
+title: "Digital: a PWM block, from Verilog to layout"
+description: Write a small Verilog block, test it, read its waveforms and turn it into a chip layout, without drawing a schematic.
+---
+
+import Shot from "../../../components/Shot.astro";
+import newWorkspace from "../../../assets/tutorials/pwm/new.webp";
+import error from "../../../assets/tutorials/pwm/error.webp";
+import schematic from "../../../assets/tutorials/pwm/schematic.webp";
+import wave from "../../../assets/tutorials/pwm/wave.webp";
+import tests from "../../../assets/tutorials/pwm/tests.webp";
+import fail from "../../../assets/tutorials/pwm/fail.webp";
+import making from "../../../assets/tutorials/pwm/making.webp";
+import layout from "../../../assets/tutorials/pwm/layout.webp";
+import link from "../../../assets/tutorials/pwm/link.webp";
+
+This tutorial makes a digital block without drawing a single gate. You write what it does in Verilog, test it, and
+FerroSchem turns it into a chip layout. The code is given, so you can follow along without knowing Verilog.
+
+<Shot src={layout} alt="FerroSchem with the finished layout of the block on the left, and on the right the Digital panel with the passed tests and the results of the layout run.">
+What you will have at the end. Tap any picture to see it in full size.
+</Shot>
+
+The block is a **PWM** (pulse width modulator). It switches its output on and off so fast that a lamp or a motor
+only sees the average. On for a quarter of the time gives a quarter of the brightness.
+
+On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
+
+**You need:**
+
+- the FerroSchem desktop app
+- [Icarus Verilog](/toolchains/), to check and run the code
+- for the drawing in step 3: [Yosys](/toolchains/)
+- for the layout in step 6: [LibreLane](/guides/digital/#what-a-layout-needs) and the full SKY130 PDK, from
+  [Download a PDK](/guides/pdks/#download-a-pdk)
+
+The finished design: [download my-pwm.zip](/examples/my-pwm.zip), or see it
+[on GitHub](https://github.com/ferromicro/docs.ferromicro.org/tree/main/examples/my-pwm). Unpack it and open the folder with
+**Home > Workspace > Open Workspace...**, to compare it with yours or to skip a part. It also holds the files of the
+[mixed tutorial](/start/mixed-led-driver/), which goes on from here.
+
+## 1. Make a workspace
+
+1. Open **Home > Workspace** and press **New Workspace...**.
+2. Pick a folder, and type `my-pwm` as the new subfolder.
+3. Set **For** to **Digital**, and choose **SKY130 (sky130A)** as the PDK.
+4. Press **Create Workspace**.
+
+<Shot small src={newWorkspace} alt="The New Workspace window: new subfolder my-pwm, Digital, and SKY130 as the PDK." />
+
+The new workspace holds a small counter with its test, as an example to look at. Yours goes beside it.
+
+- `rtl/` is for the design. RTL (register transfer level) is the usual name for Verilog that becomes hardware.
+- `tb/` is for the tests.
+- `layout/` is where finished layouts go.
+
+## 2. Write the block
+
+Open the workspace files with the first button at the top left. Right-click the folder `rtl/`, choose
+**New Verilog File...**, and name the file `pwm`. Replace what is in it with this:
+
+```verilog
+// Pulse width modulator: `out` is high for `duty` of every 16 clock periods.
+module pwm (
+    input  wire       clk,
+    input  wire       rst_n,
+    input  wire [3:0] duty,
+    output reg        out
+);
+    reg [3:0] count;
+    reg [3:0] level;
+
+    always @(posedge clk or negedge rst_n)
+        if (!rst_n) begin
+            count <= 4'd0;
+            level <= 4'd0;
+            out   <= 1'b0;
+        end else begin
+            count <= count + 4'd1;
+            if (count == 4'd15) level <= duty;
+            out <= count < level;
+        end
+endmodule
+```
+
+`count` goes from 0 to 15 and starts again. `out` is high while `count` is below `level`. So with a `duty` of 4, the output is
+high for 4 of every 16 clock periods. A new `duty` is taken only when a round is over, so no pulse is cut short.
+
+FerroSchem checks the code each time you pause. Try it: delete the `;` at the end of line 15.
+
+<Shot src={error} alt="The editor with pwm.v. Line 16 is marked red, because the semicolon before it is missing." />
+
+The mark is on line 16, because only there is it clear that something is missing. Put the `;` back, and save with
+<kbd>Ctrl</kbd>+<kbd>S</kbd>.
+
+## 3. See it as a drawing
+
+Press **Schematic** above the code. FerroSchem draws what the code means:
+
+<Shot src={schematic} alt="The right half of the drawing: a comparison with 15, the level register, a less-than comparison and the output register.">
+The right half of the drawing.
+</Shot>
+
+`== 15` finds the end of a round, and the register behind it then takes the new `level`. `<` compares it with `count`, and the
+last register is the output. It is a quick way to see whether the code says what you meant.
+
+## 4. Test it
+
+A digital testbench is Verilog too. It feeds the block with inputs and checks what comes out. Right-click `tb/`, make a file
+`tb_pwm`, and put this in it:
+
+```verilog
+// Counts how long `out` is high, for every value of `duty`.
+`timescale 1ns / 1ps
+module tb_pwm;
+    reg        clk = 1'b0;
+    reg        rst_n = 1'b0;
+    reg  [3:0] duty = 4'd0;
+    wire       out;
+    integer    value;
+    integer    high;
+
+    pwm dut (
+        .clk  (clk),
+        .rst_n(rst_n),
+        .duty (duty),
+        .out  (out)
+    );
+
+    always #10 clk = ~clk;
+
+    initial begin
+        repeat (2) @(negedge clk);
+        rst_n = 1'b1;
+        for (value = 0; value < 16; value = value + 1) begin
+            duty = value[3:0];
+            repeat (32) @(negedge clk);  // let the new duty take effect
+            high = 0;
+            repeat (16) begin
+                @(negedge clk);
+                if (out) high = high + 1;
+            end
+            if (high != value) $error("duty %0d gives %0d high periods", value, high);
+        end
+        $display("all 16 duty values are right");
+        $finish;
+    end
+endmodule
+```
+
+It tries all 16 values of `duty` and counts how long the output is high. When a count is wrong, it reports an error.
+
+Save it and press **Run** above the code. The waveforms open in FerroSignal:
+
+<Shot src={wave} alt="Waveforms of the test. The pulses of out get wider each time duty goes up." />
+
+`duty` goes up step by step, and the pulses of `out` get wider with it. Turn the scroll wheel over the plot to zoom in.
+
+## 5. Run all tests
+
+The **Digital** panel opened with the run. If you closed it, choose **View > Digital Sources**. Under **Tests**, press
+**Run All**:
+
+<Shot src={tests} alt="The Digital panel: tb_counter and tb_pwm have both passed." />
+
+To see what a failure looks like, change `count < level` to `count <= level` in `pwm.v`, and run them again:
+
+<Shot small src={fail} alt="The Digital panel with tb_pwm failed. The messages say duty 0 gives 1 high periods, duty 1 gives 2, and so on." />
+
+Every value is one too high. Click a message to go to the line that reported it. This is what tests are for: such a mistake is
+easy to miss in the waveforms. Change it back before you go on.
+
+## 6. Make the layout
+
+Now FerroSchem turns the code into a chip layout. Open **Layout** in the Digital panel:
+
+1. Choose `pwm` as the **Module**.
+2. Leave the **Clock** at `clk` and the **Period (ns)** at `20`. The clock then runs at 50 MHz.
+3. Press **Make Layout**.
+
+The panel shows the step it is at. It takes about a minute.
+
+<Shot small src={making} alt="The layout run under way in the Digital panel: Clock tree, step 35 of about 78." />
+
+A lot happens in that minute. The code is turned into gates, the gates are placed in rows, a clock network is built, and
+everything is wired. The gates are **standard cells**: small finished layouts, such as an inverter or a flip-flop, that come with
+the PDK.
+
+The layout opens when it is done, and the panel shows what came of it:
+
+- **Clean, and fast enough for its clock** is the answer you want.
+- **Setup slack** is the time left over in each clock period. Here it is about 14 of the 20 ns, so the block could run much faster.
+- **DRC**, **LVS** and **Antennas** are the checks of the finished layout. The
+  [analog tutorial](/start/analog-amplifier/#10-check-the-layout) explains the first two.
+
+## 7. From the code to the chip
+
+Code, waveforms and layout are linked. Go to `pwm.v`, right-click `level` in line 19, and choose
+**Show in Layout**:
+
+<Shot src={link} alt="The layout, darkened, with the wires of level in bright red." />
+
+These are the real wires that carry `level`. **Show in Waveforms** in the same menu takes you to the signal in the last run.
+
+## What you have done
+
+You have written a block, tested every case of it, and made a layout that passes its checks. The results are in
+`layout/pwm/`, ready to be used in a bigger chip.
+
+## Next
+
+- [Mixed: Verilog and transistors in one chip](/start/mixed-led-driver/): give this block an output stage of transistors
+- [Verilog and VHDL](/guides/digital/): all the tools and keys, and tests in Python
+- [Read waveforms in FerroSignal](/guides/ferrosignal/)
+- A bigger one: [pwm-controller](https://github.com/ferromicro/ferroschem-examples/tree/main/pwm-controller), three such blocks that drive a colour LED

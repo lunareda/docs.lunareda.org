@@ -26,8 +26,10 @@ npm run check    # build, then check links, outside hosts and page sizes
   - `guides/`: xschem files, workspaces, PDKs, simulation, external models, Verilog and VHDL,
     FerroSignal, layout checks, undo history and recovery, phones, AI agents.
   - `reference/`: keyboard shortcuts, command line, commands, file formats, licences and privacy.
-- `public/examples/inverter.fsch` is the sheet drawn in "Your first schematic". The drawings and the plot
-  in `src/assets/inverter-*.svg` are exported from it with `ferroschem-cli`.
+- `examples/` holds the finished designs of the tutorials. Change a design here together with its page.
+  `src/pages/examples/` makes the downloads from it when the site is built: a zip of each workspace.
+  A new design needs a file there too.
+- `src/assets/tutorials/` holds the pictures of the tutorials, taken in the desktop app.
 - `astro.config.mjs` holds the sidebar. Add a new page there too.
 - `src/styles/oxide.css` sets the Oxide colours for the dark and light themes.
 - `scripts/check-site.mjs` checks the built site.
@@ -60,8 +62,8 @@ has been run on that system, and drop the mark once it has.
 - **Content** (the words, code samples and pictures in `src/content/docs/`): Creative Commons
   Attribution 4.0 International (CC BY 4.0), in [`LICENSE-CONTENT`](LICENSE-CONTENT). Credit
   "FerroMicro" and link to docs.ferromicro.org when you reuse it.
-- **Code** (configuration, components, styles and scripts that build the site): GPL-3.0-or-later,
-  in [`LICENSE`](LICENSE).
+- **Code** (configuration, components, styles and scripts that build the site) and the designs in
+  `examples/`: GPL-3.0-or-later, in [`LICENSE`](LICENSE).
 - **Inter**, the font: SIL Open Font License 1.1, in `public/licenses/inter-OFL.txt`.
 - The FerroMicro, FerroSchem and FerroSignal names and the logo are covered by neither licence; they
   follow the FerroMicro brand and trademark policy.

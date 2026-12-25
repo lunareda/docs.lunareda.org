@@ -7,6 +7,15 @@ description: Walk-throughs and example designs for learning FerroSchem, from a f
 
 - [Your first schematic](/start/first-schematic/): draw a CMOS inverter, check it, simulate it and
   read the result.
+- [Analog: an amplifier, from schematic to layout](/start/analog-amplifier/): make a workspace, simulate
+  an amplifier over corners, draw its layout and check it.
+- [Digital: a PWM block, from Verilog to layout](/start/digital-pwm/): write a block in Verilog, test it, read its
+  waveforms and make a chip layout from it.
+- [Mixed: Verilog and transistors in one chip](/start/mixed-led-driver/): put that block beside a transistor stage,
+  simulate both at once and check the chip's layout.
+
+Each one has its finished design to download. They are also in the folder
+[examples](https://github.com/ferromicro/docs.ferromicro.org/tree/main/examples) of the docs on GitHub.
 
 ## Examples in the app
 

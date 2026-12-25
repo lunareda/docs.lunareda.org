@@ -1,0 +1,245 @@
+---
+title: "Analog: an amplifier, from schematic to layout"
+description: Draw a five-transistor amplifier on SKY130, simulate it over corners, draw its layout and check it.
+---
+
+import Shot from "../../../components/Shot.astro";
+import newWorkspace from "../../../assets/tutorials/amp/new.webp";
+import picker from "../../../assets/tutorials/amp/picker.webp";
+import wired from "../../../assets/tutorials/amp/wired.webp";
+import symbol from "../../../assets/tutorials/amp/symbol.webp";
+import testbench from "../../../assets/tutorials/amp/testbench.webp";
+import run from "../../../assets/tutorials/amp/run.webp";
+import corners from "../../../assets/tutorials/amp/corners.webp";
+import cornersResult from "../../../assets/tutorials/amp/corners-result.webp";
+import placed from "../../../assets/tutorials/amp/placed.webp";
+import liveDrc from "../../../assets/tutorials/amp/live-drc.webp";
+import layout from "../../../assets/tutorials/amp/layout.webp";
+import lvs from "../../../assets/tutorials/amp/lvs.webp";
+import runMenu from "../../../assets/tutorials/amp/run-menu.webp";
+import both from "../../../assets/tutorials/amp/both.webp";
+
+This tutorial takes one small circuit through the whole app: a schematic, a test, a layout and the checks
+on that layout. You do not need to know how to design an amplifier. Every size and value is given, and the
+aim is to feel at home in FerroSchem.
+
+<Shot src={run} alt="The test sheet with the amplifier on top, and below it FerroSignal with the input step and the output following it.">
+The amplifier's output follows its input. Tap any picture to see it in full size.
+</Shot>
+
+If you have not used FerroSchem before, start with [Your first schematic](/start/first-schematic/): it shows
+how to place, wire and change parts. On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
+
+**You need:**
+
+- the FerroSchem desktop app and [ngspice](/toolchains/)
+- the full SKY130 PDK, from [Download a PDK](/guides/pdks/#download-a-pdk)
+- [Magic and Netgen](/toolchains/) for the layout checks
+
+The finished design: [download my-amp.zip](/examples/my-amp.zip), or see it
+[on GitHub](https://github.com/ferromicro/docs.ferromicro.org/tree/main/examples/my-amp). Unpack it and open the folder with
+**Home > Workspace > Open Workspace...**, to compare it with yours or to skip a part.
+
+## 1. Make a workspace
+
+A workspace is a folder that keeps a design and its settings together.
+
+1. Open **Home > Workspace** and press **New Workspace...**.
+2. Pick a folder, and type `my-amp` as the new subfolder.
+3. Leave **For** on **Analog**, and choose **SKY130 (sky130A)** as the PDK.
+4. Press **Create Workspace**.
+
+<Shot small src={newWorkspace} alt="The New Workspace window: folder, new subfolder my-amp, Analog, and SKY130 as the PDK." />
+
+A **PDK** (process design kit) comes from the chip factory. It holds the transistors the factory can make,
+their simulation models and its layout rules.
+
+## 2. Draw the amplifier
+
+On the Workspace page, press **+ Schematic...** and name it `amp`. Then press <kbd>A</kbd> to open the component
+picker, and type `nfet_01v8`. That is the 1.8 V NMOS transistor of SKY130.
+
+<Shot src={picker} alt="The component picker with nfet_01v8 typed in. The transistor from the sky130_fd_pr library is selected, with its size fields on the right." />
+
+Place these parts. Give every transistor `W` = `4` and `L` = `0.5`, in micrometres, in the picker or
+later in the Inspector.
+
+| Part | Name | What it does |
+| --- | --- | --- |
+| `nfet_01v8` | M1, M2 | The input pair. They compare the two inputs |
+| `pfet_01v8` | M3, M4 | The load. M4 copies the current of M3 |
+| `nfet_01v8` | M5 | Sets the current for the whole amplifier |
+| `ipin` | `vin`, `vbias` | The inputs |
+| `opin` | `vout` | The output |
+| `iopin` | `VDD`, `VSS` | Supply and ground |
+| `lab_pin` | `VSS`, twice | Joins the bodies of M1 and M2 to ground without a long wire |
+
+Select a part and press <kbd>X</kbd> to flip it, so that M2 and M3 face the other way. Then press
+<kbd>W</kbd> and wire them:
+
+<Shot src={wired} alt="The finished amplifier: M3 and M4 on top, M1 and M2 below them, and M5 at the bottom." />
+
+The gate of M2 is wired to `vout`. This feeds the output back to the second input, so the amplifier
+changes its output until both inputs are equal. The output then follows `vin`.
+
+Choose **Inspect → Run ERC** to check the wiring, and save with <kbd>Ctrl</kbd>+<kbd>S</kbd>.
+
+## 3. Make a symbol
+
+To use the amplifier in another sheet, it needs a symbol. Choose
+**Schematic → Make Symbol (Power Top/Bottom)**. FerroSchem draws a box with a pin for every port,
+the supply at the top and ground at the bottom. Save it as `amp.fsym`, beside `amp.fsch`.
+
+<Shot src={symbol} alt="The new symbol: a box with vin and vbias on the left, vout on the right, VDD on top and VSS at the bottom." />
+
+## 4. Build a test sheet
+
+A **testbench** is a sheet of its own that gives the circuit its supplies and signals. That keeps the amplifier
+itself clean.
+
+Make a second schematic, `tb_amp`, and place:
+
+| Part | Value | What it is for |
+| --- | --- | --- |
+| `amp` | | Your amplifier. The picker lists it under **project** |
+| `vsource` V1 | `1.8` | The supply, between a `vdd` and a `gnd` |
+| `vsource` V2 | `pulse(0.8 1.1 50n 1n 1n 200n 500n)` | The input: a step from 0.8 V to 1.1 V |
+| `vsource` V3 | `0.7` | The voltage at `vbias` |
+| `capa` | `1p` | The load on the output |
+| `corner` | `tt` | Loads the transistor models of the PDK |
+| `lab_pin` | `vin`, `vout` | Names for the two nets you want to see |
+
+Put a `vdd` on the top pin of the amplifier and a `gnd` on the bottom one.
+
+<Shot src={testbench} alt="The test sheet: the corner block, the three sources, the amplifier and the capacitor at its output." />
+
+## 5. Simulate it
+
+1. Press <kbd>S</kbd> and set **Stop Time** to `500n`.
+2. Press **Save & Run**.
+
+FerroSignal opens with the waveforms. `VDD` is a flat line at 1.8 V that squeezes the rest. Right-click `v(vdd)`
+in the plot's legend and choose **Remove Trace**, and the two other signals fill the plot.
+
+The output needs some tens of nanoseconds to follow the step, because M5 lets only a small current into the
+1 pF capacitor. To measure it, press <kbd>C</kbd> with the pointer over the plot and drag the two cursors.
+
+To look inside the amplifier, right-click it and choose **Descend into Subcircuit**.
+
+## 6. Try the corners
+
+No two chips come out the same. A PDK has models for typical (`tt`), fast (`ff`) and slow (`ss`)
+transistors, and temperature changes them too. Such a set of conditions is a **corner**.
+
+1. Choose **Simulate → Setup & Log** and open **Corners (PVT)**.
+2. Press **Preset: tt/ff/ss**. It fills in three corners, with their temperatures.
+3. Press **Run Corners**.
+
+<Shot small src={corners} alt="The Corners section with tt at 27, ff at minus 40 and ss at 125 degrees Celsius." />
+
+FerroSignal draws all three over each other. Set **Color by** to **Corner** to tell them apart:
+
+<Shot src={cornersResult} alt="The output at the three corners. All reach the same level, at different speeds." />
+
+The amplifier works at all three. Only its speed changes.
+
+## 7. Start the layout
+
+The **layout** is the drawing the factory makes the chip from: shapes on layers, seen from above.
+
+Go to the tab of `amp.fsch` and choose **File > New Layout**. A tab named `amp` opens. Turn on
+**Schematic** at the top, and press **Place missing devices**.
+
+<Shot src={placed} alt="The five transistors placed in two rows, with thin lines between the pins that still need a wire." />
+
+FerroSchem draws all five transistors at their sizes, PMOS above and NMOS below, with their connections to
+the supply and to ground. The thin lines show what is still to be wired, and **Show what to wire** counts them.
+
+A few layers are enough to read the picture:
+
+| Layer | What it is |
+| --- | --- |
+| `diff` | The transistor itself: source and drain |
+| `poly` | The gate, across the `diff` |
+| `li1` | The first wiring layer, above the transistors |
+| `met1` | The metal above `li1`. It can cross over `li1` without touching it |
+
+## 8. Wire it
+
+Turn off **Layers** for more room. Press <kbd>P</kbd> for the **Path** tool and choose the layer `li1`; the
+width is set to the smallest one allowed. Click where a wire starts, click where it ends, and
+press <kbd>Enter</kbd>. Each thin line goes away when its wire is there.
+
+1. Down the left side, from M3 to M1.
+2. Across, from that wire to the gates of M3 and M4.
+3. Down the right side, from M4 to M2, and a short piece from it to the gate of M2. This is `vout`.
+4. From M3 and M4 up to the bar at the top, which is `VDD`.
+5. From M5 down to the bar at the bottom, which is `VSS`.
+
+The last net joins M1, M2 and M5. Other `li1` is in the way, so it goes over the top:
+
+1. Choose the layer `met1` and draw one path across the three transistors.
+2. Press <kbd>C</kbd> for the **Via** tool and choose **li1 - met1**. A via connects two layers.
+3. Click on the path at M1, at M2 and at M5.
+
+**Live DRC** checks the main rules while you draw. Here two wires to `VDD` stop at the very edge of the
+transistors, which leaves a corner that is too thin:
+
+<Shot src={liveDrc} alt="The top of the layout. Two small red boxes mark the corners that are too thin, and the button at the top says 2 errors." />
+
+Press the **errors** button to see what is wrong. To fix this one, delete the wire and draw it again, further
+into the transistor.
+
+## 9. Name the pins
+
+The checks need to know which wire is `vin` and which is `VDD`.
+
+1. Press <kbd>T</kbd> for the **Label** tool and choose the layer `li1.pin`.
+2. Type a name, then click on its wire. Do this for `vin`, `vbias`, `vout`, `VDD` and `VSS`.
+   `vin` and `vbias` go on the gate contacts of M1 and M5.
+3. Save with <kbd>Ctrl</kbd>+<kbd>S</kbd>, as `amp.gds` beside the schematic.
+
+<Shot small src={layout} alt="The finished layout with its five pin names." />
+
+## 10. Check the layout
+
+Press **Checks** at the top of the layout.
+
+- **DRC** (design rule check) asks: can the factory make this? Press **Run DRC**. It should say
+  **Clean: no violations**.
+- **LVS** (layout versus schematic) asks: is it the circuit you drew? Go to the **LVS** page and press
+  **Run LVS**.
+
+<Shot small src={lvs} alt="The Layout Checks panel: the layout matches the schematic, with 5 devices and 7 nets in both." />
+
+If LVS finds a difference, it lists the parts and nets that do not fit. Most often a wire is missing or a pin
+has no name.
+
+## 11. Simulate with the real wires
+
+Every wire on a chip is also a small capacitor. These **parasitics** can slow a circuit down, and
+FerroSchem can add them to the simulation.
+
+Go back to `tb_amp.fsch`, press the arrow beside **Run** and choose **Both**:
+
+<Shot small src={runMenu} alt="The Run menu with Both chosen. The cell amp is ticked, with the note LVS match." />
+
+Press <kbd>F5</kbd>. FerroSchem works out the wires' capacitance from the layout, simulates the circuit with and
+without it, and plots both:
+
+<Shot src={both} alt="The plot of both runs, schematic and layout. The curves lie on top of each other." />
+
+The two curves lie on top of each other. The wires add about 6 fF, which is very little beside the 1 pF load, so
+here the layout costs no speed. In a faster circuit, or one with longer wires, the curves move apart.
+
+## What you have done
+
+You have taken a circuit from an empty folder to a checked layout. The same steps work for a bigger design:
+make a symbol of each block, test it alone, and put it in the next sheet.
+
+## Next
+
+- [Draw and check a layout](/guides/layout/): all the tools and keys
+- [Simulate with ngspice](/guides/simulation/)
+- [Read waveforms in FerroSignal](/guides/ferrosignal/)
+- [Workspaces](/guides/workspaces/)
