@@ -354,7 +354,7 @@ See [Workspaces](/guides/workspaces/).
 | `pdk use <name> [--corner <corner>] [--root <dir>]` | Set the workspace's PDK. |
 | `lib add <dir>` | Add a symbol library folder. |
 | `list` | List the testbenches, corners and members. |
-| `test [<testbench>]... [--corner <name>]` | Simulate testbenches and check their limits. Non-zero exit when one fails. |
+| `test [<testbench>]... [--corner <name>] [--timeout <secs>]` | Simulate testbenches and check their limits. `--timeout` goes before the time limit in the workspace file. Non-zero exit when one fails. |
 | `clean [--dry-run] [--hdl-cache]` | Remove generated output. |
 | `lock [--check]` | Record the tool versions, or compare against the record. |
 | `watch [check\|test]` | Run `check` or `test` again when a file changes. |
