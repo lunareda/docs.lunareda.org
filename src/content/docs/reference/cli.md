@@ -141,6 +141,7 @@ ferroschem-cli sim amp.sch --tran 1n 2u --signal "v(out)" --plot step.svg
 ferroschem-cli sim amp.sch --ac dec 20 1 1G --raw-out amp.raw
 ferroschem-cli sim amp.sch --tran 1n 2u --measure "v(out)" --json
 ferroschem-cli sim --raw amp.raw --signal "v(out)" --plot bode.svg
+ferroschem-cli sim tb_amp.sch --tran 1n 2u --circuit both --pdk sky130A --plot both.svg
 ```
 
 | Option | What it does |
@@ -160,6 +161,12 @@ ferroschem-cli sim --raw amp.raw --signal "v(out)" --plot bode.svg
 | `--max-points <N>` | Most points per signal to read from a large `.raw` file. |
 | `--no-currents` | Save node voltages only, which makes large runs smaller. |
 | `--timeout <secs>` | Stop a run that takes longer. 300 unless set, 3600 at most. |
+| `--circuit schematic\|layout\|both` | Simulate the circuit as drawn (the default), with its cells taken from their layouts, or both. See [Simulate with the layout's wires](/guides/layout/#simulate-with-the-layouts-wires). |
+| `--cells <a,b,...>` | With `--circuit`: the cells to take from their layout. All that have one unless set. |
+| `--layout <[cell=]file>` | With `--circuit`: use this layout file. Repeat it for more cells. |
+| `--resistance` | With `--circuit`: extract the wires' resistance as well as capacitance. |
+| `--port <layout=schematic>` | With `--circuit`: match a layout pin to a schematic net with another name. Repeat it for more. |
+| `--pdk <name>` | With `--circuit`: the PDK the layouts are drawn for. |
 
 ### hdl
 
@@ -354,7 +361,7 @@ See [Workspaces](/guides/workspaces/).
 | `pdk use <name> [--corner <corner>] [--root <dir>]` | Set the workspace's PDK. |
 | `lib add <dir>` | Add a symbol library folder. |
 | `list` | List the testbenches, corners and members. |
-| `test [<testbench>]... [--corner <name>] [--timeout <secs>]` | Simulate testbenches and check their limits. `--timeout` goes before the time limit in the workspace file. Non-zero exit when one fails. |
+| `test [<testbench>]... [--corner <name>] [--timeout <secs>] [--circuit schematic\|layout\|both]` | Simulate testbenches and check their limits. `--circuit` goes before the `circuit` in the workspace file. `--timeout` goes before the time limit in the workspace file. Non-zero exit when one fails. |
 | `clean [--dry-run] [--hdl-cache]` | Remove generated output. |
 | `lock [--check]` | Record the tool versions, or compare against the record. |
 | `watch [check\|test]` | Run `check` or `test` again when a file changes. |

@@ -129,9 +129,45 @@ that did not finish is never shown as clean: something was not checked.
 - **Extraction:** **Extracted netlist** shows the netlist with the layout's wires.
   **Simulate Before and After** runs your testbench with and without them and plots both in
   FerroWave. For this, open a test sheet that holds the symbol of the cell with its supplies and
-  signals, and pick the cell's layout under **Open layout**.
+  signals, and pick the cell's layout under **Open layout**. You can also do this from the Run
+  button; see below.
 
 **Tool log** shows what the tool itself printed.
+
+## Simulate with the layout's wires
+
+Open a testbench whose cells have a layout. A choice appears beside **Run** in the top bar:
+
+- **Schematic** simulates the circuit as drawn.
+- **With parasitics** takes each ticked cell from its layout, with the capacitance of its wires.
+- **Both** runs one after the other and plots them together, labelled `schematic` and `layout`.
+
+Then press **Run**. FerroSchem extracts the wires when the layout is new or has changed, and
+simulates. **Stop** ends either step. On a phone, the arrow beside Run opens the same choice.
+
+The menu lists every cell that has a layout, all ticked. Untick one to simulate it as its schematic. A
+cell that is inside the layout of another ticked cell is already part of it. **Wire resistance
+too** adds the resistance of the wires, which makes a run slower.
+
+FerroSchem looks for a layout in this order:
+
+1. A layout that is open, with its unsaved changes.
+2. `layout/<cell>.gds`, or `layout/<cell>/<cell>.gds`, in the workspace.
+3. The folder of the cell's schematic.
+
+The waveforms say what they were made with, such as `ldo: layout, 5.7 pF, LVS not run`. A layout that
+does not match its schematic is simulated too, so look at the LVS result. When the layout changes
+later, a note offers to run again.
+
+Starting values (`.nodeset`, `.ic`) and measurements of a net inside the cell are moved to the same net in
+the layout. When the layout has no name for it, a note lists what was left out. A circuit with more
+than one stable state can then settle in another one than the schematic, so compare the two.
+
+Parts with `lvs_ignore`, such as a capacitor on the board, are not on the chip. They stay in the
+simulation, but the net they connect to must be a pin of the cell.
+
+In the web app, open the layouts first. Extracting needs the
+[Local Bridge](/reference/cli/#sim-bridge).
 
 ## On the command line
 

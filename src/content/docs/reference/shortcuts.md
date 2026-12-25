@@ -92,7 +92,7 @@ On a schematic, these keys pick a part and start placing it:
 
 | Key | What it does |
 | --- | --- |
-| <kbd>F5</kbd> | Run the simulation |
+| <kbd>F5</kbd> | Run what is in front: simulate a schematic, run a Verilog or VHDL testbench, or check a layout |
 | <kbd>Shift</kbd>+<kbd>W</kbd> | Show or hide the Waveforms tab |
 
 With the pointer over a FerroWave plot:

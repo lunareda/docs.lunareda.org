@@ -109,6 +109,9 @@ ferroschem-cli watch test   # run the tests again whenever a file changes
 value of its signal over the run stays between `min` and `max` (for an AC run, its magnitude in dB).
 Device currents are saved only when a limit looks at a current, such as `i(r1)`.
 
+To test the cells as they are in their layouts, add `circuit = "layout"` to a testbench, or pass
+`--circuit layout`. See [Simulate with the layout's wires](/guides/layout/#simulate-with-the-layouts-wires).
+
 ## xschem projects
 
 An xschem project keeps its settings in an `xschemrc` file. FerroSchem reads it as it is; see
