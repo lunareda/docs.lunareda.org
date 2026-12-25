@@ -136,14 +136,14 @@ that did not finish is never shown as clean: something was not checked.
 
 ## Simulate with the layout's wires
 
-Open a testbench whose cells have a layout. A choice appears beside **Run** in the top bar:
+Open a testbench whose cells have a layout. The arrow at **Run** in the top bar opens a choice:
 
 - **Schematic** simulates the circuit as drawn.
 - **With parasitics** takes each ticked cell from its layout, with the capacitance of its wires.
 - **Both** runs one after the other and plots them together, labelled `schematic` and `layout`.
 
 Then press **Run**. FerroSchem extracts the wires when the layout is new or has changed, and
-simulates. **Stop** ends either step. On a phone, the arrow beside Run opens the same choice.
+simulates. **Stop** ends either step.
 
 The menu lists every cell that has a layout, all ticked. Untick one to simulate it as its schematic. A
 cell that is inside the layout of another ticked cell is already part of it. **Wire resistance

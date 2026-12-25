@@ -15,7 +15,7 @@ There are three ways to bring an agent:
 
 ## The AI Assistant panel
 
-Click **AI Assistant** in the top bar to open the chat. It reads your design, makes edits, runs
+Click the **AI Assistant** icon in the top bar to open the chat. It reads your design, makes edits, runs
 the electrical rules check and draws the schematic to look at its own work.
 
 To set up a service, open **Preferences > AI** and, under **Providers**, click **Add endpoint**.
