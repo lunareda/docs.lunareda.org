@@ -274,7 +274,7 @@ See [Verilog and VHDL](/guides/digital/).
 
 ## Layout checks
 
-See [Check a layout](/guides/layout/).
+See [Draw and check a layout](/guides/layout/).
 
 | Command | What it does | |
 | --- | --- | --- |

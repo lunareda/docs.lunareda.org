@@ -38,7 +38,7 @@ Every page describes what FerroSchem really does. When you document a key, a men
 option, check it in the ferroschem source first:
 
 - Keys: `crates/ui-egui/src/app/shortcuts.rs`; the waveform keys are in the FerroSignal repository
-  (`crates/ferrosignal-egui/src/interact/keys.rs`) and the layout viewer's in FerroLayout
+  (`crates/ferrosignal-egui/src/interact/keys.rs`) and the layout editor's in FerroLayout
   (`crates/ferrolayout-egui/src/view/input.rs`).
 - Command line: `print_usage` in `apps/ferroschem-cli/src/main.rs` (`ferroschem-cli help`).
 - Commands: `crates/engine/src/commands/registry.rs`, or

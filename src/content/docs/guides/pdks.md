@@ -127,4 +127,4 @@ has **Hide Params** for one part. The properties stay in the file.
 
 - [Work with xschem files](/guides/xschem/)
 - [Simulate with ngspice](/guides/simulation/)
-- [Check a layout](/guides/layout/)
+- [Draw and check a layout](/guides/layout/)

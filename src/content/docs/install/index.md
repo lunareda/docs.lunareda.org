@@ -4,7 +4,7 @@ description: Download FerroSchem for macOS, Windows or Linux, use the web app, o
 ---
 
 FerroSchem runs on macOS, Windows and Linux, and as a web app in your browser. FerroSignal, the
-waveform viewer, and the layout viewer come built in. Every download is on the
+waveform viewer, and the layout editor come built in. Every download is on the
 [releases page](https://github.com/ferromicro/ferroschem/releases/latest).
 
 ## Pick your system

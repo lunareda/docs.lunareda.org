@@ -268,7 +268,7 @@ share it, prefer a private network over the open internet, and leave `--trust-hd
 
 ## Layout checks
 
-[Check a layout](/guides/layout/) explains each check.
+[Draw and check a layout](/guides/layout/) explains each check.
 
 ### layout
 

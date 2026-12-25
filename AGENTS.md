@@ -14,10 +14,10 @@ Rules for anyone, person or agent, who changes these docs.
   tools FerroSchem works with (xschem, ngspice, OpenVAF) are fine.
 - Document only what the released FerroSchem and FerroSignal do, and check every key, menu,
   command and option against the ferroschem source before you write it down.
-- FerroSchem's Layout panel is built on FerroLayout's viewer; document what that panel does. A
-  standalone FerroLayout release and a layout editor are not part of the first release: say only
-  that they are planned. DRC, LVS and extraction are part of FerroSchem; document what it does
-  today.
+- Layouts are drawn and changed in FerroSchem with FerroLayout's editor; document what its layout
+  tabs do. DRC, LVS and extraction are part of FerroSchem; document what it does today.
+- FerroSignal and FerroLayout are built into FerroSchem and also get releases of their own. Do not
+  say that a download exists before it does.
 - Never name web browsers or AI companies and products. Say "your browser's install option" and
   "a local model runner" instead.
 - xschem: say only that FerroSchem is not affiliated with the xschem project. Do not name people.

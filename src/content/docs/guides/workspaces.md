@@ -90,7 +90,8 @@ with **Review...** to decide later. The web app never runs programs and never as
 - **Add Folder...** shows another folder in the file tree too, and **Close Workspace** closes
   the workspace.
 
-**View > Workspace Files** opens a file tree of the workspace beside the schematic.
+The button at the left end of the top bar, or **View > Workspace Files**, shows and hides a file tree
+of the workspace beside the schematic. With no workspace open, it offers to open or make one.
 <kbd>Ctrl</kbd>+<kbd>P</kbd> finds a file by name, and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>
 searches inside the files. When a workspace file changes on disk, the desktop app reads it again.
 

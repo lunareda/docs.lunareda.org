@@ -63,7 +63,7 @@ export default defineConfig({
             { label: "External component models", slug: "guides/models" },
             { label: "Verilog and VHDL", slug: "guides/digital" },
             { label: "Read waveforms in FerroSignal", slug: "guides/ferrosignal" },
-            { label: "Check a layout", slug: "guides/layout" },
+            { label: "Draw and check a layout", slug: "guides/layout" },
             { label: "Script with Python and Tcl", slug: "guides/python" },
             { label: "Undo history and recovery", slug: "guides/history" },
             { label: "Use it on a phone or tablet", slug: "guides/phone" },

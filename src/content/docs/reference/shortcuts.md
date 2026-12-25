@@ -1,6 +1,6 @@
 ---
 title: Keyboard shortcuts
-description: Every key the FerroSchem canvas, the FerroSignal plot and the layout viewer respond to.
+description: Every key the FerroSchem canvas, the FerroSignal plot and the layout editor respond to.
 ---
 
 On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>. Press <kbd>?</kbd> on the
@@ -116,7 +116,9 @@ With the pointer over a FerroSignal plot:
 | <kbd>/</kbd> | Search the signal list |
 | <kbd>?</kbd> or <kbd>F1</kbd> | Show the keys |
 
-## Layout viewer
+## Layout editor
+
+The keys of the drawing tools are in [Draw and check a layout](/guides/layout/#draw-or-change-a-layout).
 
 With the pointer over the **Layout** panel:
 

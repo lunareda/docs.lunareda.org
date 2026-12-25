@@ -1,6 +1,6 @@
 ---
-title: Check a layout
-description: View a GDSII or Magic layout, and run DRC, LVS and parasitic extraction from the FerroSchem app or the command line.
+title: Draw and check a layout
+description: Draw or change a GDSII layout, and run DRC, LVS and parasitic extraction from the FerroSchem app or the command line.
 ---
 
 FerroSchem runs open-source layout tools for you and reads their reports. It answers three questions
@@ -10,11 +10,11 @@ about a finished layout:
 - **LVS:** is the layout the same circuit as the schematic?
 - **Extraction:** how does the circuit behave with the layout's own wires added?
 
-It also shows the layout itself, in a viewer built on FerroLayout, FerroMicro's layout viewer. The
-viewer reads GDSII (`.gds`, and gzip-compressed `.gds.gz`), Magic (`.mag`), DEF (`.def`) and LEF (`.lef`)
-files; it does not edit them. A layout editor is planned.
+You can also draw and change the layout itself, with the editor of FerroLayout, which is built in. It
+reads and writes GDSII (`.gds`, and gzip-compressed `.gds.gz`). Magic (`.mag`), DEF (`.def`) and LEF
+(`.lef`) files can be viewed.
 
-The checks run in the desktop app and from the command line. The web app shows GDSII layouts and
+The checks run in the desktop app and from the command line. The web app opens GDSII layouts and
 sends checks to the [Local Bridge](#in-the-web-app); it does not open `.mag`, `.def` or `.lef` files.
 
 To make a layout from Verilog, see [Verilog and VHDL](/guides/digital/#make-a-layout).
@@ -81,6 +81,35 @@ With the pointer over the layout:
 | <kbd>K</kbd> | Clear the rulers |
 | <kbd>0</kbd> / <kbd>1</kbd> / <kbd>2</kbd> | Show the hierarchy that many levels deep |
 | <kbd>F2</kbd> | Show the whole hierarchy |
+
+### Draw or change a layout
+
+Choose **File > New Layout** for an empty layout, which takes the PDK of your project. A layout you
+open is only shown at first, so that nothing moves by accident: press **Edit** to change it. Magic
+layouts cannot be changed.
+
+1. Turn on **Schematic**. **Place missing devices** draws the transistors, resistors and capacitors of
+   the open schematic at their sizes, and names what it left out.
+2. Wire them. Thin lines join the pins that still need a wire, and each goes away when its wire is
+   there.
+3. Watch **Live DRC**. It marks breaches of the main width, spacing, area and enclosure rules while
+   you draw. It finds less than the PDK's own rules, so run the full DRC and LVS too.
+4. Save. Layouts are saved as GDSII. In the web app, saving is a download.
+
+| Key | Tool | What it does |
+| --- | --- | --- |
+| <kbd>V</kbd> | Select | Click or drag a box; drag what is selected to move it |
+| <kbd>B</kbd> | Box | Drag a box on the chosen layer |
+| <kbd>A</kbd> / <kbd>E</kbd> | Paint, Erase | Add to the shapes of a layer, or cut out of them |
+| <kbd>O</kbd> | Polygon | Click the corners; <kbd>Enter</kbd> ends it |
+| <kbd>P</kbd> | Path | Click along the way; <kbd>U</kbd> and <kbd>D</kbd> change the layer with a via |
+| <kbd>C</kbd> | Via | Click to join two layers |
+| <kbd>T</kbd> | Label | Click to name a net |
+| <kbd>S</kbd> | Device | Place a device of the PDK in the size you type |
+| <kbd>I</kbd> | Cell | Place a cell of this layout, of the PDK's libraries or of another file |
+
+To edit a placed cell where it stands, double-click it. The change shows everywhere the cell is used.
+The layout has its own undo, and unsaved work is offered again after a crash.
 
 ### Run a check
 
