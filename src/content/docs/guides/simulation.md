@@ -4,7 +4,7 @@ description: Run operating point, DC sweep, transient, AC and noise analyses on 
 ---
 
 FerroSchem writes a SPICE netlist of your schematic, runs it through
-[ngspice](https://ngspice.sourceforge.io/) and opens the results in FerroWave.
+[ngspice](https://ngspice.sourceforge.io/) and opens the results in FerroSignal.
 
 ## Before you start
 
@@ -79,7 +79,7 @@ for you after each run.
 ## Corners
 
 To compare corners, give each one a name, a temperature and the model section to use. In the app
-they are under **Corners** in **Simulate > Setup & Log**, with **Run Corners**. FerroWave draws the
+they are under **Corners** in **Simulate > Setup & Log**, with **Run Corners**. FerroSignal draws the
 results of all corners over each other.
 
 ```sh

@@ -17,7 +17,7 @@ arrays. It needs Python 3.9 or newer.
 On macOS and Linux:
 
 ```sh
-git clone https://github.com/ferro-eda/ferroschem
+git clone https://github.com/ferromicro/ferroschem
 python3 -m venv ~/.venvs/ferroschem
 . ~/.venvs/ferroschem/bin/activate
 pip install "./ferroschem/python[numpy]"
@@ -26,7 +26,7 @@ pip install "./ferroschem/python[numpy]"
 On Windows, in PowerShell:
 
 ```powershell
-git clone https://github.com/ferro-eda/ferroschem
+git clone https://github.com/ferromicro/ferroschem
 py -m venv "$env:USERPROFILE\ferroschem-venv"
 & "$env:USERPROFILE\ferroschem-venv\Scripts\python.exe" -m pip install ".\ferroschem\python[numpy]"
 ```

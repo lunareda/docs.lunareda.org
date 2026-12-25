@@ -3,9 +3,9 @@ title: Install FerroSchem
 description: Download FerroSchem for macOS, Windows or Linux, use the web app, or build it from source.
 ---
 
-FerroSchem runs on macOS, Windows and Linux, and as a web app in your browser. FerroWave, the
+FerroSchem runs on macOS, Windows and Linux, and as a web app in your browser. FerroSignal, the
 waveform viewer, and the layout viewer come built in. Every download is on the
-[releases page](https://github.com/ferro-eda/ferroschem/releases/latest).
+[releases page](https://github.com/ferromicro/ferroschem/releases/latest).
 
 ## Pick your system
 
@@ -70,7 +70,7 @@ You need the Rust toolchain, version 1.88 or newer, from [rustup.rs](https://rus
 and xkbcommon development packages (`libgtk-3-dev` and `libxkbcommon-dev` on Debian and Ubuntu).
 
 ```sh
-git clone https://github.com/ferro-eda/ferroschem
+git clone https://github.com/ferromicro/ferroschem
 cd ferroschem
 cargo build --release -p ferroschem-desktop -p ferroschem-cli
 ```

@@ -1,9 +1,9 @@
 ---
 title: Use the web app
-description: Run FerroSchem in your browser at schem.ferroeda.org, install it as an app on a computer or phone, and work offline.
+description: Run FerroSchem in your browser at schem.ferromicro.org, install it as an app on a computer or phone, and work offline.
 ---
 
-The web app is FerroSchem in your browser, at **[schem.ferroeda.org](https://schem.ferroeda.org)**.
+The web app is FerroSchem in your browser, at **[schem.ferromicro.org](https://schem.ferromicro.org)**.
 Nothing to download or install, and it works on computers, tablets and phones.
 
 ## What it does
@@ -30,7 +30,7 @@ nothing.
   copy to your downloads folder.
 - **Open Workspace** reads a whole folder, with its workspace settings. That copy is read-only.
 
-Clearing the browser's data for `schem.ferroeda.org` removes what FerroSchem kept there. Save
+Clearing the browser's data for `schem.ferromicro.org` removes what FerroSchem kept there. Save
 anything you need to a file first.
 
 AI service keys you enter in the web app are kept in memory only and are gone when you close the
@@ -40,7 +40,7 @@ page.
 
 Installed, the web app opens in its own window, has its own icon, and starts offline.
 
-- **On a computer:** open [schem.ferroeda.org](https://schem.ferroeda.org) and use your browser's
+- **On a computer:** open [schem.ferromicro.org](https://schem.ferromicro.org) and use your browser's
   **Install** option. It sits in the address bar or the browser's menu.
 - **On a phone or tablet:** open the site, open the browser's share or main menu, and choose
   **Add to Home Screen** or **Install app**.

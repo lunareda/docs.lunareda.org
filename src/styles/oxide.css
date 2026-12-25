@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Oxide theme for the docs, matching ferroeda.org and FerroSchem's dark palette.
-   Inter is served from this site, as on ferroeda.org; code uses the system font. */
+/* Oxide theme for the docs, matching ferromicro.org and FerroSchem's dark palette.
+   Inter is served from this site, as on ferromicro.org; code uses the system font. */
 
 @font-face {
   font-family: "Inter";

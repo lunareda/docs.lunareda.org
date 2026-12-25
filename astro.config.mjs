@@ -3,13 +3,13 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 
 export default defineConfig({
-  site: "https://docs.ferroeda.org",
+  site: "https://docs.ferromicro.org",
   trailingSlash: "always",
   build: { format: "directory" },
   integrations: [
     starlight({
-      title: "FerroEDA docs",
-      description: "How to install and use FerroSchem and FerroWave.",
+      title: "FerroMicro docs",
+      description: "How to install and use FerroSchem and FerroSignal.",
       logo: { light: "./src/assets/logo-light.svg", dark: "./src/assets/logo-dark.svg", replacesTitle: false },
       favicon: "/favicon.svg",
       customCss: ["./src/styles/oxide.css"],
@@ -17,8 +17,8 @@ export default defineConfig({
         Footer: "./src/components/Footer.astro",
         SocialIcons: "./src/components/SocialIcons.astro",
       },
-      social: [{ icon: "github", label: "FerroEDA on GitHub", href: "https://github.com/ferro-eda" }],
-      editLink: { baseUrl: "https://github.com/ferro-eda/docs.ferroeda.org/edit/main/" },
+      social: [{ icon: "github", label: "FerroMicro on GitHub", href: "https://github.com/ferromicro" }],
+      editLink: { baseUrl: "https://github.com/ferromicro/docs.ferromicro.org/edit/main/" },
       lastUpdated: false,
       pagefind: true,
       sidebar: [
@@ -62,7 +62,7 @@ export default defineConfig({
             { label: "Simulate with ngspice", slug: "guides/simulation" },
             { label: "External component models", slug: "guides/models" },
             { label: "Verilog and VHDL", slug: "guides/digital" },
-            { label: "Read waveforms in FerroWave", slug: "guides/ferrowave" },
+            { label: "Read waveforms in FerroSignal", slug: "guides/ferrosignal" },
             { label: "Check a layout", slug: "guides/layout" },
             { label: "Script with Python and Tcl", slug: "guides/python" },
             { label: "Undo history and recovery", slug: "guides/history" },

@@ -19,7 +19,7 @@ FerroSchem is free software under the **GNU General Public License, version 3 or
 (GPL-3.0-or-later). You may use it for any purpose, study and change its source, and share it,
 changed or not, under the same licence. It comes with no warranty.
 
-The source is at [github.com/ferro-eda/ferroschem](https://github.com/ferro-eda/ferroschem). The
+The source is at [github.com/ferromicro/ferroschem](https://github.com/ferromicro/ferroschem). The
 `LICENSE`, `NOTICE` and `ATTRIBUTION.md` files there list the licence and the work FerroSchem builds
 on. FerroSchem reads and writes xschem's file formats; it is not affiliated with the xschem project.
 
@@ -27,7 +27,7 @@ FerroSchem's downloads include other open-source software under its own licences
 (BSD-3-Clause) in some downloads. The SkyWater 130 nm core pack you can download from the app is
 under the Apache-2.0 licence.
 
-The FerroEDA, FerroSchem, FerroWave and FerroLayout names and logos are not covered by the software
+The FerroMicro, FerroSchem, FerroSignal and FerroLayout names and logos are not covered by the software
 licence.
 
 ## Privacy
@@ -51,13 +51,13 @@ keychain by the desktop app; the web app keeps them in memory only, until the pa
   the design it reads go to the AI service you chose, under that service's own privacy terms.
   Models running on your own computer keep everything on it. With **Show AI features** turned off,
   nothing is sent.
-- **The web app** is loaded from `schem.ferroeda.org`, whose host may log the visit.
+- **The web app** is loaded from `schem.ferromicro.org`, whose host may log the visit.
 
 Links in the app, such as release notes, open in your web browser.
 
 ## Report a problem
 
-Open an issue at [github.com/ferro-eda/ferroschem/issues](https://github.com/ferro-eda/ferroschem/issues).
+Open an issue at [github.com/ferromicro/ferroschem/issues](https://github.com/ferromicro/ferroschem/issues).
 Include your system, how you installed FerroSchem, the version from **Home > About**, and the
 output of `ferroschem-cli doctor` when a tool is involved. For a security problem, follow
 `SECURITY.md` in the repository instead of opening a public issue.

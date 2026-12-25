@@ -11,7 +11,7 @@ other distributions of the same age or newer, such as Debian 12 and current Fedo
 
 ## Download
 
-From the [releases page](https://github.com/ferro-eda/ferroschem/releases/latest), take one of:
+From the [releases page](https://github.com/ferromicro/ferroschem/releases/latest), take one of:
 
 | File | Best for |
 | --- | --- |

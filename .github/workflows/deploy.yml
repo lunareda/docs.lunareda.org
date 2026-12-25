@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Every push to main publishes the docs to GitHub Pages at docs.ferroeda.org (custom domain set
+# Every push to main publishes the docs to GitHub Pages at docs.ferromicro.org (custom domain set
 # in the repository's Pages settings; public/CNAME carries it too). Can also be run by hand.
 on:
   push:

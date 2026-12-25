@@ -103,7 +103,7 @@ ferroschem-cli sim my_testbench.sch --rcfile $X/xschemrc --lib $X --tran 100n 30
   --signal "v(out)" --plot corners.svg
 ```
 
-FerroWave draws the corners over each other. Section names differ between PDKs: look in the PDK's model
+FerroSignal draws the corners over each other. Section names differ between PDKs: look in the PDK's model
 library for the ones yours has.
 
 If the PDK has an ngspice start-up file, pass it with `--spiceinit <path>`.

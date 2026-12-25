@@ -12,7 +12,7 @@ Rules for anyone, person or agent, who changes these docs.
 ## Content
 - Never name a commercial or closed-source product. Describe the feature instead. Open-source
   tools FerroSchem works with (xschem, ngspice, OpenVAF) are fine.
-- Document only what the released FerroSchem and FerroWave do, and check every key, menu,
+- Document only what the released FerroSchem and FerroSignal do, and check every key, menu,
   command and option against the ferroschem source before you write it down.
 - FerroSchem's Layout panel is built on FerroLayout's viewer; document what that panel does. A
   standalone FerroLayout release and a layout editor are not part of the first release: say only

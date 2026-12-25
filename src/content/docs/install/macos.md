@@ -8,7 +8,7 @@ for Macs with an Intel processor.
 
 ## Download
 
-From the [releases page](https://github.com/ferro-eda/ferroschem/releases/latest), take the file
+From the [releases page](https://github.com/ferromicro/ferroschem/releases/latest), take the file
 for your Mac:
 
 | Mac | Disk image | Portable archive |

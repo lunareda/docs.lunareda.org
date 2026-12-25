@@ -53,5 +53,5 @@ and the app's version. Nothing about you or your designs is sent. See
 
 ## The web app
 
-[schem.ferroeda.org](https://schem.ferroeda.org) fetches new files when a new version is out.
+[schem.ferromicro.org](https://schem.ferromicro.org) fetches new files when a new version is out.
 Reload the page, or close every FerroSchem window and open it again, to start it.

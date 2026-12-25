@@ -1,8 +1,8 @@
-# docs.ferroeda.org
+# docs.ferromicro.org
 
-The user docs for FerroSchem and FerroWave, built with [Astro](https://astro.build/) and
+The user docs for FerroSchem and FerroSignal, built with [Astro](https://astro.build/) and
 [Starlight](https://starlight.astro.build/). The main site is in
-[ferro-eda/ferroeda.org](https://github.com/ferro-eda/ferroeda.org); the developer handbook for
+[ferromicro/ferromicro.org](https://github.com/ferromicro/ferromicro.org); the developer handbook for
 FerroSchem's code stays in the ferroschem repository under `docs/`.
 
 ## Work on it
@@ -24,7 +24,7 @@ npm run check    # build, then check links, outside hosts and page sizes
   - `toolchains/`: the open-source tools FerroSchem runs (ngspice, PDKs with ciel, Verilog and VHDL
     simulators, OpenVAF and C compilers, the layout tools, Python and Tcl) and how it finds them.
   - `guides/`: xschem files, workspaces, PDKs, simulation, external models, Verilog and VHDL,
-    FerroWave, layout checks, undo history and recovery, phones, AI agents.
+    FerroSignal, layout checks, undo history and recovery, phones, AI agents.
   - `reference/`: keyboard shortcuts, command line, commands, file formats, licences and privacy.
 - `public/examples/inverter.fsch` is the sheet drawn in "Your first schematic". The drawings and the plot
   in `src/assets/inverter-*.svg` are exported from it with `ferroschem-cli`.
@@ -37,8 +37,8 @@ npm run check    # build, then check links, outside hosts and page sizes
 Every page describes what FerroSchem really does. When you document a key, a menu, a command or an
 option, check it in the ferroschem source first:
 
-- Keys: `crates/ui-egui/src/app/shortcuts.rs`; the waveform keys are in the FerroWave repository
-  (`crates/ferrowave-egui/src/interact/keys.rs`) and the layout viewer's in FerroLayout
+- Keys: `crates/ui-egui/src/app/shortcuts.rs`; the waveform keys are in the FerroSignal repository
+  (`crates/ferrosignal-egui/src/interact/keys.rs`) and the layout viewer's in FerroLayout
   (`crates/ferrolayout-egui/src/view/input.rs`).
 - Command line: `print_usage` in `apps/ferroschem-cli/src/main.rs` (`ferroschem-cli help`).
 - Commands: `crates/engine/src/commands/registry.rs`, or
@@ -51,7 +51,7 @@ has been run on that system, and drop the mark once it has.
 
 ## Publishing
 
-- [ ] Point `docs.ferroeda.org` at GitHub Pages (a `public/CNAME` file and a DNS record), make
+- [ ] Point `docs.ferromicro.org` at GitHub Pages (a `public/CNAME` file and a DNS record), make
       the repo public and run the deploy workflow.
 - [ ] Add video links to `start/tutorials.md` as they are published.
 
@@ -59,9 +59,9 @@ has been run on that system, and drop the mark once it has.
 
 - **Content** (the words, code samples and pictures in `src/content/docs/`): Creative Commons
   Attribution 4.0 International (CC BY 4.0), in [`LICENSE-CONTENT`](LICENSE-CONTENT). Credit
-  "FerroEDA" and link to docs.ferroeda.org when you reuse it.
+  "FerroMicro" and link to docs.ferromicro.org when you reuse it.
 - **Code** (configuration, components, styles and scripts that build the site): GPL-3.0-or-later,
   in [`LICENSE`](LICENSE).
 - **Inter**, the font: SIL Open Font License 1.1, in `public/licenses/inter-OFL.txt`.
-- The FerroEDA, FerroSchem and FerroWave names and the logo are covered by neither licence; they
-  follow the FerroEDA brand and trademark policy.
+- The FerroMicro, FerroSchem and FerroSignal names and the logo are covered by neither licence; they
+  follow the FerroMicro brand and trademark policy.

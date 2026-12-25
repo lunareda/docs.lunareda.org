@@ -4,7 +4,7 @@ description: The touch gestures and the phone layout of the FerroSchem web app.
 ---
 
 The [FerroSchem web app](/install/web/) also runs in the browser of a phone or tablet, at
-[schem.ferroeda.org](https://schem.ferroeda.org). There is nothing to install, and your files stay on
+[schem.ferromicro.org](https://schem.ferromicro.org). There is nothing to install, and your files stay on
 your device. To open it like an app, use your browser's **Add to Home Screen** or **Install app**
 option; see [Install it as an app](/install/web/#install-it-as-an-app).
 

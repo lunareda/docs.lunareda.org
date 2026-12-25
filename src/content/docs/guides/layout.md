@@ -10,7 +10,7 @@ about a finished layout:
 - **LVS:** is the layout the same circuit as the schematic?
 - **Extraction:** how does the circuit behave with the layout's own wires added?
 
-It also shows the layout itself, in a viewer built on FerroLayout, FerroEDA's layout viewer. The
+It also shows the layout itself, in a viewer built on FerroLayout, FerroMicro's layout viewer. The
 viewer reads GDSII (`.gds`, and gzip-compressed `.gds.gz`), Magic (`.mag`), DEF (`.def`) and LEF (`.lef`)
 files; it does not edit them. A layout editor is planned.
 
@@ -128,7 +128,7 @@ that did not finish is never shown as clean: something was not checked.
   cell and run LVS there.
 - **Extraction:** **Extracted netlist** shows the netlist with the layout's wires.
   **Simulate Before and After** runs your testbench with and without them and plots both in
-  FerroWave. For this, open a test sheet that holds the symbol of the cell with its supplies and
+  FerroSignal. For this, open a test sheet that holds the symbol of the cell with its supplies and
   signals, and pick the cell's layout under **Open layout**. You can also do this from the Run
   button; see below.
 

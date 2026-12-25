@@ -77,7 +77,7 @@ Unsaved files are asked about when you close them, and come back after a crash.
 
 Open the Digital panel with **View > Digital Sources**.
 
-- **Run** runs the testbench and opens its waveforms in FerroWave.
+- **Run** runs the testbench and opens its waveforms in FerroSignal.
 - **Tests** lists every testbench of the design. **Run All** runs them one after another, and each
   one shows whether it passed.
 - **Run Settings** holds the simulator, the waveform format, how long to run, and **Trust this
@@ -153,7 +153,7 @@ its layout run. KLayout's LVS cannot be used for such a chip, because it leaves 
 devices.
 
 The example
-[pwm-led-driver](https://github.com/ferro-eda/ferroschem-examples/tree/main/pwm-led-driver) shows all of it:
+[pwm-led-driver](https://github.com/ferromicro/ferroschem-examples/tree/main/pwm-led-driver) shows all of it:
 Verilog, tests, layout, symbol, a transistor stage beside the block, the mixed simulation, and
 the finished chip.
 
@@ -161,7 +161,7 @@ the finished chip.
 
 Press <kbd>F5</kbd> on a schematic with Verilog or VHDL blocks, and FerroSchem builds each block for
 ngspice and runs the whole circuit at once. The digital signals join the analog ones on one time
-axis in FerroWave.
+axis in FerroSignal.
 
 Where an analog net meets a digital pin, FerroSchem puts a converter in between: an analog-to-digital
 bridge into a digital input, a digital-to-analog one out of a digital output. It chooses each by the

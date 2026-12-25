@@ -32,7 +32,7 @@ It prints a token. Copy it.
 
 ## Connect the web app
 
-1. Open [schem.ferroeda.org](https://schem.ferroeda.org).
+1. Open [schem.ferromicro.org](https://schem.ferromicro.org).
 2. In **Preferences > Simulation**, choose **Local Bridge (sim-bridge)**.
 3. Paste the token.
 

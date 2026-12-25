@@ -1,9 +1,9 @@
 ---
-title: Read waveforms in FerroWave
-description: Plot simulation results, open .raw, VCD and FST files, measure with cursors, and compare corners in FerroWave.
+title: Read waveforms in FerroSignal
+description: Plot simulation results, open .raw, VCD and FST files, measure with cursors, and compare corners in FerroSignal.
 ---
 
-FerroWave is FerroSchem's waveform viewer. It is built into FerroSchem and opens in the
+FerroSignal is FerroSchem's waveform viewer. It is built into FerroSchem and opens in the
 **Waveforms** tab after a simulation. Press <kbd>Shift</kbd>+<kbd>W</kbd> to show or hide it.
 
 ## What it plots
@@ -15,12 +15,12 @@ FerroWave is FerroSchem's waveform viewer. It is built into FerroSchem and opens
 
 ## Open a results file
 
-FerroWave also opens results that came from somewhere else:
+FerroSignal also opens results that came from somewhere else:
 
 - ngspice `.raw` files, binary or text.
 - **VCD** and **FST** files, the value dumps that Verilog and VHDL simulators write.
 
-Open them from **Home > Start > FerroWave**, with **Simulate > Open Waveform Files...**, or by
+Open them from **Home > Start > FerroSignal**, with **Simulate > Open Waveform Files...**, or by
 dropping them on the window. You can pick several files at once. Each opens in a tab of its own,
 named after the file, in the same row as the schematics.
 
@@ -28,7 +28,7 @@ To compare two results in one plot, open one and add the other with the overlay 
 toolbar. To probe the nets of a schematic in results you already have, show the schematic and choose
 **Simulate > Import waveforms**: the file then takes the place of that schematic's own results.
 
-FerroWave reads large files as a stream and keeps only the signals and samples it needs
+FerroSignal reads large files as a stream and keeps only the signals and samples it needs
 to draw, so big runs open without running out of memory.
 
 ## Move around the plot
@@ -72,7 +72,7 @@ Type an expression in place of a signal name to plot a derived value, for exampl
 
 ## Compare corners
 
-When a simulation runs several corners, FerroWave draws them over each other so you can see the
+When a simulation runs several corners, FerroSignal draws them over each other so you can see the
 spread at a glance. See [Corners](/guides/simulation/#corners).
 
 ## On a phone

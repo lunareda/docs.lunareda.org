@@ -18,7 +18,7 @@ uname -m    # aarch64 means 64-bit Arm
 
 ## From a release download
 
-When the [releases page](https://github.com/ferro-eda/ferroschem/releases/latest) has them, the
+When the [releases page](https://github.com/ferromicro/ferroschem/releases/latest) has them, the
 arm64 files are:
 
 - `FerroSchem_0.1.0_linux-arm64.deb`
@@ -57,7 +57,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 . "$HOME/.cargo/env"
 
 # FerroSchem
-git clone https://github.com/ferro-eda/ferroschem
+git clone https://github.com/ferromicro/ferroschem
 cd ferroschem
 cargo build --release -p ferroschem-desktop -p ferroschem-cli
 ```

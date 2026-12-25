@@ -7,7 +7,7 @@ FerroSchem runs on 64-bit Windows 10 and 11.
 
 ## Download
 
-From the [releases page](https://github.com/ferro-eda/ferroschem/releases/latest):
+From the [releases page](https://github.com/ferromicro/ferroschem/releases/latest):
 
 | Windows | Installer | Portable archive |
 | --- | --- | --- |
