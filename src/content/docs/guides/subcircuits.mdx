@@ -1,0 +1,75 @@
+---
+title: Symbols and subcircuits
+description: Make a symbol for a schematic, turn selected parts into a subcircuit, go down into it, and draw or change symbols.
+---
+
+import Shot from "../../../components/Shot.astro";
+import make from "../../../assets/guides/make-subcircuit.webp";
+import made from "../../../assets/guides/subcircuit.webp";
+import symbol from "../../../assets/guides/symbol.webp";
+
+A subcircuit is a schematic that you place as one part on another sheet. It has two files with the same name: the schematic, such as `amp.fsch`,
+and its symbol, `amp.fsym`.
+
+## Make a symbol for a schematic
+
+1. Give the schematic its ports: `ipin` for inputs, `opin` for outputs and `iopin` for supplies and pins that go both ways. Their names
+   become the pins of the symbol.
+2. Choose **Schematic > Make Symbol**. Inputs go to the left and the others to the right. **Make Symbol (Power Top/Bottom)** puts the
+   supplies at the top and bottom instead.
+3. Save the symbol beside the schematic. It is then in the component picker, under <kbd>A</kbd>.
+
+When you add or remove a port later, make the symbol again.
+
+## Turn part of a sheet into a subcircuit
+
+When a sheet gets crowded, move a part of it to a sheet of its own:
+
+1. Select the parts.
+2. Choose **Schematic > Make Subcircuit...** and give it a name.
+
+<Shot small src={make} alt="The dialog Subcircuit from 2 Parts, with the name mirror. It says that saving writes mirror.fsch and mirror.fsym beside this file." />
+
+FerroSchem makes the sheet and the symbol, and joins them to the rest with net labels. Here the two upper transistors of an amplifier became
+the block `mirror`:
+
+<Shot small src={made} alt="An amplifier whose two upper transistors are now one block named mirror, joined to the rest by net labels." />
+
+The circuit stays the same, and FerroSchem checks that before it changes anything. If it cannot keep it the same, it says why. The two new files
+are written when you save.
+
+**Schematic > Dissolve Subcircuit** goes the other way: it puts the parts back in place of the block.
+
+## Go down and back up
+
+Select a block and choose **Schematic > Descend into Subcircuit**, or double-click the block with <kbd>Ctrl</kbd> held
+(<kbd>Cmd</kbd> on macOS). The path under the menus shows where you
+are, and the arrow beside it goes back up, as **Ascend to Parent** does.
+
+A change in a subcircuit is a change to its file, so it shows in every place that uses it.
+
+## Draw or change a symbol
+
+Open the `.fsym` file, or right-click a part and choose **Edit Symbol**. **File > New Symbol** starts an empty one.
+
+<Shot small src={symbol} alt="The symbol of an amplifier in the symbol editor: a box with the pins vin, vbias, vout, VDD and VSS." />
+
+- **Symbol > Pin** (<kbd>P</kbd>) places a pin. The red square is where wires connect.
+- **Line**, **Rect**, **Arc**, **Polygon** and **Text** draw the picture. They do not change the circuit.
+- `@name` and `@symname` stand for the part's name and the symbol's name. Any property can be shown this way, such as `@value`.
+
+With nothing selected, the Inspector shows what the netlist needs. **SPICE format** is the line that the part becomes, **template** holds the
+properties a new part starts with, and **Ordered Pins** gives the order of the pins.
+
+:::caution
+The order of the pins must be the same as in the model or subcircuit that the symbol stands for. A symbol made with **Make Symbol** has it
+right.
+:::
+
+[File formats](/reference/file-formats/#fsch-and-fsym) shows such a file as text.
+
+## Next
+
+- [Draw a schematic](/guides/drawing/)
+- [Verilog and VHDL](/guides/digital/): blocks made from code
+- [Draw and check a layout](/guides/layout/)

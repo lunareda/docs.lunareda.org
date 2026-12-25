@@ -3,9 +3,15 @@ title: Use your own AI agent
 description: Chat with a model you choose, use a model or coding assistant on your own computer, or connect an agent over MCP, and review every edit before it lands.
 ---
 
+import proposal from "../../../assets/guides/proposal.webp";
+import Shot from "../../../components/Shot.astro";
+import shot from "../../../assets/guides/assistant.webp";
+
 FerroSchem has no model and no key of its own. You bring the agent. Every AI feature can be
 switched off with **Show AI features** in **Preferences > AI** (<kbd>Ctrl</kbd>+<kbd>,</kbd>); when
 it is off, no AI control shows, and no key or address is touched.
+
+<Shot src={shot} alt="The AI Assistant panel beside an amplifier, with two proposed changes that wait to be approved or rejected." />
 
 There are three ways to bring an agent:
 
@@ -46,13 +52,15 @@ runs with your rights, and only when you pick it.
 
 The chat panel has two modes:
 
-- **Review** (the default): an AI edit waits as a proposal. FerroSchem shows it as a diff on the
-  canvas, with what it adds, removes and changes. Approve it to apply it as **one** undo step, or
+- **Review** (the default): an AI edit waits as a proposal. FerroSchem lists in the panel
+  what it adds, removes and changes. Approve it to apply it as **one** undo step, or
   reject it and nothing changes. The **AI Assistant** button shows how many proposals wait.
   An edit of a Verilog or VHDL file is shown as its changed lines. Approving it puts the text in the
   file's tab, where you can undo it; nothing is saved until you save.
 - **Auto**: AI edits apply straight away, each as one undo step. Auto is off every time FerroSchem
   starts.
+
+<Shot small src={proposal} alt="A proposal named Double the tail transistor: it adds a capacitor and a net label and changes W of M5 from 4 to 8. Below it are Approve and Reject." />
 
 The same review works from the command line and over MCP with the `ai.proposal.*` commands. See
 [Commands](/reference/commands/#ai-review).

@@ -3,6 +3,11 @@ title: Simulate with ngspice
 description: Run operating point, DC sweep, transient, AC and noise analyses on a schematic with ngspice, and probe the results.
 ---
 
+import badges from "../../../assets/guides/badges.webp";
+import corners from "../../../assets/tutorials/amp/corners-result.webp";
+import Shot from "../../../components/Shot.astro";
+import analysis from "../../../assets/tutorials/inverter/analysis.webp";
+
 FerroSchem writes a SPICE netlist of your schematic, runs it through
 [ngspice](https://ngspice.sourceforge.io/) and opens the results in FerroSignal.
 
@@ -23,6 +28,11 @@ FerroSchem writes a SPICE netlist of your schematic, runs it through
    Schematic** or **Save & Run**. The analysis is stored on the schematic as a SPICE directive.
 2. Press <kbd>F5</kbd> to run it.
 3. The results open in the **Waveforms** tab. <kbd>Shift</kbd>+<kbd>W</kbd> shows or hides it.
+
+<Shot small src={analysis} alt="The simulation dialog: Transient with a stop time of 20n, the other fields on auto." />
+
+Leave the other fields on **auto** unless you have a reason to change them. If the run would be much too long for a clock in your circuit, the
+dialog says so.
 
 | Analysis | What it answers |
 | --- | --- |
@@ -64,6 +74,8 @@ A `method` or `trtol` in the schematic's own `.options` line goes first.
 After an operating-point run, **Simulate > Operating Point Badges** writes each net's voltage on
 the schematic.
 
+<Shot small src={badges} alt="An amplifier on its test sheet with small blue badges on its nets: 1.8 V on the supply and 799 mV on the output." />
+
 ## Probe the schematic
 
 Press <kbd>P</kbd> for the probe tool, then:
@@ -81,6 +93,8 @@ for you after each run.
 To compare corners, give each one a name, a temperature and the model section to use. In the app
 they are under **Corners** in **Simulate > Setup & Log**, with **Run Corners**. FerroSignal draws the
 results of all corners over each other.
+
+<Shot src={corners} alt="The step response of an amplifier at several corners, drawn over each other." />
 
 ```sh
 ferroschem-cli sim amp.sch --tran 1n 2u --corner tt:27:tt --corner ss:125:ss --corner ff:-40:ff --plot amp.svg

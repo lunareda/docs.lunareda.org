@@ -1,0 +1,58 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Groups of links by what somebody wants to do, for the home page.
+interface Props {
+  groups: { title: string; links: [text: string, href: string][] }[];
+}
+const { groups } = Astro.props;
+---
+
+<div class="tasks not-content">
+  {
+    groups.map(({ title, links }) => (
+      <section>
+        <h3>{title}</h3>
+        <ul>
+          {links.map(([text, href]) => (
+            <li>
+              <a href={href}>{text}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .tasks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+    gap: 1.75rem 2rem;
+    margin-top: 1.5rem;
+  }
+  section {
+    padding-top: 0.9rem;
+    border-top: 2px solid var(--sl-color-gray-5);
+  }
+  h3 {
+    margin: 0 0 0.4rem;
+    font-size: var(--sl-text-base);
+    color: var(--sl-color-white);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: block;
+    padding: 0.35rem 0;
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+  }
+</style>

@@ -4,7 +4,7 @@ description: Install FerroSchem on 64-bit x86 Linux from the .deb package, the A
 ---
 
 This page is for 64-bit x86 Linux (`x86_64`, also called amd64). For a Raspberry Pi or another
-arm64 computer, see [Raspberry Pi and arm64 Linux](/install/raspberry-pi/).
+arm64 computer, see [Systems we have not tested yet](/install/untested/).
 
 FerroSchem for Linux is built on Ubuntu 22.04, so it runs on that release and newer ones, and on
 other distributions of the same age or newer, such as Debian 12 and current Fedora releases.

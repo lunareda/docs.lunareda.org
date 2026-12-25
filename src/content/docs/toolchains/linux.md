@@ -8,7 +8,7 @@ Each section stands on its own, except where it says so.
 
 This page is for 64-bit x86 Linux, and its steps were tested on Ubuntu 26.04. Other distributions have the
 same tools, but their package names and versions differ. For a Raspberry Pi, see
-[Tools on Raspberry Pi](/toolchains/raspberry-pi/).
+[Systems we have not tested yet](/install/untested/).
 
 ## What you need
 

@@ -3,6 +3,9 @@ title: External component models
 description: Import SPICE model files from part makers and websites, check them in a test circuit, and use them as parts.
 ---
 
+import Shot from "../../../components/Shot.astro";
+import dialog from "../../../assets/guides/import-model.webp";
+
 Part makers and websites publish SPICE models of their diodes, transistors, op-amps and regulators.
 FerroSchem imports such a file, checks it, adapts it for ngspice where it safely can, and turns each
 model into a part you can place.
@@ -31,6 +34,9 @@ them against those numbers.
    op-amp, a forward sweep for a diode, a transfer sweep for a transistor, a load step for a
    regulator. The dialog says whether it passed, and if not, the likely cause. Testing needs
    ngspice; you can import without it.
+
+<Shot small src={dialog} alt="The Import Model File dialog with an op-amp: what each of its five pins does, and three passed tests with the note that the model works in a test circuit." />
+
 4. **Review Import** shows what will be added; **Import** adds it.
 
 Each imported model becomes a part under **Downloaded** in the component picker, ready to place. The part carries

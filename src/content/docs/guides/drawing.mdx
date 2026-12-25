@@ -1,0 +1,85 @@
+---
+title: Draw a schematic
+description: Place parts, wire them, name nets, use buses, change properties, and check the sheet with ERC.
+---
+
+import Shot from "../../../components/Shot.astro";
+import erc from "../../../assets/guides/erc.webp";
+
+This guide collects what you need while drawing. To learn it step by step, start with
+[Your first schematic](/start/first-schematic/). On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
+
+## Place parts
+
+Press <kbd>A</kbd>, type part of a name, and press <kbd>Enter</kbd>. Click on the sheet to place it. Before you click,
+<kbd>Space</kbd> turns the part. <kbd>Esc</kbd> ends placing.
+
+Common parts have a key of their own, such as <kbd>R</kbd> for a resistor, <kbd>C</kbd> for a capacitor and <kbd>G</kbd> for ground. See
+[Place a part with one key](/reference/shortcuts/#place-a-part-with-one-key).
+
+## Wire them
+
+Press <kbd>W</kbd>, click a pin, and click the next pin. The wire ends by itself when it reaches a pin or another wire. Click on the empty
+sheet to set a corner, and press <kbd>Space</kbd> to bend it the other way.
+
+A dot marks where wires join. Two wires that only cross are not connected.
+
+Drag a part and its wires follow.
+
+## Name a net
+
+Press <kbd>N</kbd> to place a net label, or right-click a wire and choose **Add / Edit Net Label...**.
+
+Nets with the same name on a sheet are connected, also with no wire between them. This keeps a busy sheet readable. Supply symbols such as
+`vdd` and `gnd` work the same way.
+
+## Use a bus
+
+A bus is several nets drawn as one wire. Its name says which:
+
+| Name | The nets |
+| --- | --- |
+| `D[3:0]` | `D[3]`, `D[2]`, `D[1]`, `D[0]` |
+| `CK,D[1:0]` | `CK`, `D[1]`, `D[0]` |
+| `2*VDD,EN` | `VDD`, `VDD`, `EN` |
+
+A bus pin takes the nets in the order of the name. To use one bit of a bus elsewhere, give a wire that bit's name, such as `D[2]`.
+
+A part can repeat too: a resistor named `R[3:0]` is four resistors.
+
+## Change properties
+
+Select a part and change its properties in the **Inspector**, or double-click the part for a dialog with the same fields. The value on the sheet
+changes at once.
+
+To change many parts, use <kbd>Ctrl</kbd>+<kbd>H</kbd>. **Find & Replace** looks for names, values and symbols, on this sheet or on all
+of them.
+
+## Follow a net
+
+Point at a wire and press <kbd>K</kbd>. Everything on that net lights up, and <kbd>Shift</kbd>+<kbd>K</kbd> clears it. The
+Browser lists all nets of the sheet.
+
+## Check it with ERC
+
+ERC is the electrical rules check. It finds slips in the drawing before you simulate. Choose **Inspect > Run ERC**:
+
+<Shot small src={erc} alt="The ERC panel with three warnings: a floating wire, and two unconnected pins of a resistor. Yellow marks show the places on the sheet." />
+
+Click a line to go to the place. The marks on the sheet show all of them.
+
+| It finds | Kind |
+| --- | --- |
+| Two parts with the same name, a net with two names, a port without a name or twice, a symbol that was not found | Error |
+| A pin with nothing on it, a wire that goes nowhere, an input that nothing drives, several outputs on one net, a bus of the wrong width | Warning |
+| Wires and pins off the grid, when **Grid** is ticked | Info |
+
+With **Hierarchy** ticked, it checks the sheets inside subcircuits as well. If a pin is open on purpose, add the property
+`erc_ignore` with the value `true` to its part.
+
+ERC looks at connections only. It cannot say whether the circuit does what you want; [simulate it](/guides/simulation/) for that.
+
+## Next
+
+- [Symbols and subcircuits](/guides/subcircuits/)
+- [Simulate with ngspice](/guides/simulation/)

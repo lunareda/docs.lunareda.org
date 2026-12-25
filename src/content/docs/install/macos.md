@@ -1,23 +1,21 @@
 ---
 title: Install on macOS
-description: Install FerroSchem on a Mac with Apple silicon or an Intel processor, open it the first time, update it and remove it.
+description: Install FerroSchem on a Mac with Apple silicon, open it the first time, update it and remove it.
 ---
 
-FerroSchem runs on macOS 11 or newer. There is one download for Macs with Apple silicon and one
-for Macs with an Intel processor.
+FerroSchem runs on macOS 11 or newer, on Macs with Apple silicon (M-series chips). For a Mac with an Intel processor, see
+[Systems we have not tested yet](/install/untested/).
 
 ## Download
 
-From the [releases page](https://github.com/ferromicro/ferroschem/releases/latest), take the file
-for your Mac:
+From the [releases page](https://github.com/ferromicro/ferroschem/releases/latest), take one
+of these:
 
 | Mac | Disk image | Portable archive |
 | --- | --- | --- |
 | Apple silicon (M-series chips) | `FerroSchem_0.1.0_macos-arm64.dmg` | `FerroSchem_0.1.0_macos-arm64.tar.gz` |
-| Intel | `FerroSchem_0.1.0_macos-x64.dmg` | `FerroSchem_0.1.0_macos-x64.tar.gz` |
 
-Not sure which you have? Open the Apple menu > **About This Mac**: the **Chip** line names an
-Apple chip, or the **Processor** line names an Intel one.
+Not sure which Mac you have? Open the Apple menu > **About This Mac**. With Apple silicon, the **Chip** line names an Apple chip.
 
 ## Install
 

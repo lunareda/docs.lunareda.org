@@ -1,24 +1,21 @@
 ---
 title: Install on Windows
-description: Install FerroSchem on Windows x64 or Arm, open it past the first-run warning, update it and remove it.
+description: Install FerroSchem on Windows x64, open it past the first-run warning, update it and remove it.
 ---
 
-FerroSchem runs on 64-bit Windows 10 and 11.
+FerroSchem runs on Windows 10 and 11, on PCs with a 64-bit Intel or AMD processor (x64). For Windows on Arm, see
+[Systems we have not tested yet](/install/untested/).
 
 ## Download
 
 From the [releases page](https://github.com/ferromicro/ferroschem/releases/latest):
 
-| Windows | Installer | Portable archive |
-| --- | --- | --- |
-| x64 (most Windows PCs) | `FerroSchem_0.1.0_windows-x64.msi` | `FerroSchem_0.1.0_windows-x64.zip` |
-| Arm | none | `FerroSchem_0.1.0_windows-arm64.zip` |
+| File | What it is |
+| --- | --- |
+| `FerroSchem_0.1.0_windows-x64.msi` | The installer |
+| `FerroSchem_0.1.0_windows-x64.zip` | A portable copy, with no installing |
 
 To see which you have, open **Settings > System > About** and read **System type**.
-
-Windows on Arm has a portable archive only, because the installer tool cannot build an Arm
-installer yet. When a release has no Arm archive, the x64 download is the one to try: Windows on
-Arm runs x64 programs through its built-in emulation. We have not checked every Arm machine yet.
 
 ## Install with the `.msi` installer
 

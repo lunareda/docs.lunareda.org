@@ -1,6 +1,6 @@
 ---
 title: Install FerroSchem
-description: Download FerroSchem for macOS, Windows or Linux, use the web app, or build it from source.
+description: Download FerroSchem for macOS (Apple silicon), Windows x64 or Linux x64, use the web app, or build it from source.
 ---
 
 FerroSchem runs on macOS, Windows and Linux, and as a web app in your browser. FerroSignal, the
@@ -11,11 +11,11 @@ waveform viewer, and the layout editor come built in. Every download is on the
 
 | System | Page | Files |
 | --- | --- | --- |
-| macOS 11 or newer, Apple silicon or Intel | [macOS](/install/macos/) | `.dmg`, `.tar.gz` |
-| Windows x64 or Arm | [Windows](/install/windows/) | `.msi`, `.zip` |
+| macOS 11 or newer, Apple silicon | [macOS](/install/macos/) | `.dmg`, `.tar.gz` |
+| Windows 10 or 11, x64 | [Windows](/install/windows/) | `.msi`, `.zip` |
 | Linux x64 | [Linux](/install/linux/) | `.deb`, `.AppImage`, `.tar.gz` |
-| Raspberry Pi and other arm64 Linux | [Raspberry Pi and arm64 Linux](/install/raspberry-pi/) | `.deb`, `.AppImage`, `.tar.gz` |
 | Any browser, desktop or phone | [Web app](/install/web/) | Nothing to download |
+| Intel Mac, Windows on Arm, Raspberry Pi and other arm64 Linux | [Not tested yet](/install/untested/) | None yet; build from source |
 
 ## File names
 
@@ -24,11 +24,8 @@ Each file is named `FerroSchem_0.1.0_<platform>.<ext>`:
 | Platform | Files |
 | --- | --- |
 | `macos-arm64` | Apple silicon Macs: `.dmg` and `.tar.gz` |
-| `macos-x64` | Intel Macs: `.dmg` and `.tar.gz` |
 | `windows-x64` | `.msi` installer and portable `.zip` |
-| `windows-arm64` | Portable `.zip` only |
 | `linux-x64` | `.deb`, `.AppImage` and `.tar.gz` |
-| `linux-arm64` | `.deb`, `.AppImage` and `.tar.gz` |
 
 Every download holds two programs: the app, `ferroschem-desktop`, and the command-line tool,
 `ferroschem-cli`. The `.tar.gz` and `.zip` archives are portable: unpack them anywhere and run the

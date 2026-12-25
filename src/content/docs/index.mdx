@@ -1,63 +1,98 @@
 ---
-title: FerroMicro docs
-description: How to install and use FerroSchem and FerroSignal, open-source schematic capture, simulation and waveform viewing.
+title: Start building with FerroSchem
+description: Tutorials, guides and reference for FerroSchem, with its waveform viewer FerroSignal and its layout editor FerroLayout.
 template: splash
 hero:
-  tagline: Install FerroSchem, draw your first schematic, simulate it with ngspice and read the results in FerroSignal.
+  tagline: Draw a circuit, simulate it, write Verilog, make a layout and check it. Start with a tutorial, or go straight to what you need.
   image:
-    dark: ../../assets/hero-dark.svg
-    light: ../../assets/hero-light.svg
-    alt: A CMOS inverter drawn in FerroSchem
+    html: '<img src="/home/hero-1280.webp" srcset="/home/hero-640.webp 640w, /home/hero-1280.webp 1280w, /home/hero-2048.webp 2048w" sizes="(min-width: 50rem) 640px, 100vw" width="2048" height="1331" alt="FerroSchem with an amplifier on the sheet, the files of its workspace beside it and its simulated waveforms below">'
   actions:
-    - text: Install FerroSchem
-      link: /install/
-      icon: right-arrow
-    - text: Your first schematic
+    - text: Start with an inverter
       link: /start/first-schematic/
-      variant: minimal
+      icon: right-arrow
+    - text: Install
+      link: /install/
+      variant: secondary
     - text: Open the web app
       link: https://schem.ferromicro.org
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+import Tutorials from "../../components/Tutorials.astro";
+import Tasks from "../../components/Tasks.astro";
 
-<CardGrid>
-  <Card title="FerroSchem" icon="pencil">
-    Schematic capture and netlisting. Opens and saves xschem `.sch` and `.sym` files, and has its
-    own text format, `.fsch` and `.fsym`, that reads well in a diff.
-  </Card>
-  <Card title="FerroSignal" icon="seti:pipeline">
-    The waveform viewer, built into FerroSchem. Plots operating point, DC sweeps, transient and AC
-    results and VCD and FST files, with cursors, measurements and corner overlays.
-  </Card>
-  <Card title="Analog, digital and layout" icon="setting">
-    Simulates with ngspice, runs Verilog and VHDL alongside analog circuits, and checks layouts with
-    Magic, KLayout and Netgen.
-  </Card>
-  <Card title="Everything is a command" icon="seti:shell">
-    Every edit is a named command. The app, the command line, scripts and AI agents all use the
-    same commands, so anything you can click you can also script.
-  </Card>
-  <Card title="Desktop and browser" icon="laptop">
-    Runs on macOS, Windows and Linux, and as a web app that keeps working offline. The web app has
-    touch controls and a layout for phones.
-  </Card>
-  <Card title="Your own AI, if you want it" icon="star">
-    Bring a model service, a model on your own computer or an MCP agent, and review every edit before
-    it lands. Or switch AI off entirely.
-  </Card>
-</CardGrid>
+## Learn by doing
 
-## Where to go next
+Four tutorials, step by step, with pictures of the app and a finished design to download.
 
-<CardGrid>
-  <LinkCard title="Install FerroSchem" href="/install/" description="macOS, Windows, Linux, Raspberry Pi, or the web app." />
-  <LinkCard title="Toolchains" href="/toolchains/" description="ngspice, PDKs, Verilog and VHDL simulators, OpenVAF and the layout tools." />
-  <LinkCard title="Work with xschem files" href="/guides/xschem/" description="Open existing schematics and symbol libraries." />
-  <LinkCard title="Set up a PDK" href="/guides/pdks/" description="Use SKY130, GF180MCU or IHP SG13G2." />
-  <LinkCard title="Simulate with ngspice" href="/guides/simulation/" description="Run operating point, DC, transient, AC and noise analyses." />
-  <LinkCard title="Verilog and VHDL" href="/guides/digital/" description="Digital testbenches, and digital blocks inside analog runs." />
-  <LinkCard title="Draw and check a layout" href="/guides/layout/" description="Draw or change layouts, and run DRC, LVS and extraction with Magic, KLayout and Netgen." />
-  <LinkCard title="Command line" href="/reference/cli/" description="Render, netlist, check, simulate and verify without opening the app." />
-</CardGrid>
+<Tutorials />
+
+## Get set up
+
+<Tasks groups={[
+  { title: "Install the app", links: [
+    ["macOS", "/install/macos/"],
+    ["Windows", "/install/windows/"],
+    ["Linux", "/install/linux/"],
+    ["Nothing to install: the web app", "/install/web/"],
+    ["Other systems, not tested yet", "/install/untested/"],
+  ] },
+  { title: "Install the tools it works with", links: [
+    ["Which tools do I need?", "/toolchains/"],
+    ["Tools on macOS", "/toolchains/macos/"],
+    ["Tools on Windows", "/toolchains/windows/"],
+    ["Tools on Linux", "/toolchains/linux/"],
+    ["When a tool is not found", "/toolchains/finding-tools/"],
+  ] },
+  { title: "Get your design in", links: [
+    ["Set up a PDK", "/guides/pdks/"],
+    ["Make a workspace", "/guides/workspaces/"],
+    ["Open xschem files", "/guides/xschem/"],
+    ["Import a SPICE model", "/guides/models/"],
+  ] },
+]} />
+
+## Find out how to
+
+<Tasks groups={[
+  { title: "Draw", links: [
+    ["Find your way around", "/guides/window/"],
+    ["Place parts, wire them, name nets", "/guides/drawing/"],
+    ["Check a sheet with ERC", "/guides/drawing/#check-it-with-erc"],
+    ["Make symbols and subcircuits", "/guides/subcircuits/"],
+  ] },
+  { title: "Simulate and measure", links: [
+    ["Run an analysis", "/guides/simulation/#run-a-simulation"],
+    ["Plot by clicking on the schematic", "/guides/simulation/#probe-the-schematic"],
+    ["Compare corners", "/guides/simulation/#corners"],
+    ["Measure with cursors", "/guides/ferrosignal/#measure-with-cursors"],
+    ["Open waveforms from other tools", "/guides/ferrosignal/#open-a-results-file"],
+  ] },
+  { title: "Work with Verilog and VHDL", links: [
+    ["Write, check and test a block", "/guides/digital/"],
+    ["Make a layout from Verilog", "/guides/digital/#make-a-layout"],
+    ["Mix it with transistors", "/guides/digital/#mixed-analog-and-digital-runs"],
+  ] },
+  { title: "Draw and check a layout", links: [
+    ["Draw a layout", "/guides/layout/#draw-or-change-a-layout"],
+    ["Run DRC and LVS", "/guides/layout/#run-a-check"],
+    ["Simulate with the layout's wires", "/guides/layout/#simulate-with-the-layouts-wires"],
+  ] },
+  { title: "Automate it", links: [
+    ["Script with Lua, Tcl and Python", "/guides/python/"],
+    ["Use the command line", "/reference/cli/"],
+    ["Use your own AI agent", "/guides/agents/"],
+  ] },
+  { title: "Work your way", links: [
+    ["Move panels and change the look", "/guides/window/#move-the-panels"],
+    ["Go back to an earlier version", "/guides/history/"],
+    ["Recover unsaved work", "/guides/history/#recover-unsaved-work"],
+    ["Use it on a phone or tablet", "/guides/phone/"],
+  ] },
+  { title: "Look something up", links: [
+    ["Keyboard shortcuts", "/reference/shortcuts/"],
+    ["Commands", "/reference/commands/"],
+    ["File formats", "/reference/file-formats/"],
+    ["Licences and privacy", "/reference/about/"],
+  ] },
+]} />

@@ -1,0 +1,22 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Starlight's search, with the light and dark button beside it on narrow screens. There the header has no
+// other place for it, and the home page has no menu.
+import Default from "@astrojs/starlight/components/Search.astro";
+import ThemeSelect from "./ThemeSelect.astro";
+---
+
+<Default />
+<div class="narrow"><ThemeSelect /></div>
+
+<style>
+  .narrow {
+    display: flex;
+    margin-inline-start: 0.25rem;
+  }
+  @media (min-width: 50rem) {
+    .narrow {
+      display: none;
+    }
+  }
+</style>

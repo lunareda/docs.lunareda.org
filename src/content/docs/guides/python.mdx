@@ -3,8 +3,13 @@ title: Script with Python and Tcl
 description: Drive FerroSchem from Python with the ferroschem package, run Python scripts from the app, and allow the system's Tcl for xschemrc files.
 ---
 
+import Shot from "../../../components/Shot.astro";
+import shot from "../../../assets/guides/auto.webp";
+
 The **Script Console** (<kbd>Ctrl</kbd>+<kbd>`</kbd>) runs Lua and Tcl with interpreters built into
 FerroSchem; they need nothing installed. Python uses the Python 3 on your computer.
+
+<Shot src={shot} alt="The Script Console with a Lua script that drew the filter on the sheet, and its simulated response." />
 
 A Python script started from the desktop app runs only when you start it, never when a schematic opens. An AI
 agent cannot start one.

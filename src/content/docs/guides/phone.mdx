@@ -3,6 +3,10 @@ title: Use it on a phone or tablet
 description: The touch gestures and the phone layout of the FerroSchem web app.
 ---
 
+import Shot from "../../../components/Shot.astro";
+import sheet from "../../../assets/guides/phone-sheet.webp";
+import wave from "../../../assets/guides/phone-wave.webp";
+
 The [FerroSchem web app](/install/web/) also runs in the browser of a phone or tablet, at
 [schem.ferromicro.org](https://schem.ferromicro.org). There is nothing to install, and your files stay on
 your device. To open it like an app, use your browser's **Add to Home Screen** or **Install app**
@@ -12,6 +16,11 @@ A tablet shows the same layout as a laptop, with bigger buttons once you touch t
 layout of its own.
 
 ## The phone layout
+
+<div class="shot-pair">
+  <Shot src={sheet} alt="A filter on a phone: the selected resistor, the bar with Rotate, Mirror, Move, Copy and Delete, and the tool dock along the bottom." />
+  <Shot src={wave} alt="The filter's frequency response, filling the phone's screen." />
+</div>
 
 - **Tool dock:** **Select**, **Wire**, **Part**, **Undo** and **Tools** sit along the bottom. Turn the phone
   sideways and they move to the right edge.

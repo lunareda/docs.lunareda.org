@@ -127,7 +127,7 @@ ferroschem-cli exec --new --batch edits.json -o new.fsch --render new.svg
 ```
 
 `--batch <file>` runs a list of commands from a JSON file as one undo step, and `--batch -` reads
-it from standard input. `--netlist <out>` writes a netlist of the result.
+it from standard input. `--batch-label <label>` names that step in the History panel. `--netlist <out>` writes a netlist of the result.
 
 ## Simulation
 
@@ -202,6 +202,9 @@ ferroschem-cli hdl layout --top counter --clock-port clk --clock-period 20 --pdk
 | `--dump fst\|vcd` | The waveform format. |
 | `--end <secs>` | How long to run. |
 | `--schematic <file.sch>` | Compile the schematic's Verilog and VHDL blocks with the sources. |
+| `--data <pattern>` | Files that the code reads, such as memory contents. |
+| `--max-dump-bytes <N>` | Stop when the waveform file gets larger than this. |
+| `--force` | For `symbol` and `draw`: write over a file that is there. |
 | `--trusted` | Allow code that runs programs or reaches outside the project. |
 | `--log <file>` | Keep the simulator's own log. |
 
@@ -352,8 +355,8 @@ See [Workspaces](/guides/workspaces/).
 
 | Command | What it does |
 | --- | --- |
-| `new <dir> [--name <name>] [--pdk <name>]` | Make a new workspace folder. `--yaml` writes YAML; `--no-git`, `--no-ci` and `--no-hooks` leave those parts out. |
-| `init [<dir>]` | Add a workspace file to an existing folder. |
+| `new <dir> [--name <name>] [--kind analog\|digital\|mixed] [--pdk <name>]` | Make a new workspace folder. `--yaml` writes YAML; `--no-git`, `--no-ci` and `--no-hooks` leave those parts out. |
+| `init [<dir>] [--force]` | Add a workspace file to an existing folder. `--force` replaces the one there. |
 | `check` | Check the workspace's files and settings. Non-zero exit on errors. |
 | `doctor [--fix [--yes]]` | Check this computer: tools, versions, and whether mixed analog and digital runs work. `--fix` offers safe fixes. |
 | `tools [--versions]` | List the tool paths in use and where each came from. |
@@ -364,7 +367,7 @@ See [Workspaces](/guides/workspaces/).
 | `test [<testbench>]... [--corner <name>] [--timeout <secs>] [--circuit schematic\|layout\|both]` | Simulate testbenches and check their limits. `--circuit` goes before the `circuit` in the workspace file. `--timeout` goes before the time limit in the workspace file. Non-zero exit when one fails. |
 | `clean [--dry-run] [--hdl-cache]` | Remove generated output. |
 | `lock [--check]` | Record the tool versions, or compare against the record. |
-| `watch [check\|test]` | Run `check` or `test` again when a file changes. |
+| `watch [check\|test] [--interval <secs>]` | Run `check` or `test` again when a file changes. `--interval` is how often it looks. |
 | `completions <bash\|zsh\|fish>` | Print a shell completion script. |
 
 ## Agents and other programs
@@ -391,3 +394,6 @@ tools. `connect` sends one command to the desktop app that is already running.
 ferroschem-cli connect --ping
 ferroschem-cli connect net.list
 ```
+
+Both `connect` and `mcp --connect` find the running app by themselves. To name one, give its session file with
+`connect --session <file>` or `mcp --connect-session <file>`, or its address with `--addr <host:port> --token <token>`.

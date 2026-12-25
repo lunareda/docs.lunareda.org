@@ -15,32 +15,32 @@
   --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   /* Dark (default) */
-  --sl-color-accent-low: #4a2410;
+  --sl-color-accent-low: #43260f;
   --sl-color-accent: #fe8019;
   --sl-color-accent-high: #fe8019;
-  --sl-color-white: #fbf1c7;
-  --sl-color-gray-1: #ebdbb2;
-  --sl-color-gray-2: #d5c4a1;
-  --sl-color-gray-3: #a89984;
-  --sl-color-gray-4: #7c6f64;
-  --sl-color-gray-5: #3c3836;
-  --sl-color-gray-6: #282828;
-  --sl-color-black: #1d2021;
+  --sl-color-white: #eceae4;
+  --sl-color-gray-1: #dddbd4;
+  --sl-color-gray-2: #cfcdc6;
+  --sl-color-gray-3: #a2a19b;
+  --sl-color-gray-4: #74767a;
+  --sl-color-gray-5: #36393c;
+  --sl-color-gray-6: #25272a;
+  --sl-color-black: #1b1d1f;
 }
 
 :root[data-theme="light"] {
-  --sl-color-accent-low: #f9dcc0;
-  --sl-color-accent: #af3a03;
-  --sl-color-accent-high: #6b2400;
-  --sl-color-white: #1d2021;
-  --sl-color-gray-1: #282828;
-  --sl-color-gray-2: #3c3836;
-  --sl-color-gray-3: #665c54;
-  --sl-color-gray-4: #928374;
-  --sl-color-gray-5: #d5c4a1;
-  --sl-color-gray-6: #f2e5bc;
-  --sl-color-gray-7: #f9f0d0;
-  --sl-color-black: #fbf1c7;
+  --sl-color-accent-low: #fbe3cc;
+  --sl-color-accent: #a34700;
+  --sl-color-accent-high: #6b2f00;
+  --sl-color-white: #24262a;
+  --sl-color-gray-1: #2f3135;
+  --sl-color-gray-2: #44474c;
+  --sl-color-gray-3: #65676b;
+  --sl-color-gray-4: #8b8d90;
+  --sl-color-gray-5: #deddd8;
+  --sl-color-gray-6: #efeeea;
+  --sl-color-gray-7: #f3f2ef;
+  --sl-color-black: #f8f8f6;
 }
 
 .site-title.site-title {
@@ -55,16 +55,57 @@ h3 {
   letter-spacing: -0.02em;
 }
 
-/* One accent for every card, in place of Starlight's rotating colours */
-.card.card.card {
-  --sl-card-border: var(--sl-color-accent);
-  --sl-card-bg: var(--sl-color-accent-low);
+/* The home page: the words first and the picture after them, also on a phone */
+.hero.hero > .hero-html {
+  order: 1;
+  width: 100%;
 }
 
-/* Drawings exported from FerroSchem, one for each theme */
-:root[data-theme="light"] .for-dark,
-:root:not([data-theme="light"]) .for-light {
+.hero.hero > .hero-html img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 14px;
+}
+
+@media (min-width: 50rem) {
+  .hero.hero {
+    grid-template-columns: 5fr 6fr;
+    padding-block: clamp(2rem, 6vmin, 5rem);
+  }
+}
+
+[data-has-hero] .sl-markdown-content > .sl-heading-wrapper:not(:first-child) {
+  margin-top: 3.5rem;
+}
+
+/* Room for the whole name beside three buttons on a phone */
+@media (max-width: 30rem) {
+  .site-title.site-title {
+    gap: 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  .header.header {
+    gap: 0.25rem;
+  }
+}
+
+/* The menu needs no second light and dark button: the header has one. */
+.mobile-preferences theme-toggle {
   display: none;
+}
+
+/* Two phone pictures side by side */
+.shot-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 20rem));
+  gap: 1rem;
+}
+
+.shot-pair > * {
+  margin: 0 !important;
 }
 
 /* Key caps in tables */

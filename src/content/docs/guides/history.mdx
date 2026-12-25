@@ -3,6 +3,9 @@ title: Undo history and recovery
 description: Step back through every edit, bookmark and compare versions, keep undo history between sessions, and recover unsaved work after a crash.
 ---
 
+import Shot from "../../../components/Shot.astro";
+import panel from "../../../assets/guides/history.webp";
+
 FerroSchem keeps every edit as a step you can go back to, keeps that history when you close a file,
 and keeps unsaved work safe if the app or the computer stops.
 
@@ -15,7 +18,9 @@ script or a batch of commands is one step, so one undo takes it all back.
 ## The History panel
 
 **View > History**, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>, lists every step of the open
-document, newest at the top.
+document, oldest at the top.
+
+<Shot small src={panel} alt="The History panel with five steps. One has the bookmark Wider input pair, and the diff of the last one says that L of M5 went from 0.5 to 1." />
 
 - Click a step to go back to it, and **Jump to Latest** to return.
 - **Diff** shows what a step added, removed and changed.

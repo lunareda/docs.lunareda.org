@@ -3,8 +3,14 @@ title: Draw and check a layout
 description: Draw or change a GDSII layout, and run DRC, LVS and parasitic extraction from the FerroSchem app or the command line.
 ---
 
+import drc from "../../../assets/guides/drc.webp";
+import Shot from "../../../components/Shot.astro";
+import shot from "../../../assets/guides/layout-edit.webp";
+
 FerroSchem runs open-source layout tools for you and reads their reports. It answers three questions
 about a finished layout:
+
+<Shot src={shot} alt="The schematic of a logic gate beside its layout: a transistor is marked in both, and a thin line shows the wire still to draw." />
 
 - **DRC:** does the layout keep to the factory's drawing rules?
 - **LVS:** is the layout the same circuit as the schematic?
@@ -151,6 +157,9 @@ Each page ends in one of three states: **Passed**, **Problems found**, or **Did 
 that did not finish is never shown as clean: something was not checked.
 
 - **DRC:** click a violation in the list to show it on the layout.
+
+<Shot small src={drc} alt="Four violations of one rule, metal 1 spacing below 0.14 um. The one picked in the list is marked in red on the layout, where two strips of metal are too close." />
+
 - **LVS:** the panel shows the device and net counts on each side; click a difference to select it
   on the schematic. If a note says that a supply such as `VDD` is one net in the layout but several in
   the schematic, the supply symbol is only in your testbench. Open the testbench, go down into the

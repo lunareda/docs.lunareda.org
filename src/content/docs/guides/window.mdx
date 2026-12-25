@@ -1,0 +1,67 @@
+---
+title: Find your way around
+description: The parts of the FerroSchem window, how to move panels, work with tabs and windows, find a command, and change the look.
+---
+
+import Shot from "../../../components/Shot.astro";
+import tour from "../../../assets/guides/window.webp";
+
+<Shot src={tour} alt="The FerroSchem window: tabs along the top, the menus on the sheet, the Browser on the left, the Inspector showing the selected transistor on the right, and the view buttons and history along the bottom." />
+
+## The parts of the window
+
+- **Top bar.** From the left: the workspace's files, **Home**, the open workspace, Save, Undo and Redo. Then the open files,
+  and at the right end **Run**, the Script Console, the theme and Preferences. With AI features on, the AI Assistant has an icon there too.
+- **Menus on the sheet.** **Schematic**, **View**, **Edit**, **Inspect** and **Simulate** hold everything you can do with the sheet
+  in front. In a symbol, the first one is **Symbol**.
+- **Browser.** What is on the sheet: its layers, parts and nets. Click a part to select it.
+- **Inspector.** What is selected, with its properties to change. With nothing selected, it counts what the sheet holds.
+- **View buttons.** Zoom, **Fit** and the grid, and a hint of what the mouse does now.
+- **History bar.** The steps you have made. See [Undo history and recovery](/guides/history/).
+
+**File** is in the menu bar at the top of the screen on macOS, and in the top bar on other systems.
+
+## Find a command
+
+Press <kbd>Ctrl</kbd>+<kbd>K</kbd> and type a few letters of what you want to do. The list shows the shortcut beside each
+command. On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
+
+<kbd>?</kbd> shows all keys. They are also in [Keyboard shortcuts](/reference/shortcuts/).
+
+## Tabs and windows
+
+Schematics, symbols, layouts, waveforms and Verilog files open in tabs of one row. A `*` after the name means unsaved changes.
+
+Right-click a tab to close others, copy the file's path, or show it in your file manager. **Move to New Window** takes a schematic
+out into a window of its own, for a second screen. Closing that window puts the tab back.
+
+## Move the panels
+
+Every panel has small buttons in its header that say where it goes:
+
+| Button | Where the panel goes |
+| --- | --- |
+| **Dock Left**, **Dock Right** | A column beside the sheet |
+| **Dock Bottom** | A row below the sheet |
+| **Floating Window** | Over the sheet; drag it by its header |
+| **Open as Full Tab** | A tab of its own, over the full window |
+| **Open in new window** | A separate window (desktop app) |
+
+A panel offers the places that suit it, so the Browser and the Inspector have fewer than the waveforms. The arrow at the right folds a
+floating panel to a small card. FerroSchem remembers the arrangement. To start over, press **Reset Layout** in **Preferences**.
+
+## Make the menus your own
+
+The icons at the right of the menus open the command search, choose the tools of the **quick bar**, show or hide that bar,
+and fold the menus away. The quick bar is a row of icons below the menus for the tools you use most.
+
+## Change the look
+
+Open **Preferences** with <kbd>Ctrl</kbd>+<kbd>,</kbd>:
+
+- **Appearance > UI Chrome Theme** has dark and light themes. The sheet follows it, or takes a palette of its own under
+  **Schematic Canvas Palette**.
+- **Typography** sets the size of the text in the app.
+- **Appearance > Startup** chooses what opens first, and whether the side panels start open.
+
+**View > Larger Schematic Text** makes only the text on the sheet larger.

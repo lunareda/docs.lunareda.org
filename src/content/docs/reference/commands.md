@@ -5,7 +5,7 @@ description: Every FerroSchem command, the same ones the app, the command line, 
 
 Everything you do in FerroSchem is a command with a name such as `sch.wire.add`. The app, the
 command line, Lua and Tcl scripts, the Python package and AI agents all run the same commands,
-so anything you can click you can also script. This page lists all 175 commands in FerroSchem
+so anything you can click you can also script. This page lists all 245 commands in FerroSchem
 0.1.0.
 
 ## Run a command
@@ -60,6 +60,7 @@ Commands marked **edits** change the document and can be undone.
 | --- | --- | --- |
 | `sch.wire.count` | Count Wires |  |
 | `sch.wire.add` | Add Wire | edits |
+| `sch.wire.label` | Add Net Label | edits |
 | `sch.wire.move` | Move Wires | edits |
 | `sch.wire.delete` | Delete Wires | edits |
 | `sch.instance.place` | Place Instance | edits |
@@ -159,6 +160,8 @@ See [Undo history and recovery](/guides/history/).
 | `hier.descend` | Descend Into Subcircuit |  |
 | `hier.ascend` | Ascend To Parent Sheet |  |
 | `hier.navigate` | Navigate To Hierarchy Path |  |
+| `sch.subcircuit.make` | Make Subcircuit | edits |
+| `sch.subcircuit.dissolve` | Dissolve Subcircuit | edits |
 
 ## Nets
 
@@ -221,6 +224,7 @@ See [Simulate with ngspice](/guides/simulation/).
 | `sim.veriloga.inspect` | Inspect Verilog-A Module & Generate OSDI Symbol |  |
 | `sim.veriloga.compile` | Compile Verilog-A (.va) via OpenVAF to OSDI |  |
 | `sim.xspice.compile` | Compile XSPICE Code Model (.cm) |  |
+| `sim.layouts.list` | List the Cells That Have a Layout |  |
 
 ## Models
 
@@ -288,6 +292,65 @@ See [Draw and check a layout](/guides/layout/).
 | `verify.pex.extract` | Extract Parasitics with Magic |  |
 | `verify.pex.simulate` | Simulate With and Without the Layout's Wires |  |
 | `verify.pex.decks` | Testbench With and Without the Extracted Wires |  |
+
+## Drawing layouts
+
+These draw and change a layout that `layout.new` started or `layout.load` opened. A layout has an undo of its own: go back with
+`layout.undo`, not with the undo of the schematic. Sizes and places are in micrometres. See
+[Draw or change a layout](/guides/layout/#draw-or-change-a-layout).
+
+| Command | What it does | |
+| --- | --- | --- |
+| `layout.new` | New Layout |  |
+| `layout.export` | Export Layout |  |
+| `layout.info` | Layout State |  |
+| `layout.undo` | Undo Layout Edit |  |
+| `layout.redo` | Redo Layout Edit |  |
+| `layout.batch` | Several Edits | edits |
+| `layout.grid.set` | Set Grid |  |
+| `layout.cell.add` | Add Cell | edits |
+| `layout.cell.open` | Open Cell |  |
+| `layout.cell.rename` | Rename Cell | edits |
+| `layout.cell.delete` | Delete Cell | edits |
+| `layout.cell.group` | Make Cell from Selection | edits |
+| `layout.cell.ungroup` | Take Apart | edits |
+| `layout.layer.add` | Add Layer | edits |
+| `layout.shape.add` | Add Shape | edits |
+| `layout.shape.set` | Change Shape | edits |
+| `layout.library.find` | Find Library Cells |  |
+| `layout.instance.add` | Place Cell | edits |
+| `layout.instance.set` | Change Placement | edits |
+| `layout.items` | List Items |  |
+| `layout.select.set` | Select |  |
+| `layout.select.at` | Select at Point |  |
+| `layout.select.box` | Select in Box |  |
+| `layout.select.all` | Select All |  |
+| `layout.edit.move` | Move | edits |
+| `layout.edit.copy` | Copy | edits |
+| `layout.clip.copy` | Copy to Clipboard |  |
+| `layout.clip.paste` | Paste | edits |
+| `layout.edit.turn` | Rotate or Mirror | edits |
+| `layout.edit.delete` | Delete | edits |
+| `layout.edit.layer` | Change Layer | edits |
+| `layout.paint` | Paint | edits |
+| `layout.erase` | Erase | edits |
+| `layout.edit.merge` | Merge | edits |
+| `layout.edit.combine` | Combine Shapes | edits |
+| `layout.edit.size` | Grow or Shrink | edits |
+| `layout.edit.align` | Align | edits |
+| `layout.edit.spread` | Space Evenly | edits |
+| `layout.layer.combine` | Combine Layers | edits |
+| `layout.tech.info` | PDK Rules |  |
+| `layout.check` | Live DRC |  |
+| `layout.probe` | Find in Schematic |  |
+| `layout.device.add` | Add Device | edits |
+| `layout.device.set` | Change Device | edits |
+| `layout.devices.update` | Update Devices | edits |
+| `layout.devices.place` | Place Devices | edits |
+| `layout.ring.add` | Add Guard Ring | edits |
+| `layout.tech.set` | Set PDK |  |
+| `layout.via.add` | Add Via | edits |
+| `layout.wire.add` | Add Wire | edits |
 
 ## AI review
 

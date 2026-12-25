@@ -19,17 +19,17 @@ npm run check    # build, then check links, outside hosts and page sizes
 
 - `src/content/docs/` holds the pages, in Markdown. The folder layout is the URL layout.
   - `start/`: first schematic, tutorials and examples.
-  - `install/`: one page per system (macOS, Windows, Linux, Raspberry Pi and arm64 Linux), the web
-    app, and updates.
+  - `install/`: one page per system (macOS, Windows, Linux), the web
+    app, updates, and one page for the systems not tested yet.
   - `toolchains/`: the open-source tools FerroSchem runs (ngspice, PDKs with ciel, Verilog and VHDL
     simulators, OpenVAF and C compilers, the layout tools, Python and Tcl) and how it finds them.
-  - `guides/`: xschem files, workspaces, PDKs, simulation, external models, Verilog and VHDL,
+  - `guides/`: the window, drawing, symbols and subcircuits, xschem files, workspaces, PDKs, simulation, external models, Verilog and VHDL,
     FerroSignal, layout checks, undo history and recovery, phones, AI agents.
   - `reference/`: keyboard shortcuts, command line, commands, file formats, licences and privacy.
 - `examples/` holds the finished designs of the tutorials. Change a design here together with its page.
   `src/pages/examples/` makes the downloads from it when the site is built: a zip of each workspace.
   A new design needs a file there too.
-- `src/assets/tutorials/` holds the pictures of the tutorials, taken in the desktop app.
+- `src/assets/tutorials/` and `src/assets/guides/` hold the pictures, taken in the desktop app.
 - `astro.config.mjs` holds the sidebar. Add a new page there too.
 - `src/styles/oxide.css` sets the Oxide colours for the dark and light themes.
 - `scripts/check-site.mjs` checks the built site.

@@ -18,7 +18,7 @@ programs on your computer. For those, run the **Local Bridge**, a small program 
 
 1. [Install FerroSchem](/install/) on the computer. The command-line tool, `ferroschem-cli`, comes with it.
 2. Install the tools you want, from the page for your system: [macOS](/toolchains/macos/),
-   [Windows](/toolchains/windows/), [Linux](/toolchains/linux/) or [Raspberry Pi](/toolchains/raspberry-pi/).
+   [Windows](/toolchains/windows/) or [Linux](/toolchains/linux/).
 
 ## Start the bridge
 

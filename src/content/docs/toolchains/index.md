@@ -15,8 +15,9 @@ Each page installs the same tools, in the same order.
 | macOS | [macOS](/toolchains/macos/) |
 | Windows | [Windows](/toolchains/windows/) |
 | Ubuntu, Debian or Fedora on a PC | [Linux](/toolchains/linux/) |
-| Raspberry Pi and other arm64 Linux | [Raspberry Pi](/toolchains/raspberry-pi/) |
 | A browser | [Web app](/toolchains/web/) |
+
+For an Intel Mac, Windows on Arm or a Raspberry Pi, see [Systems we have not tested yet](/install/untested/).
 
 ## What each tool is for
 

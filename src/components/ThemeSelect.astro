@@ -1,0 +1,77 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// One button for light and dark, as on ferromicro.org, in place of Starlight's list. Until it is pressed,
+// the page follows the system. Starlight's ThemeProvider sets the mode before the page is drawn.
+---
+
+<theme-toggle>
+  <button type="button" aria-label="Switch between light and dark mode">
+    <svg class="sun" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4L16 16M4 16l1.6-1.6M14.4 5.6L16 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <svg class="moon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </button>
+</theme-toggle>
+
+<style>
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 8px;
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--sl-color-gray-3);
+  }
+  /* The picture shows the mode a press leads to. */
+  :global([data-theme="light"]) .sun,
+  :global(:root:not([data-theme="light"])) .moon {
+    display: none;
+  }
+</style>
+
+<script>
+  // The key that Starlight's ThemeProvider reads.
+  const KEY = "starlight-theme";
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: light)");
+
+  function stored(): string | null {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function show(theme: "light" | "dark") {
+    root.dataset.theme = theme;
+    const name = theme === "light" ? "Switch to dark mode" : "Switch to light mode";
+    for (const button of document.querySelectorAll<HTMLButtonElement>("theme-toggle button")) {
+      button.setAttribute("aria-label", name);
+      button.title = name;
+    }
+  }
+
+  system.addEventListener("change", () => {
+    if (!stored()) show(system.matches ? "light" : "dark");
+  });
+
+  for (const button of document.querySelectorAll("theme-toggle button")) {
+    button.addEventListener("click", () => {
+      const theme = root.dataset.theme === "light" ? "dark" : "light";
+      show(theme);
+      try {
+        localStorage.setItem(KEY, theme);
+      } catch {
+        // Without storage, the choice lasts for this page.
+      }
+    });
+  }
+  show(root.dataset.theme === "light" ? "light" : "dark");
+</script>
