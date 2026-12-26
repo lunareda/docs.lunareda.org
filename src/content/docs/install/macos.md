@@ -48,8 +48,10 @@ xattr -dr com.apple.quarantine /Applications/LunarSchem.app
 
 ## Use the command-line tool
 
-`lunarschem-cli` is inside the app. To run it from any terminal, link it into a folder on your
-`PATH`:
+`lunarschem-cli` is inside the app. To run it from any terminal, open **Preferences > Tools** and click
+**Add lunarschem-cli to the terminal**. macOS may ask for your password. Then open a new terminal.
+
+Or link it into a folder on your `PATH` yourself:
 
 ```sh
 mkdir -p ~/.local/bin

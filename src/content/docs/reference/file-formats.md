@@ -27,8 +27,8 @@ LunarSchem also reads and writes these files from other tools:
 | `.raw` | ngspice results | Reads and writes |
 | `.vcd`, `.fst` | Digital waveforms from Verilog and VHDL simulators | Reads |
 | `.gds`, `.gds.gz` | GDSII layouts | Reads; checks `.gds` |
-| `.mag` | Magic layouts | Reads and checks (desktop) |
-| `.def`, `.lef` | Placed and routed blocks, and the outlines of cells | Reads (desktop) |
+| `.mag` | Magic layouts | Reads; checks (desktop) |
+| `.def`, `.lef` | Placed and routed blocks, and the outlines of cells | Reads |
 | `.lyp` | KLayout layer properties | Reads |
 
 ## Open a file

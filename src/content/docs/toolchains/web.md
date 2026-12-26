@@ -6,6 +6,9 @@ description: Use the simulators, compilers, layout tools and PDKs on your comput
 The web app has its own ngspice, so it simulates with nothing installed. A web page cannot start other
 programs on your computer. For those, run the **Local Bridge**, a small program that comes with LunarSchem.
 
+To have your files on the computer too, and work from any device, use
+[`lunarschem-cli serve`](/reference/cli/#serve) instead: it needs no bridge and no setting.
+
 ## What you need
 
 | To do this in the web app | You need |

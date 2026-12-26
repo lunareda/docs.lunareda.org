@@ -19,7 +19,12 @@ tools, cannot run from a web page. To use them from the web app, run the
 [Local Bridge](/reference/cli/#sim-bridge) on your computer. The bridge can also be
 [used from another device](/reference/cli/#use-the-bridge-from-another-device).
 
+The desktop download also carries the web app. [`lunarschem-cli serve`](/reference/cli/#serve) opens it with a
+folder and the tools of your computer, for use from your other devices.
+
 ## Where your files go
+
+This is about schem.lunareda.org. With `lunarschem-cli serve`, files are read from and saved to the served folder.
 
 Your designs stay on your device. LunarSchem keeps open tabs, settings and undo history in the
 browser's storage for this site and saves them as you work, so a closed tab or a reload loses

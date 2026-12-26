@@ -34,8 +34,10 @@ To see which you have, open **Settings > System > About** and read **System type
 
 ## Use the command-line tool
 
-`lunarschem-cli.exe` sits next to `lunarschem-desktop.exe`, in the folder you unpacked or the
-folder the installer used. To run it from any terminal, add that folder to your `Path`:
+The installer puts `lunarschem-cli` on your `Path`: open a new terminal and run `lunarschem-cli doctor`.
+
+In the portable copy, `lunarschem-cli.exe` sits next to `lunarschem-desktop.exe`. To run it from any
+terminal, add the folder you unpacked to your `Path`:
 
 1. Search the Start menu for **Edit environment variables for your account**.
 2. Select **Path**, click **Edit**, then **New**, and paste the folder.

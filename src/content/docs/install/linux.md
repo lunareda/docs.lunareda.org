@@ -64,7 +64,8 @@ sudo apt install libgtk-3-0 libxkbcommon-x11-0 libgl1
 sudo dnf install gtk3 libxkbcommon-x11 mesa-libGL
 ```
 
-To run `lunarschem-cli` from anywhere, link it into a folder on your `PATH`:
+To run `lunarschem-cli` from anywhere, open **Preferences > Tools** and click **Add lunarschem-cli to the
+terminal**, or link it into a folder on your `PATH` yourself:
 
 ```sh
 mkdir -p ~/.local/bin

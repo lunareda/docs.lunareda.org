@@ -20,8 +20,10 @@ You can also draw and change the layout itself, with the editor of LunarLayout, 
 reads and writes GDSII (`.gds`, and gzip-compressed `.gds.gz`). Magic (`.mag`), DEF (`.def`) and LEF
 (`.lef`) files can be viewed.
 
-The checks run in the desktop app and from the command line. The web app opens GDSII layouts and
-sends checks to the [Local Bridge](#in-the-web-app); it does not open `.mag`, `.def` or `.lef` files.
+The checks run in the desktop app and from the command line. The web app opens the same
+layouts and sends checks to the [Local Bridge](#in-the-web-app). It has no installed PDK to look for cells in: to
+see the PDK's cells in a `.mag` or `.def` file, open your project with **Open Workspace...**, then use
+**Add Folder...** to add the PDK's cell library, such as `sky130_fd_sc_hd`.
 
 To make a layout from Verilog, see [Verilog and VHDL](/guides/digital/#make-a-layout).
 

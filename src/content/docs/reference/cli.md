@@ -221,6 +221,42 @@ For `layout`, which reads the same settings from `[digital.layout]` in the
 
 `test` and `layout` exit non-zero when a test fails or the layout has problems.
 
+### serve
+
+Use LunarSchem in a web browser, on this or another device, with the files, libraries, PDKs and tools of this
+computer.
+
+```sh
+lunarschem-cli serve my-chip
+lunarschem-cli serve my-chip --host 192.168.1.20 --port 8080
+```
+
+It prints a link. Open it on the device you want to work on. Files you save go into the folder on this
+computer, and simulations and layout checks run here. Without a folder name, it serves the current folder.
+To stop, press <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+
+| Option | What it does |
+| --- | --- |
+| `--host <ip>` | The address to listen on. The default, `127.0.0.1`, is this computer only. Use this computer's address on your network or VPN for other devices, or `0.0.0.0` for every network it is on. |
+| `--port <n>` | The port. The default is 17411. |
+| `--token <key>` | Your own key of 16 or more characters, so that the link stays the same. Otherwise each start makes a new one. The `LUNARSCHEM_SERVE_TOKEN` variable does the same. |
+| `--lib <dir>` | Add a folder of symbols. Repeat it for more folders. |
+| `--timeout <s>` | Stop a simulation after this many seconds. |
+| `--trust-hdl` | Allow digital runs that start programs from the folder. |
+| `--json` | Print the address and key as JSON. |
+
+:::caution
+Whoever has the link can change the files in the folder and run its tools. Share it only with people you trust, and do
+not open the port to the internet.
+:::
+
+`serve` uses plain HTTP. On another device, everyone on the same network could read what is sent, the key included,
+unless a VPN encrypts it. Browsers also turn off some features without HTTPS, such as installing the web app. For
+HTTPS, put an [HTTPS proxy](#use-the-bridge-from-another-device) in front of it.
+
+When a file was changed by another program since you opened it, LunarSchem asks before it saves over it. Python scripts
+and making a layout from Verilog need the desktop app or the command line.
+
 ### sim-bridge
 
 Lets the web app run simulations and [layout checks](/guides/layout/) on your own computer, with your
