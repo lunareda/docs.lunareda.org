@@ -1,14 +1,14 @@
 ---
 title: Command line
-description: The ferroschem-cli tool renders, netlists, checks, converts and simulates schematics, runs layout checks and digital simulations, and manages workspaces without opening the app.
+description: The lunarschem-cli tool renders, netlists, checks, converts and simulates schematics, runs layout checks and digital simulations, and manages workspaces without opening the app.
 ---
 
-`ferroschem-cli` does everything the app does, without a window. Use it in scripts, in continuous
-integration, or to let an agent drive FerroSchem. It comes with every download; see the install
+`lunarschem-cli` does everything the app does, without a window. Use it in scripts, in continuous
+integration, or to let an agent drive LunarSchem. It comes with every download; see the install
 page for your system to put it on your `PATH`.
 
 ```sh
-ferroschem-cli help
+lunarschem-cli help
 ```
 
 Options that most design commands share:
@@ -36,8 +36,8 @@ Two options work with every command:
 Draw a schematic or symbol to an SVG or PNG file.
 
 ```sh
-ferroschem-cli render amp.sch -o amp.svg
-ferroschem-cli render amp.sch -o amp.png --palette paper --width 1600 --grid
+lunarschem-cli render amp.sch -o amp.svg
+lunarschem-cli render amp.sch -o amp.png --palette paper --width 1600 --grid
 ```
 
 `--palette` picks the colours: `dark_ic`, `light_cad` or `paper`. `--width`, `--height` and
@@ -48,9 +48,9 @@ ferroschem-cli render amp.sch -o amp.png --palette paper --width 1600 --grid
 Write a SPICE, Verilog or VHDL netlist.
 
 ```sh
-ferroschem-cli netlist amp.sch -o amp.spice
-ferroschem-cli netlist top.sch --flat -o top_flat.spice
-ferroschem-cli netlist counter.sch --format verilog -o counter.v
+lunarschem-cli netlist amp.sch -o amp.spice
+lunarschem-cli netlist top.sch --flat -o top_flat.spice
+lunarschem-cli netlist counter.sch --format verilog -o counter.v
 ```
 
 | Option | What it does |
@@ -73,7 +73,7 @@ Run the electrical rules check: shorted nets, inputs that nothing drives, and ne
 one driver.
 
 ```sh
-ferroschem-cli erc amp.sch --hierarchy
+lunarschem-cli erc amp.sch --hierarchy
 ```
 
 `--hierarchy` checks every sheet below the top one too, and `--check-grid <step>` reports anything
@@ -81,12 +81,12 @@ off the grid. With `--strict`, warnings fail the check as well.
 
 ### export
 
-Convert between FerroSchem's own format and xschem's.
+Convert between LunarSchem's own format and xschem's.
 
 ```sh
-ferroschem-cli export amp.sch -o amp.fsch --format native
-ferroschem-cli export amp.fsch -o amp.sch --format xschem
-ferroschem-cli export amp.fsch -o amp_xschem --format xschem-project
+lunarschem-cli export amp.sch -o amp.lsch --format native
+lunarschem-cli export amp.lsch -o amp.sch --format xschem
+lunarschem-cli export amp.lsch -o amp_xschem --format xschem-project
 ```
 
 `xschem-project` writes the [whole design](/guides/xschem/#export-a-design-for-xschem) into a new or
@@ -97,7 +97,7 @@ empty folder.
 Make a symbol for a schematic from its pins, so you can use it as a subcircuit.
 
 ```sh
-ferroschem-cli make-symbol opamp.sch -o opamp.sym
+lunarschem-cli make-symbol opamp.sch -o opamp.sym
 ```
 
 `--layout classic` puts inputs on the left and outputs on the right; `--layout power-tb` also puts
@@ -109,9 +109,9 @@ supply pins on the top and bottom. `--width` and `--spacing` set the size, and
 List, search and look at the parts in your symbol libraries.
 
 ```sh
-ferroschem-cli lib list --lib ~/pdk/symbols
-ferroschem-cli lib search nmos --kind pdk
-ferroschem-cli lib inspect devices/res.sym --png res.png
+lunarschem-cli lib list --lib ~/pdk/symbols
+lunarschem-cli lib search nmos --kind pdk
+lunarschem-cli lib inspect devices/res.sym --png res.png
 ```
 
 `--kind` is one of `project`, `pdk`, `user` and `builtin`; `--library`, `--category` and
@@ -122,8 +122,8 @@ ferroschem-cli lib inspect devices/res.sym --png res.png
 Run any [command](/reference/commands/) on a file, then save, render or netlist the result.
 
 ```sh
-ferroschem-cli exec amp.fsch --cmd erc.run --json
-ferroschem-cli exec --new --batch edits.json -o new.fsch --render new.svg
+lunarschem-cli exec amp.lsch --cmd erc.run --json
+lunarschem-cli exec --new --batch edits.json -o new.lsch --render new.svg
 ```
 
 `--batch <file>` runs a list of commands from a JSON file as one undo step, and `--batch -` reads
@@ -136,12 +136,12 @@ it from standard input. `--batch-label <label>` names that step in the History p
 Simulate a schematic with ngspice, or open results from a `.raw` file.
 
 ```sh
-ferroschem-cli sim amp.sch --op --op-summary
-ferroschem-cli sim amp.sch --tran 1n 2u --signal "v(out)" --plot step.svg
-ferroschem-cli sim amp.sch --ac dec 20 1 1G --raw-out amp.raw
-ferroschem-cli sim amp.sch --tran 1n 2u --measure "v(out)" --json
-ferroschem-cli sim --raw amp.raw --signal "v(out)" --plot bode.svg
-ferroschem-cli sim tb_amp.sch --tran 1n 2u --circuit both --pdk sky130A --plot both.svg
+lunarschem-cli sim amp.sch --op --op-summary
+lunarschem-cli sim amp.sch --tran 1n 2u --signal "v(out)" --plot step.svg
+lunarschem-cli sim amp.sch --ac dec 20 1 1G --raw-out amp.raw
+lunarschem-cli sim amp.sch --tran 1n 2u --measure "v(out)" --json
+lunarschem-cli sim --raw amp.raw --signal "v(out)" --plot bode.svg
+lunarschem-cli sim tb_amp.sch --tran 1n 2u --circuit both --pdk sky130A --plot both.svg
 ```
 
 | Option | What it does |
@@ -173,12 +173,12 @@ ferroschem-cli sim tb_amp.sch --tran 1n 2u --circuit both --pdk sky130A --plot b
 Work with Verilog and VHDL. See [Verilog and VHDL](/guides/digital/).
 
 ```sh
-ferroschem-cli hdl sources
-ferroschem-cli hdl lint counter.v
-ferroschem-cli hdl sim tb_counter.v counter.v --dump fst --end 1e-6
-ferroschem-cli hdl symbol --module counter counter.v --out counter.fsym
-ferroschem-cli hdl test
-ferroschem-cli hdl layout --top counter --clock-port clk --clock-period 20 --pdk sky130A
+lunarschem-cli hdl sources
+lunarschem-cli hdl lint counter.v
+lunarschem-cli hdl sim tb_counter.v counter.v --dump fst --end 1e-6
+lunarschem-cli hdl symbol --module counter counter.v --out counter.lsym
+lunarschem-cli hdl test
+lunarschem-cli hdl layout --top counter --clock-port clk --clock-period 20 --pdk sky130A
 ```
 
 | Subcommand | What it does |
@@ -225,12 +225,12 @@ For `layout`, which reads the same settings from `[digital.layout]` in the
 
 Lets the web app run simulations and [layout checks](/guides/layout/) on your own computer, with your
 installed ngspice, OpenVAF, Verilog and VHDL simulators, Magic, KLayout, Netgen and PDKs, instead of the copy of ngspice inside the browser. It listens
-only on your own machine, on port 17410 by default, answers only the FerroSchem web app, and needs
+only on your own machine, on port 17410 by default, answers only the LunarSchem web app, and needs
 a token. Without `--token` it makes one and prints it.
 
 ```sh
-ferroschem-cli sim-bridge
-ferroschem-cli sim-bridge --token <token> --port 17410
+lunarschem-cli sim-bridge
+lunarschem-cli sim-bridge --token <token> --port 17410
 ```
 
 Then pick **Local Bridge (sim-bridge)** in the web app's **Preferences > Simulation** and enter the
@@ -278,8 +278,8 @@ share it, prefer a private network over the open internet, and leave `--trust-hd
 Look at a GDSII or Magic layout without opening a layout tool.
 
 ```sh
-ferroschem-cli layout inspect inv.gds --pdk sky130A --cells
-ferroschem-cli layout render inv.gds --pdk sky130A -o inv.png
+lunarschem-cli layout inspect inv.gds --pdk sky130A --cells
+lunarschem-cli layout render inv.gds --pdk sky130A -o inv.png
 ```
 
 | Option | What it does |
@@ -295,9 +295,9 @@ ferroschem-cli layout render inv.gds --pdk sky130A -o inv.png
 ### drc, lvs and pex
 
 ```sh
-ferroschem-cli drc inv.gds --pdk sky130A
-ferroschem-cli lvs inv.gds inv.sch --pdk sky130A
-ferroschem-cli pex inv.gds --pdk sky130A -o inv_pex.spice
+lunarschem-cli drc inv.gds --pdk sky130A
+lunarschem-cli lvs inv.gds inv.sch --pdk sky130A
+lunarschem-cli pex inv.gds --pdk sky130A -o inv_pex.spice
 ```
 
 Options for all three:
@@ -374,12 +374,12 @@ See [Workspaces](/guides/workspaces/).
 
 ### mcp
 
-Run FerroSchem as an MCP server for an AI agent. See [Use your own AI agent](/guides/agents/).
+Run LunarSchem as an MCP server for an AI agent. See [Use your own AI agent](/guides/agents/).
 
 ```sh
-ferroschem-cli mcp --open amp.fsch
-ferroschem-cli mcp --connect
-ferroschem-cli mcp --connect --assistant
+lunarschem-cli mcp --open amp.lsch
+lunarschem-cli mcp --connect
+lunarschem-cli mcp --connect --assistant
 ```
 
 `--connect` works on the schematic open in the desktop app. `--assistant` holds the agent to the
@@ -387,12 +387,12 @@ same limits as the built-in assistant.
 
 ### rpc and connect
 
-`rpc` runs a FerroSchem session that reads JSON-RPC commands from standard input, for your own
+`rpc` runs a LunarSchem session that reads JSON-RPC commands from standard input, for your own
 tools. `connect` sends one command to the desktop app that is already running.
 
 ```sh
-ferroschem-cli connect --ping
-ferroschem-cli connect net.list
+lunarschem-cli connect --ping
+lunarschem-cli connect net.list
 ```
 
 Both `connect` and `mcp --connect` find the running app by themselves. To name one, give its session file with

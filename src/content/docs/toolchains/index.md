@@ -1,9 +1,9 @@
 ---
 title: Toolchains
-description: The open-source programs FerroSchem can run, and where to find the install steps for your system.
+description: The open-source programs LunarSchem can run, and where to find the install steps for your system.
 ---
 
-FerroSchem draws, checks and simulates with nothing else installed. For some kinds of work it runs other
+LunarSchem draws, checks and simulates with nothing else installed. For some kinds of work it runs other
 open-source programs. Install only the ones for the work you do.
 
 ## Pick your system
@@ -23,7 +23,7 @@ For an Intel Mac, Windows on Arm or a Raspberry Pi, see [Systems we have not tes
 
 | To do this | You need |
 | --- | --- |
-| Draw, check and simulate | [ngspice](https://ngspice.sourceforge.io/), which comes with FerroSchem |
+| Draw, check and simulate | [ngspice](https://ngspice.sourceforge.io/), which comes with LunarSchem |
 | Design for a real chip process | A PDK: SKY130, GF180MCU or IHP SG13G2 |
 | Run Verilog | [Icarus Verilog](https://steveicarus.github.io/iverilog/), or [Verilator](https://www.veripool.org/verilator/) for large designs |
 | Run VHDL | [GHDL](https://github.com/ghdl/ghdl) |
@@ -42,7 +42,7 @@ For an Intel Mac, Windows on Arm or a Raspberry Pi, see [Systems we have not tes
 ## Verilog and VHDL blocks in a schematic
 
 A testbench on its own needs only the simulator. A block inside an analog run also needs a recent
-ngspice. The one that comes with FerroSchem, ngspice 47, runs all three:
+ngspice. The one that comes with LunarSchem, ngspice 47, runs all three:
 
 | Block | Needs ngspice | Also needs |
 | --- | --- | --- |
@@ -56,6 +56,6 @@ ngspice. The one that comes with FerroSchem, ngspice 47, runs all three:
 
 - **In the app:** open **Preferences > Tools** (<kbd>Ctrl</kbd>+<kbd>,</kbd>). Each tool shows its path and
   version.
-- **On the command line:** run `ferroschem-cli doctor`.
+- **On the command line:** run `lunarschem-cli doctor`.
 
-If a tool is installed but not listed there, see [How FerroSchem finds tools](/toolchains/finding-tools/).
+If a tool is installed but not listed there, see [How LunarSchem finds tools](/toolchains/finding-tools/).

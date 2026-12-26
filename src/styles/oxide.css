@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Oxide theme for the docs, matching ferromicro.org and FerroSchem's dark palette.
-   Inter is served from this site, as on ferromicro.org; code uses the system font. */
+/* Oxide theme for the docs, matching lunareda.org and LunarSchem's dark palette.
+   Inter is served from this site, as on lunareda.org; code uses the system font. */
 
 @font-face {
   font-family: "Inter";

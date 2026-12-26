@@ -21,23 +21,23 @@ import both from "../../../assets/tutorials/amp/both.webp";
 
 This tutorial takes one small circuit through the whole app: a schematic, a test, a layout and the checks
 on that layout. You do not need to know how to design an amplifier. Every size and value is given, and the
-aim is to feel at home in FerroSchem.
+aim is to feel at home in LunarSchem.
 
-<Shot src={run} alt="The test sheet with the amplifier on top, and below it FerroSignal with the input step and the output following it.">
+<Shot src={run} alt="The test sheet with the amplifier on top, and below it LunarWave with the input step and the output following it.">
 The amplifier's output follows its input. Tap any picture to see it in full size.
 </Shot>
 
-If you have not used FerroSchem before, start with [Your first schematic](/start/first-schematic/): it shows
+If you have not used LunarSchem before, start with [Your first schematic](/start/first-schematic/): it shows
 how to place, wire and change parts. On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
 
 **You need:**
 
-- the FerroSchem desktop app and [ngspice](/toolchains/)
+- the LunarSchem desktop app and [ngspice](/toolchains/)
 - the full SKY130 PDK, from [Download a PDK](/guides/pdks/#download-a-pdk)
 - [Magic and Netgen](/toolchains/) for the layout checks
 
 The finished design: [download my-amp.zip](/examples/my-amp.zip), or see it
-[on GitHub](https://github.com/ferromicro/docs.ferromicro.org/tree/main/examples/my-amp). Unpack it and open the folder with
+[on GitHub](https://github.com/lunareda/docs.lunareda.org/tree/main/examples/my-amp). Unpack it and open the folder with
 **Home > Workspace > Open Workspace...**, to compare it with yours or to skip a part.
 
 ## 1. Make a workspace
@@ -87,8 +87,8 @@ Choose **Inspect → Run ERC** to check the wiring, and save with <kbd>Ctrl</kbd
 ## 3. Make a symbol
 
 To use the amplifier in another sheet, it needs a symbol. Choose
-**Schematic → Make Symbol (Power Top/Bottom)**. FerroSchem draws a box with a pin for every port,
-the supply at the top and ground at the bottom. Save it as `amp.fsym`, beside `amp.fsch`.
+**Schematic → Make Symbol (Power Top/Bottom)**. LunarSchem draws a box with a pin for every port,
+the supply at the top and ground at the bottom. Save it as `amp.lsym`, beside `amp.lsch`.
 
 <Shot src={symbol} alt="The new symbol: a box with vin and vbias on the left, vout on the right, VDD on top and VSS at the bottom." />
 
@@ -118,7 +118,7 @@ Put a `vdd` on the top pin of the amplifier and a `gnd` on the bottom one.
 1. Press <kbd>S</kbd> and set **Stop Time** to `500n`.
 2. Press **Save & Run**.
 
-FerroSignal opens with the waveforms. `VDD` is a flat line at 1.8 V that squeezes the rest. Right-click `v(vdd)`
+LunarWave opens with the waveforms. `VDD` is a flat line at 1.8 V that squeezes the rest. Right-click `v(vdd)`
 in the plot's legend and choose **Remove Trace**, and the two other signals fill the plot.
 
 The output needs some tens of nanoseconds to follow the step, because M5 lets only a small current into the
@@ -137,7 +137,7 @@ transistors, and temperature changes them too. Such a set of conditions is a **c
 
 <Shot small src={corners} alt="The Corners section with tt at 27, ff at minus 40 and ss at 125 degrees Celsius." />
 
-FerroSignal draws all three over each other. Set **Color by** to **Corner** to tell them apart:
+LunarWave draws all three over each other. Set **Color by** to **Corner** to tell them apart:
 
 <Shot src={cornersResult} alt="The output at the three corners. All reach the same level, at different speeds." />
 
@@ -147,12 +147,12 @@ The amplifier works at all three. Only its speed changes.
 
 The **layout** is the drawing the factory makes the chip from: shapes on layers, seen from above.
 
-Go to the tab of `amp.fsch` and choose **File > New Layout**. A tab named `amp` opens. Turn on
+Go to the tab of `amp.lsch` and choose **File > New Layout**. A tab named `amp` opens. Turn on
 **Schematic** at the top, and press **Place missing devices**.
 
 <Shot src={placed} alt="The five transistors placed in two rows, with thin lines between the pins that still need a wire." />
 
-FerroSchem draws all five transistors at their sizes, PMOS above and NMOS below, with their connections to
+LunarSchem draws all five transistors at their sizes, PMOS above and NMOS below, with their connections to
 the supply and to ground. The thin lines show what is still to be wired, and **Show what to wire** counts them.
 
 A few layers are enough to read the picture:
@@ -218,13 +218,13 @@ has no name.
 ## 11. Simulate with the real wires
 
 Every wire on a chip is also a small capacitor. These **parasitics** can slow a circuit down, and
-FerroSchem can add them to the simulation.
+LunarSchem can add them to the simulation.
 
-Go back to `tb_amp.fsch`, press the arrow beside **Run** and choose **Both**:
+Go back to `tb_amp.lsch`, press the arrow beside **Run** and choose **Both**:
 
 <Shot small src={runMenu} alt="The Run menu with Both chosen. The cell amp is ticked, with the note LVS match." />
 
-Press <kbd>F5</kbd>. FerroSchem works out the wires' capacitance from the layout, simulates the circuit with and
+Press <kbd>F5</kbd>. LunarSchem works out the wires' capacitance from the layout, simulates the circuit with and
 without it, and plots both:
 
 <Shot src={both} alt="The plot of both runs, schematic and layout. The curves lie on top of each other." />
@@ -241,5 +241,5 @@ make a symbol of each block, test it alone, and put it in the next sheet.
 
 - [Draw and check a layout](/guides/layout/): all the tools and keys
 - [Simulate with ngspice](/guides/simulation/)
-- [Read waveforms in FerroSignal](/guides/ferrosignal/)
+- [Read waveforms in LunarWave](/guides/lunarwave/)
 - [Workspaces](/guides/workspaces/)

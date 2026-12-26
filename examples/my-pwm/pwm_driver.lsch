@@ -1,4 +1,4 @@
-(ferroschem_sch
+(lunarschem_sch
   (version 1)
   (wire (from -170 -20) (to -110 -20))
   (wire (from -170 0) (to -110 0))
@@ -24,7 +24,7 @@
   (wire (from 390 120) (to 470 120))
   (wire (from -20 60) (to -20 80))
   (wire (from 20 60) (to 20 80))
-  (instance "pwm.fsym" (at 0 0) (rot 0) (flip false) (prop "name" "U1"))
+  (instance "pwm.lsym" (at 0 0) (rot 0) (flip false) (prop "name" "U1"))
   (instance "devices/ipin.sym" (at -170 -20) (rot 0) (flip false) (prop "name" "p1") (prop "lab" "clk"))
   (instance "devices/ipin.sym" (at -170 0) (rot 0) (flip false) (prop "name" "p2") (prop "lab" "rst_n"))
   (instance "devices/ipin.sym" (at -170 20) (rot 0) (flip false) (prop "name" "p3") (prop "lab" "duty[3:0]"))

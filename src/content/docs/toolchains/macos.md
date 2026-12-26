@@ -1,9 +1,9 @@
 ---
 title: Tools on macOS
-description: Install ngspice, a PDK, Verilog and VHDL tools, LibreLane, OpenVAF, Magic, Netgen, KLayout and Python for FerroSchem on a Mac.
+description: Install ngspice, a PDK, Verilog and VHDL tools, LibreLane, OpenVAF, Magic, Netgen, KLayout and Python for LunarSchem on a Mac.
 ---
 
-FerroSchem draws, checks and simulates on its own. Install the tools below only for the work you do.
+LunarSchem draws, checks and simulates on its own. Install the tools below only for the work you do.
 Each section stands on its own, except where it says so.
 
 This page is for Macs with Apple silicon, and its steps were tested on a new installation of macOS 27. For a Mac
@@ -13,7 +13,7 @@ with an Intel processor, see [Systems we have not tested yet](/install/untested/
 
 | To do this | Install |
 | --- | --- |
-| Draw, check and simulate | Nothing: ngspice comes with FerroSchem |
+| Draw, check and simulate | Nothing: ngspice comes with LunarSchem |
 | Design for a real chip process | [A PDK](#a-pdk) |
 | Run Verilog or VHDL | [Icarus Verilog, Verilator or GHDL](#verilog-and-vhdl) |
 | Format or draw Verilog, or test it with Python | [Verible, Yosys or cocotb](#more-tools-for-verilog) |
@@ -43,9 +43,9 @@ Do this only for a download from the project's own page.
 
 ## ngspice
 
-FerroSchem comes with ngspice 47 and uses it when it finds no other. **You do not need to install ngspice.**
+LunarSchem comes with ngspice 47 and uses it when it finds no other. **You do not need to install ngspice.**
 
-To have it for work outside FerroSchem too:
+To have it for work outside LunarSchem too:
 
 ```sh
 brew install ngspice
@@ -73,7 +73,7 @@ brew install ngspice
 For the other PDKs, use `--pdk-family gf180mcu` or `--pdk-family ihp-sg13`. IHP needs
 [one more step](#ihp-sg13g2-transistors). All three together take about 7 GB.
 
-FerroSchem finds the PDKs in `~/.ciel` by itself. [Set up a PDK](/guides/pdks/) shows how to use one.
+LunarSchem finds the PDKs in `~/.ciel` by itself. [Set up a PDK](/guides/pdks/) shows how to use one.
 
 ## Verilog and VHDL
 
@@ -84,7 +84,7 @@ FerroSchem finds the PDKs in `~/.ciel` by itself. [Set up a PDK](/guides/pdks/) 
 | GHDL, for VHDL | [Install the project's build](#install-ghdl) |
 
 All three run testbenches. For a [block in a schematic](/guides/digital/), use Verilator or GHDL: Homebrew's
-Icarus Verilog lacks the library that ngspice needs for it. When both are installed, FerroSchem picks Verilator for such a
+Icarus Verilog lacks the library that ngspice needs for it. When both are installed, LunarSchem picks Verilator for such a
 block by itself.
 
 ### Install GHDL
@@ -142,11 +142,11 @@ brew install python@3.14
 ~/.local/opt/cocotb/bin/python -m pip install cocotb
 ```
 
-Then tell FerroSchem to use it. In the app, open **Preferences > Tools** and set **Python** to
+Then tell LunarSchem to use it. In the app, open **Preferences > Tools** and set **Python** to
 `/Users/<you>/.local/opt/cocotb/bin/python`. On the command line, in the folder of your workspace:
 
 ```sh
-ferroschem-cli config set tools.python "~/.local/opt/cocotb/bin/python" --local
+lunarschem-cli config set tools.python "~/.local/opt/cocotb/bin/python" --local
 ```
 
 ### LibreLane
@@ -174,9 +174,9 @@ pipx install --python /opt/homebrew/bin/python3.14 librelane
 To try either one, make a new digital workspace and its layout:
 
 ```sh
-ferroschem-cli new my-block --kind digital --pdk sky130A
+lunarschem-cli new my-block --kind digital --pdk sky130A
 cd my-block
-ferroschem-cli hdl layout
+lunarschem-cli hdl layout
 ```
 
 [Make a layout](/guides/digital/#make-a-layout) shows the same in the app.
@@ -242,7 +242,7 @@ KLayout is the quick way to check a layout; extraction needs Magic.
    xattr -dr com.apple.quarantine /Applications/klayout.app
    ```
 
-FerroSchem finds it in **Applications** by itself. KLayout needs [the developer tools](#before-you-start) to start.
+LunarSchem finds it in **Applications** by itself. KLayout needs [the developer tools](#before-you-start) to start.
 
 This KLayout runs the DRC and LVS of SKY130 and IHP, and the LVS of GF180MCU. **For the DRC of GF180MCU, use Magic:** its KLayout
 rules need a newer Ruby than macOS has.
@@ -260,7 +260,7 @@ make
 sudo make install
 ```
 
-FerroSchem runs Magic without a window. To use Magic's own window as well, log out and in again first, so that XQuartz
+LunarSchem runs Magic without a window. To use Magic's own window as well, log out and in again first, so that XQuartz
 can start.
 
 ### Build Netgen
@@ -280,15 +280,15 @@ sudo make install
 
 ## Python and Tcl
 
-Python 3 comes with [the developer tools](#before-you-start), and Tcl comes with macOS. FerroSchem finds both. For the
+Python 3 comes with [the developer tools](#before-you-start), and Tcl comes with macOS. LunarSchem finds both. For the
 [Python package](/guides/python/), make a virtual environment with `python3 -m venv`.
 
 ## Check it
 
 ```sh
-ferroschem-cli doctor
+lunarschem-cli doctor
 ```
 
 In the app, **Preferences > Tools** shows each tool with its path and version. After you install
 something, click **Detect again**. If a tool is missing there, see
-[How FerroSchem finds tools](/toolchains/finding-tools/).
+[How LunarSchem finds tools](/toolchains/finding-tools/).

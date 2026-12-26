@@ -1,9 +1,9 @@
 ---
 title: Tools on Linux
-description: Install ngspice, a PDK, Verilog and VHDL tools, LibreLane, OpenVAF, Magic, Netgen, KLayout and Python for FerroSchem on Ubuntu.
+description: Install ngspice, a PDK, Verilog and VHDL tools, LibreLane, OpenVAF, Magic, Netgen, KLayout and Python for LunarSchem on Ubuntu.
 ---
 
-FerroSchem draws, checks and simulates on its own. Install the tools below only for the work you do.
+LunarSchem draws, checks and simulates on its own. Install the tools below only for the work you do.
 Each section stands on its own, except where it says so.
 
 This page is for 64-bit x86 Linux, and its steps were tested on Ubuntu 26.04. Other distributions have the
@@ -14,7 +14,7 @@ same tools, but their package names and versions differ. For a Raspberry Pi, see
 
 | To do this | Install |
 | --- | --- |
-| Draw, check and simulate | Nothing: ngspice comes with FerroSchem |
+| Draw, check and simulate | Nothing: ngspice comes with LunarSchem |
 | Design for a real chip process | [A PDK](#a-pdk) |
 | Run Verilog or VHDL | [Icarus Verilog, Verilator or GHDL](#verilog-and-vhdl) |
 | Format or draw Verilog, or test it with Python | [Verible, Yosys or cocotb](#more-tools-for-verilog) |
@@ -40,15 +40,15 @@ sudo apt install build-essential git
 
 ## ngspice
 
-FerroSchem comes with ngspice 47 and uses it when it finds no other. **You do not need to install ngspice.**
+LunarSchem comes with ngspice 47 and uses it when it finds no other. **You do not need to install ngspice.**
 
-Ubuntu's own package (`sudo apt install ngspice`) is version 45.2. If you install it, FerroSchem uses it
+Ubuntu's own package (`sudo apt install ngspice`) is version 45.2. If you install it, LunarSchem uses it
 instead of its own copy. It gives the same results, but SKY130 takes much longer to load: a single inverter
 took almost 4 minutes on our computer, and about half a minute with version 47.
 
 ### Build ngspice from source
 
-To have version 47 for work outside FerroSchem too, build it:
+To have version 47 for work outside LunarSchem too, build it:
 
 ```sh
 sudo apt install build-essential curl bison flex autoconf automake libtool libreadline-dev
@@ -62,7 +62,7 @@ make -j"$(nproc)"
 sudo make install
 ```
 
-`--without-x` leaves out ngspice's own plot windows. FerroSchem does not use them.
+`--without-x` leaves out ngspice's own plot windows. LunarSchem does not use them.
 
 ## A PDK
 
@@ -86,7 +86,7 @@ sudo make install
 For the other PDKs, use `--pdk-family gf180mcu` or `--pdk-family ihp-sg13`. IHP needs
 [one more step](#ihp-sg13g2-transistors). All three together take about 7 GB.
 
-FerroSchem finds the PDKs in `~/.ciel` by itself. [Set up a PDK](/guides/pdks/) shows how to use one.
+LunarSchem finds the PDKs in `~/.ciel` by itself. [Set up a PDK](/guides/pdks/) shows how to use one.
 
 ## Verilog and VHDL
 
@@ -97,7 +97,7 @@ FerroSchem finds the PDKs in `~/.ciel` by itself. [Set up a PDK](/guides/pdks/) 
 | GHDL, for VHDL | `sudo apt install ghdl ghdl-llvm clang` |
 
 All three run testbenches. For a [block in a schematic](/guides/digital/), install Verilator or GHDL: Ubuntu's
-Icarus Verilog lacks the library that ngspice needs for it, so FerroSchem uses Verilator there by itself.
+Icarus Verilog lacks the library that ngspice needs for it, so LunarSchem uses Verilator there by itself.
 
 ## More tools for Verilog
 
@@ -130,11 +130,11 @@ python3 -m venv ~/.local/opt/cocotb
 ~/.local/opt/cocotb/bin/python -m pip install cocotb
 ```
 
-Then tell FerroSchem to use it. In the app, open **Preferences > Tools** and set **Python** to
+Then tell LunarSchem to use it. In the app, open **Preferences > Tools** and set **Python** to
 `/home/<you>/.local/opt/cocotb/bin/python`. On the command line, in the folder of your workspace:
 
 ```sh
-ferroschem-cli config set tools.python "~/.local/opt/cocotb/bin/python" --local
+lunarschem-cli config set tools.python "~/.local/opt/cocotb/bin/python" --local
 ```
 
 ### LibreLane
@@ -173,9 +173,9 @@ This takes about 6 GB on your disk. The download can take a while.
 To try either one, make a new digital workspace and its layout:
 
 ```sh
-ferroschem-cli new my-block --kind digital --pdk sky130A
+lunarschem-cli new my-block --kind digital --pdk sky130A
 cd my-block
-ferroschem-cli hdl layout
+lunarschem-cli hdl layout
 ```
 
 [Make a layout](/guides/digital/#make-a-layout) shows the same in the app.
@@ -266,7 +266,7 @@ Python 3 is already installed. For the [Python package](/guides/python/), also r
 ## Check it
 
 ```sh
-ferroschem-cli doctor
+lunarschem-cli doctor
 ```
 
 On Ubuntu it lists one problem at the end, about Icarus Verilog inside analog simulations. That is normal, and Verilator does
@@ -274,4 +274,4 @@ that job.
 
 In the app, **Preferences > Tools** shows each tool with its path and version. After you install
 something, click **Detect again**. If a tool is missing there, see
-[How FerroSchem finds tools](/toolchains/finding-tools/).
+[How LunarSchem finds tools](/toolchains/finding-tools/).

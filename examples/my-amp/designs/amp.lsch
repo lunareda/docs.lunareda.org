@@ -1,4 +1,4 @@
-(ferroschem_sch
+(lunarschem_sch
   (version 1)
   (wire (from -60 -220) (to 0 -220))
   (wire (from 0 -220) (to 240 -220))

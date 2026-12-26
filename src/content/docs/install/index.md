@@ -1,11 +1,11 @@
 ---
-title: Install FerroSchem
-description: Download FerroSchem for macOS (Apple silicon), Windows x64 or Linux x64, use the web app, or build it from source.
+title: Install LunarSchem
+description: Download LunarSchem for macOS (Apple silicon), Windows x64 or Linux x64, use the web app, or build it from source.
 ---
 
-FerroSchem runs on macOS, Windows and Linux, and as a web app in your browser. FerroSignal, the
+LunarSchem runs on macOS, Windows and Linux, and as a web app in your browser. LunarWave, the
 waveform viewer, and the layout editor come built in. Every download is on the
-[releases page](https://github.com/ferromicro/ferroschem/releases/latest).
+[releases page](https://github.com/lunareda/lunarschem/releases/latest).
 
 ## Pick your system
 
@@ -19,7 +19,7 @@ waveform viewer, and the layout editor come built in. Every download is on the
 
 ## File names
 
-Each file is named `FerroSchem_0.1.0_<platform>.<ext>`:
+Each file is named `LunarSchem_0.1.0_<platform>.<ext>`:
 
 | Platform | Files |
 | --- | --- |
@@ -27,8 +27,8 @@ Each file is named `FerroSchem_0.1.0_<platform>.<ext>`:
 | `windows-x64` | `.msi` installer and portable `.zip` |
 | `linux-x64` | `.deb`, `.AppImage` and `.tar.gz` |
 
-Every download holds two programs: the app, `ferroschem-desktop`, and the command-line tool,
-`ferroschem-cli`. The `.tar.gz` and `.zip` archives are portable: unpack them anywhere and run the
+Every download holds two programs: the app, `lunarschem-desktop`, and the command-line tool,
+`lunarschem-cli`. The `.tar.gz` and `.zip` archives are portable: unpack them anywhere and run the
 app from that folder.
 
 ## Check a download
@@ -38,26 +38,26 @@ with the line in that list:
 
 ```sh
 # macOS
-shasum -a 256 FerroSchem_0.1.0_macos-arm64.dmg
+shasum -a 256 LunarSchem_0.1.0_macos-arm64.dmg
 # Linux
-sha256sum FerroSchem_0.1.0_linux-x64.AppImage
+sha256sum LunarSchem_0.1.0_linux-x64.AppImage
 ```
 
 ```powershell
 # Windows, in PowerShell
-Get-FileHash FerroSchem_0.1.0_windows-x64.msi -Algorithm SHA256
+Get-FileHash LunarSchem_0.1.0_windows-x64.msi -Algorithm SHA256
 ```
 
 ## The installers are not signed yet
 
 The installers are not signed with a paid code-signing certificate, so macOS and Windows warn the
-first time you open FerroSchem. Each system page shows how to open it anyway. Updates from inside
-the app are checked with FerroSchem's own signature; see [Updates](/install/updates/).
+first time you open LunarSchem. Each system page shows how to open it anyway. Updates from inside
+the app are checked with LunarSchem's own signature; see [Updates](/install/updates/).
 
 ## After you install
 
-- FerroSchem draws, checks and netlists schematics with nothing else installed.
-- To simulate, FerroSchem needs ngspice. The web app has its own copy. On the desktop, see
+- LunarSchem draws, checks and netlists schematics with nothing else installed.
+- To simulate, LunarSchem needs ngspice. The web app has its own copy. On the desktop, see
   [ngspice](/toolchains/).
 - For PDKs, Verilog and VHDL, Verilog-A or layout checks, see [Toolchains](/toolchains/).
 
@@ -67,13 +67,13 @@ You need the Rust toolchain, version 1.88 or newer, from [rustup.rs](https://rus
 and xkbcommon development packages (`libgtk-3-dev` and `libxkbcommon-dev` on Debian and Ubuntu).
 
 ```sh
-git clone https://github.com/ferromicro/ferroschem
-cd ferroschem
-cargo build --release -p ferroschem-desktop -p ferroschem-cli
+git clone https://github.com/lunareda/lunarschem
+cd lunarschem
+cargo build --release -p lunarschem-desktop -p lunarschem-cli
 ```
 
 The two programs are then in `target/release/`. To run the app straight away:
 
 ```sh
-cargo run --release -p ferroschem-desktop
+cargo run --release -p lunarschem-desktop
 ```

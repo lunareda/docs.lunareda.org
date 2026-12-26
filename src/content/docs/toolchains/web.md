@@ -1,10 +1,10 @@
 ---
 title: Tools for the web app
-description: Use the simulators, compilers, layout tools and PDKs on your computer from the FerroSchem web app, through the Local Bridge.
+description: Use the simulators, compilers, layout tools and PDKs on your computer from the LunarSchem web app, through the Local Bridge.
 ---
 
 The web app has its own ngspice, so it simulates with nothing installed. A web page cannot start other
-programs on your computer. For those, run the **Local Bridge**, a small program that comes with FerroSchem.
+programs on your computer. For those, run the **Local Bridge**, a small program that comes with LunarSchem.
 
 ## What you need
 
@@ -16,7 +16,7 @@ programs on your computer. For those, run the **Local Bridge**, a small program 
 
 ## Before you start
 
-1. [Install FerroSchem](/install/) on the computer. The command-line tool, `ferroschem-cli`, comes with it.
+1. [Install LunarSchem](/install/) on the computer. The command-line tool, `lunarschem-cli`, comes with it.
 2. Install the tools you want, from the page for your system: [macOS](/toolchains/macos/),
    [Windows](/toolchains/windows/) or [Linux](/toolchains/linux/).
 
@@ -25,14 +25,14 @@ programs on your computer. For those, run the **Local Bridge**, a small program 
 In a terminal, run this and leave the window open:
 
 ```sh
-ferroschem-cli sim-bridge
+lunarschem-cli sim-bridge
 ```
 
 It prints a token. Copy it.
 
 ## Connect the web app
 
-1. Open [schem.ferromicro.org](https://schem.ferromicro.org).
+1. Open [schem.lunareda.org](https://schem.lunareda.org).
 2. In **Preferences > Simulation**, choose **Local Bridge (sim-bridge)**.
 3. Paste the token.
 

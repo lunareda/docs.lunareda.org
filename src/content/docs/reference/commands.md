@@ -1,11 +1,11 @@
 ---
 title: Commands
-description: Every FerroSchem command, the same ones the app, the command line, scripts and AI agents use.
+description: Every LunarSchem command, the same ones the app, the command line, scripts and AI agents use.
 ---
 
-Everything you do in FerroSchem is a command with a name such as `sch.wire.add`. The app, the
+Everything you do in LunarSchem is a command with a name such as `sch.wire.add`. The app, the
 command line, Lua and Tcl scripts, the Python package and AI agents all run the same commands,
-so anything you can click you can also script. This page lists all 245 commands in FerroSchem
+so anything you can click you can also script. This page lists all 245 commands in LunarSchem
 0.1.0.
 
 ## Run a command
@@ -13,16 +13,16 @@ so anything you can click you can also script. This page lists all 245 commands 
 From the command line, `exec` runs one or more commands on a file and can save the result:
 
 ```sh
-ferroschem-cli exec inverter.fsch \
+lunarschem-cli exec inverter.lsch \
   --cmd sch.wire.add '{"a": [0, 0], "b": [100, 0]}' \
   --cmd erc.run \
-  -o inverter.fsch
+  -o inverter.lsch
 ```
 
 `cmd.list` prints every command with the parameters it takes, as a JSON schema:
 
 ```sh
-ferroschem-cli exec --new --cmd cmd.list --json
+lunarschem-cli exec --new --cmd cmd.list --json
 ```
 
 In the app, press <kbd>Ctrl</kbd>+<kbd>K</kbd> for the command palette and search by name.
@@ -384,9 +384,9 @@ See [Workspaces](/guides/workspaces/) and [Toolchains](/toolchains/).
 | Command | What it does | |
 | --- | --- | --- |
 | `project.config.get` | Get Project Configuration |  |
-| `project.config.load_toml` | Load ferroschem.toml Configuration |  |
+| `project.config.load_toml` | Load lunarschem.toml Configuration |  |
 | `project.config.load_xschemrc` | Load Legacy xschemrc Configuration |  |
-| `project.migrate_xschemrc` | Migrate xschemrc to ferroschem.toml |  |
+| `project.migrate_xschemrc` | Migrate xschemrc to lunarschem.toml |  |
 
 ## Scripting
 

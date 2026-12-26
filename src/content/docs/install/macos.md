@@ -1,60 +1,60 @@
 ---
 title: Install on macOS
-description: Install FerroSchem on a Mac with Apple silicon, open it the first time, update it and remove it.
+description: Install LunarSchem on a Mac with Apple silicon, open it the first time, update it and remove it.
 ---
 
-FerroSchem runs on macOS 11 or newer, on Macs with Apple silicon (M-series chips). For a Mac with an Intel processor, see
+LunarSchem runs on macOS 11 or newer, on Macs with Apple silicon (M-series chips). For a Mac with an Intel processor, see
 [Systems we have not tested yet](/install/untested/).
 
 ## Download
 
-From the [releases page](https://github.com/ferromicro/ferroschem/releases/latest), take one
+From the [releases page](https://github.com/lunareda/lunarschem/releases/latest), take one
 of these:
 
 | Mac | Disk image | Portable archive |
 | --- | --- | --- |
-| Apple silicon (M-series chips) | `FerroSchem_0.1.0_macos-arm64.dmg` | `FerroSchem_0.1.0_macos-arm64.tar.gz` |
+| Apple silicon (M-series chips) | `LunarSchem_0.1.0_macos-arm64.dmg` | `LunarSchem_0.1.0_macos-arm64.tar.gz` |
 
 Not sure which Mac you have? Open the Apple menu > **About This Mac**. With Apple silicon, the **Chip** line names an Apple chip.
 
 ## Install
 
 1. Open the `.dmg` file.
-2. Drag **FerroSchem** into the **Applications** folder.
+2. Drag **LunarSchem** into the **Applications** folder.
 3. Eject the disk image.
 
 Install it in **Applications**: in-app updates replace the app where it is, and a copy that runs
 from the disk image cannot be updated.
 
-The `.tar.gz` archive is a portable copy: unpack it into any folder and run `ferroschem-desktop`
+The `.tar.gz` archive is a portable copy: unpack it into any folder and run `lunarschem-desktop`
 from there.
 
 ## Open it the first time
 
-FerroSchem is not signed with a paid developer certificate yet, so the first time you open it
+LunarSchem is not signed with a paid developer certificate yet, so the first time you open it
 macOS says it cannot check the developer, and offers only to cancel or move it to the bin.
 
 1. Click **Done** (or **Cancel**).
 2. Open **System Settings > Privacy & Security** and scroll down to **Security**.
-3. Next to the line about FerroSchem, click **Open Anyway**, and confirm with your password.
+3. Next to the line about LunarSchem, click **Open Anyway**, and confirm with your password.
 
 macOS remembers the choice; later starts open straight away.
 
 From a terminal, you can instead clear the download mark on the app:
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/FerroSchem.app
+xattr -dr com.apple.quarantine /Applications/LunarSchem.app
 ```
 
 ## Use the command-line tool
 
-`ferroschem-cli` is inside the app. To run it from any terminal, link it into a folder on your
+`lunarschem-cli` is inside the app. To run it from any terminal, link it into a folder on your
 `PATH`:
 
 ```sh
 mkdir -p ~/.local/bin
-ln -sf /Applications/FerroSchem.app/Contents/MacOS/ferroschem-cli ~/.local/bin/ferroschem-cli
-ferroschem-cli doctor
+ln -sf /Applications/LunarSchem.app/Contents/MacOS/lunarschem-cli ~/.local/bin/lunarschem-cli
+lunarschem-cli doctor
 ```
 
 If `~/.local/bin` is not on your `PATH` yet, add `export PATH="$HOME/.local/bin:$PATH"` to
@@ -62,37 +62,37 @@ If `~/.local/bin` is not on your `PATH` yet, add `export PATH="$HOME/.local/bin:
 
 ## Simulation and other tools
 
-FerroSchem comes with ngspice 47, inside the app and in the portable archive, and uses it when it
+LunarSchem comes with ngspice 47, inside the app and in the portable archive, and uses it when it
 finds no other ngspice. For another version, install it with Homebrew: see
 [ngspice](/toolchains/macos/#ngspice). The other tools are in
 [Tools on macOS](/toolchains/macos/).
 
 An app opened by double-clicking does not get the `PATH` and variables of your
-terminal. FerroSchem asks your login shell for them once at start, so tools installed with
+terminal. LunarSchem asks your login shell for them once at start, so tools installed with
 Homebrew and a `PDK_ROOT` set in `~/.zprofile` or `~/.zshrc` are found. **Home > Environment** and
 **Preferences > Tools** show what it found.
 
 ## Update
 
-FerroSchem checks for a new version once a day and offers it in a notice. Choose **FerroSchem >
+LunarSchem checks for a new version once a day and offers it in a notice. Choose **LunarSchem >
 Check for Updates** in the menu bar to check now. See [Updates](/install/updates/).
 
 ## Where settings are kept
 
 | What | Where |
 | --- | --- |
-| Preferences | `~/.config/ferroschem/prefs.json` |
-| Unsaved work, kept for recovery | `~/.config/ferroschem/recovery/` |
-| Undo history kept between sessions | `~/.config/ferroschem/history/` |
-| Downloaded library packs and models | `~/.config/ferroschem/pdks/` and `~/.config/ferroschem/downloaded-models/` |
+| Preferences | `~/.config/lunarschem/prefs.json` |
+| Unsaved work, kept for recovery | `~/.config/lunarschem/recovery/` |
+| Undo history kept between sessions | `~/.config/lunarschem/history/` |
+| Downloaded library packs and models | `~/.config/lunarschem/pdks/` and `~/.config/lunarschem/downloaded-models/` |
 | AI service keys | The macOS keychain |
 
-If `XDG_CONFIG_HOME` is set, FerroSchem uses `$XDG_CONFIG_HOME/ferroschem/` instead.
+If `XDG_CONFIG_HOME` is set, LunarSchem uses `$XDG_CONFIG_HOME/lunarschem/` instead.
 
 ## Uninstall
 
-1. Quit FerroSchem.
-2. Drag **FerroSchem** from **Applications** to the bin.
-3. To remove your settings as well, delete `~/.config/ferroschem`. Your schematics stay where you
+1. Quit LunarSchem.
+2. Drag **LunarSchem** from **Applications** to the bin.
+3. To remove your settings as well, delete `~/.config/lunarschem`. Your schematics stay where you
    saved them.
-4. If you linked the command-line tool, remove the link: `rm ~/.local/bin/ferroschem-cli`.
+4. If you linked the command-line tool, remove the link: `rm ~/.local/bin/lunarschem-cli`.

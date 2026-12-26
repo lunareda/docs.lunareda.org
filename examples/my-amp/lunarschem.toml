@@ -1,5 +1,5 @@
-# FerroSchem workspace settings. Commit this file with the design.
-# Paths for this machine only go in ferroschem.local.toml, which is not committed.
+# LunarSchem workspace settings. Commit this file with the design.
+# Paths for this machine only go in lunarschem.local.toml, which is not committed.
 
 [workspace]
 schema = 1

@@ -1,13 +1,13 @@
 ---
 title: Script with Python and Tcl
-description: Drive FerroSchem from Python with the ferroschem package, run Python scripts from the app, and allow the system's Tcl for xschemrc files.
+description: Drive LunarSchem from Python with the lunarschem package, run Python scripts from the app, and allow the system's Tcl for xschemrc files.
 ---
 
 import Shot from "../../../components/Shot.astro";
 import shot from "../../../assets/guides/auto.webp";
 
 The **Script Console** (<kbd>Ctrl</kbd>+<kbd>`</kbd>) runs Lua and Tcl with interpreters built into
-FerroSchem; they need nothing installed. Python uses the Python 3 on your computer.
+LunarSchem; they need nothing installed. Python uses the Python 3 on your computer.
 
 <Shot src={shot} alt="The Script Console with a Lua script that drew the filter on the sheet, and its simulated response." />
 
@@ -16,48 +16,48 @@ agent cannot start one.
 
 ## The Python package
 
-The `ferroschem` package drives FerroSchem from your own scripts and turns simulation results into NumPy
+The `lunarschem` package drives LunarSchem from your own scripts and turns simulation results into NumPy
 arrays. It needs Python 3.9 or newer.
 
 On macOS and Linux:
 
 ```sh
-git clone https://github.com/ferromicro/ferroschem
-python3 -m venv ~/.venvs/ferroschem
-. ~/.venvs/ferroschem/bin/activate
-pip install "./ferroschem/python[numpy]"
+git clone https://github.com/lunareda/lunarschem
+python3 -m venv ~/.venvs/lunarschem
+. ~/.venvs/lunarschem/bin/activate
+pip install "./lunarschem/python[numpy]"
 ```
 
 On Windows, in PowerShell:
 
 ```powershell
-git clone https://github.com/ferromicro/ferroschem
-py -m venv "$env:USERPROFILE\ferroschem-venv"
-& "$env:USERPROFILE\ferroschem-venv\Scripts\python.exe" -m pip install ".\ferroschem\python[numpy]"
+git clone https://github.com/lunareda/lunarschem
+py -m venv "$env:USERPROFILE\lunarschem-venv"
+& "$env:USERPROFILE\lunarschem-venv\Scripts\python.exe" -m pip install ".\lunarschem\python[numpy]"
 ```
 
-It finds `ferroschem-cli` on your `PATH`, or in the `FERROSCHEM_CLI` variable. Two ways to start:
+It finds `lunarschem-cli` on your `PATH`, or in the `LUNARSCHEM_CLI` variable. Two ways to start:
 
 ```python
-import ferroschem
+import lunarschem
 
 # A session of its own, with no window
-with ferroschem.headless() as s:
-    s.load_file("inverter.fsch")
+with lunarschem.headless() as s:
+    s.load_file("inverter.lsch")
     print(s.nets())
 
 # The schematic open in the desktop app
-s = ferroschem.connect()
+s = lunarschem.connect()
 s.place("devices/res.sym", (0, 0))
 ```
 
-Every call runs a FerroSchem [command](/reference/commands/), so the package can do anything the app can.
+Every call runs a LunarSchem [command](/reference/commands/), so the package can do anything the app can.
 
 ## The system's Tcl
 
-FerroSchem reads `xschemrc` files and `tcleval(...)` expressions with its own Tcl, which cannot touch your
+LunarSchem reads `xschemrc` files and `tcleval(...)` expressions with its own Tcl, which cannot touch your
 files. For the rare `xschemrc` code it cannot run, a workspace can allow the system's `tclsh`, in
-`ferroschem.toml`:
+`lunarschem.toml`:
 
 ```toml
 [scripts]

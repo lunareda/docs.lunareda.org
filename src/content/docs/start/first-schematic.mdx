@@ -16,15 +16,15 @@ This walk-through draws a CMOS inverter and simulates it. An inverter is one PMO
 between the supply and ground. Their gates are tied together as the input and their drains as the output,
 so the output is high when the input is low.
 
-<Shot src={run} alt="FerroSchem with the finished inverter on the left, and on the right its input and output over 20 nanoseconds.">
+<Shot src={run} alt="LunarSchem with the finished inverter on the left, and on the right its input and output over 20 nanoseconds.">
 What you will have at the end. Tap any picture to see it in full size.
 </Shot>
 
-You only need FerroSchem and [ngspice](/toolchains/); the [web app](/install/web/) has
+You only need LunarSchem and [ngspice](/toolchains/); the [web app](/install/web/) has
 ngspice built in. On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
 
-To skip the drawing, download the finished [inverter.fsch](/examples/inverter.fsch) and go to
-[Check it](#5-check-it). It is also [on GitHub](https://github.com/ferromicro/docs.ferromicro.org/tree/main/examples/inverter).
+To skip the drawing, download the finished [inverter.lsch](/examples/inverter.lsch) and go to
+[Check it](#5-check-it). It is also [on GitHub](https://github.com/lunareda/docs.lunareda.org/tree/main/examples/inverter).
 
 ## 1. Start a schematic
 
@@ -118,7 +118,7 @@ To follow a net, hover over a wire and press <kbd>K</kbd> to highlight it.
 
 ## 6. Save it
 
-Press <kbd>Ctrl</kbd>+<kbd>S</kbd>. Choose `.fsch` to save in FerroSchem's own format, or `.sch`
+Press <kbd>Ctrl</kbd>+<kbd>S</kbd>. Choose `.lsch` to save in LunarSchem's own format, or `.sch`
 to save an xschem file.
 
 ## 7. Simulate it
@@ -133,7 +133,7 @@ to save an xschem file.
 
 The waveforms open beside the schematic:
 
-<Shot src={run} alt="The inverter on the left with the voltages of its nets, and FerroSignal on the right with the input and the output. The output is the opposite of the input." />
+<Shot src={run} alt="The inverter on the left with the voltages of its nets, and LunarWave on the right with the input and the output. The output is the opposite of the input." />
 
 The output goes low each time the input goes high. It follows a little late, because the transistors need
 time to charge and discharge the capacitor.
@@ -141,7 +141,7 @@ time to charge and discharge the capacitor.
 - The small boxes on the schematic show the voltage of each net at the start.
 - The probe tool is on after a run: click a wire to add or remove its voltage, or a part to plot its current.
   <kbd>P</kbd> turns the tool on again later.
-- The buttons at the top of the **FerroSignal** panel move it: to the side, to the bottom, to a tab or
+- The buttons at the top of the **LunarWave** panel move it: to the side, to the bottom, to a tab or
   to a window of its own.
 
 Try it: change the `capa` to `500f`, press <kbd>F5</kbd> again, and the edges of `OUT` get slower.
@@ -149,7 +149,7 @@ Try it: change the `capa` to `500f`, press <kbd>F5</kbd> again, and the edges of
 The command line gives the same plot:
 
 ```sh
-ferroschem-cli sim inverter.fsch --tran 0.02n 20n --signal "v(in)" --signal "v(out)" --plot inverter.svg
+lunarschem-cli sim inverter.lsch --tran 0.02n 20n --signal "v(in)" --signal "v(out)" --plot inverter.svg
 ```
 
 ## Next
@@ -158,6 +158,6 @@ ferroschem-cli sim inverter.fsch --tran 0.02n 20n --signal "v(in)" --signal "v(o
 - [Digital: a PWM block, from Verilog to layout](/start/digital-pwm/)
 - [Mixed: Verilog and transistors in one chip](/start/mixed-led-driver/)
 - [Simulate with ngspice](/guides/simulation/)
-- [Read waveforms in FerroSignal](/guides/ferrosignal/)
+- [Read waveforms in LunarWave](/guides/lunarwave/)
 - [Set up a PDK](/guides/pdks/)
 - [All keyboard shortcuts](/reference/shortcuts/)

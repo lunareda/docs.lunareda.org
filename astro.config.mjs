@@ -3,14 +3,14 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 
 export default defineConfig({
-  site: "https://docs.ferromicro.org",
+  site: "https://docs.lunareda.org",
   trailingSlash: "always",
   devToolbar: { enabled: false },
   build: { format: "directory" },
   integrations: [
     starlight({
-      title: "FerroMicro docs",
-      description: "How to install and use FerroSchem, with FerroSignal and FerroLayout.",
+      title: "LunarEDA docs",
+      description: "How to install and use LunarSchem, with LunarWave and LunarLayout.",
       logo: { light: "./src/assets/logo-light.svg", dark: "./src/assets/logo-dark.svg", replacesTitle: false },
       favicon: "/favicon.svg",
       customCss: ["./src/styles/oxide.css"],
@@ -20,8 +20,8 @@ export default defineConfig({
         SocialIcons: "./src/components/SocialIcons.astro",
         ThemeSelect: "./src/components/ThemeSelect.astro",
       },
-      social: [{ icon: "github", label: "FerroMicro on GitHub", href: "https://github.com/ferromicro" }],
-      editLink: { baseUrl: "https://github.com/ferromicro/docs.ferromicro.org/edit/main/" },
+      social: [{ icon: "github", label: "LunarEDA on GitHub", href: "https://github.com/lunareda" }],
+      editLink: { baseUrl: "https://github.com/lunareda/docs.lunareda.org/edit/main/" },
       lastUpdated: false,
       pagefind: true,
       sidebar: [
@@ -55,7 +55,7 @@ export default defineConfig({
             { label: "Windows", slug: "toolchains/windows" },
             { label: "Linux", slug: "toolchains/linux" },
             { label: "Web app", slug: "toolchains/web" },
-            { label: "How FerroSchem finds tools", slug: "toolchains/finding-tools" },
+            { label: "How LunarSchem finds tools", slug: "toolchains/finding-tools" },
           ],
         },
         {
@@ -70,7 +70,7 @@ export default defineConfig({
             { label: "Simulate with ngspice", slug: "guides/simulation" },
             { label: "External component models", slug: "guides/models" },
             { label: "Verilog and VHDL", slug: "guides/digital" },
-            { label: "Read waveforms in FerroSignal", slug: "guides/ferrosignal" },
+            { label: "Read waveforms in LunarWave", slug: "guides/lunarwave" },
             { label: "Draw and check a layout", slug: "guides/layout" },
             { label: "Script with Python and Tcl", slug: "guides/python" },
             { label: "Undo history and recovery", slug: "guides/history" },

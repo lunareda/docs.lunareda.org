@@ -1,24 +1,24 @@
 ---
 title: File formats
-description: FerroSchem's own .fsch and .fsym files, the xschem files it reads and writes, and the other files it works with.
+description: LunarSchem's own .lsch and .lsym files, the xschem files it reads and writes, and the other files it works with.
 ---
 
 | Extension | What it holds | Written by |
 | --- | --- | --- |
-| `.fsch` | A schematic in FerroSchem's own format | FerroSchem |
-| `.fsym` | A symbol in FerroSchem's own format | FerroSchem |
-| `.sch` | An xschem schematic | FerroSchem and xschem |
-| `.sym` | An xschem symbol | FerroSchem and xschem |
-| `ferroschem.toml` or `ferroschem.yaml` | [Workspace](/guides/workspaces/) and project settings | You, or FerroSchem from an `xschemrc` |
-| `ferroschem.local.toml` or `.yaml` | Workspace settings for one computer only | You, or FerroSchem |
-| `xschemrc` | xschem project settings | xschem; FerroSchem reads it |
+| `.lsch` | A schematic in LunarSchem's own format | LunarSchem |
+| `.lsym` | A symbol in LunarSchem's own format | LunarSchem |
+| `.sch` | An xschem schematic | LunarSchem and xschem |
+| `.sym` | An xschem symbol | LunarSchem and xschem |
+| `lunarschem.toml` or `lunarschem.yaml` | [Workspace](/guides/workspaces/) and project settings | You, or LunarSchem from an `xschemrc` |
+| `lunarschem.local.toml` or `.yaml` | Workspace settings for one computer only | You, or LunarSchem |
+| `xschemrc` | xschem project settings | xschem; LunarSchem reads it |
 
 Both formats hold the same design, so you can convert either way without losing anything. See
 [Convert between formats](/guides/xschem/#convert-between-formats).
 
-FerroSchem also reads and writes these files from other tools:
+LunarSchem also reads and writes these files from other tools:
 
-| Extension | What it holds | FerroSchem |
+| Extension | What it holds | LunarSchem |
 | --- | --- | --- |
 | `.spice`, `.cir`, `.lib` | SPICE netlists and model files | Writes netlists; imports [model files](/guides/models/) |
 | `.v`, `.sv`, `.vh` | Verilog | Writes netlists; edits, checks and simulates sources |
@@ -33,7 +33,7 @@ FerroSchem also reads and writes these files from other tools:
 
 ## Open a file
 
-Choose **File > Open...**, or drop files on the window, several at once if you like. FerroSchem opens
+Choose **File > Open...**, or drop files on the window, several at once if you like. LunarSchem opens
 each one by its kind:
 
 - Schematics, symbols, layouts, waveforms, and [Verilog and VHDL](/guides/digital/#write) open in tabs of their own.
@@ -41,16 +41,16 @@ each one by its kind:
   **Workspace** panel, they open as text instead.
 - Lua and Tcl scripts open in the Script Console. They run only when you say so.
 
-## `.fsch` and `.fsym`
+## `.lsch` and `.lsym`
 
-FerroSchem's own files are plain text written as S-expressions: nested lists in brackets. Each
+LunarSchem's own files are plain text written as S-expressions: nested lists in brackets. Each
 wire, part and property sits on its own line, so a change shows up clearly in a diff and merges
 cleanly in version control.
 
 A schematic with one 10 kΩ resistor and one wire:
 
 ```lisp
-(ferroschem_sch
+(lunarschem_sch
   (version 1)
   (wire (from 0 -30) (to 0 -60))
   (instance "devices/res.sym" (at 0 0) (rot 0) (flip false) (prop "name" "R1") (prop "value" "10k") (prop "m" "1"))
@@ -60,7 +60,7 @@ A schematic with one 10 kΩ resistor and one wire:
 A resistor symbol with two pins:
 
 ```lisp
-(ferroschem_sym (version 1)
+(lunarschem_sym (version 1)
   (prop "type" "resistor")
   (prop "format" "@name @pinlist @value m=@m")
   (pin "P" (dir inout) (at 0 -30) (size 5 5) (prop "pinnumber" "1"))
@@ -83,10 +83,10 @@ set of ordinary files you can open one at a time.
 
 ## Netlists
 
-FerroSchem writes SPICE, Verilog and VHDL netlists:
+LunarSchem writes SPICE, Verilog and VHDL netlists:
 
 ```sh
-ferroschem-cli netlist amp.sch -o amp.spice
-ferroschem-cli netlist counter.sch --format verilog -o counter.v
-ferroschem-cli netlist counter.sch --format vhdl -o counter.vhd
+lunarschem-cli netlist amp.sch -o amp.spice
+lunarschem-cli netlist counter.sch --format verilog -o counter.v
+lunarschem-cli netlist counter.sch --format vhdl -o counter.vhd
 ```

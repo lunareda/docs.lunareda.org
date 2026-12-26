@@ -1,10 +1,10 @@
-(ferroschem_sch
+(lunarschem_sch
   (version 1)
   (wire (from -400 -10) (to -30 -10))
   (wire (from -110 10) (to -30 10))
   (wire (from 230 -10) (to 340 -10))
   (instance "sky130_fd_pr/corner.sym" (at -680 -60) (rot 0) (flip false) (prop "name" "CORNER") (prop "only_toplevel" "false") (prop "corner" "tt"))
-  (instance "amp.fsym" (at 100 0) (rot 0) (flip false) (prop "name" "X1"))
+  (instance "amp.lsym" (at 100 0) (rot 0) (flip false) (prop "name" "X1"))
   (instance "devices/vdd.sym" (at 100 -60) (rot 0) (flip false) (prop "name" "l6") (prop "lab" "VDD"))
   (instance "devices/gnd.sym" (at 100 60) (rot 0) (flip false) (prop "name" "l7") (prop "lab" "0"))
   (instance "devices/vsource.sym" (at -520 20) (rot 0) (flip false) (prop "name" "V1") (prop "value" "1.8") (prop "savecurrent" "false"))

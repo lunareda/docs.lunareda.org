@@ -1,4 +1,4 @@
-(ferroschem_sym
+(lunarschem_sym
   (version 1)
   (prop "type" "subcircuit")
   (prop "format" "@name @pinlist @symname")

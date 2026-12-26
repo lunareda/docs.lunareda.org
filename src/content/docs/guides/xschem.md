@@ -3,21 +3,21 @@ title: Work with xschem files
 description: Open xschem schematics and symbols, use their libraries and PDKs, and save back to xschem.
 ---
 
-FerroSchem reads and writes xschem's `.sch` schematics and `.sym` symbols, so you can open an
-existing xschem project, edit it and hand it back. FerroSchem is a separate project, not
+LunarSchem reads and writes xschem's `.sch` schematics and `.sym` symbols, so you can open an
+existing xschem project, edit it and hand it back. LunarSchem is a separate project, not
 affiliated with the xschem project.
 
 ## Open a file
 
-Press <kbd>Ctrl</kbd>+<kbd>O</kbd> and pick a `.sch`, `.sym`, `.fsch` or `.fsym` file. Each
+Press <kbd>Ctrl</kbd>+<kbd>O</kbd> and pick a `.sch`, `.sym`, `.lsch` or `.lsym` file. Each
 file opens in a tab of its own.
 
 To save under a new name, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> and pick either
-format: `.fsch` for FerroSchem's own, or `.sch` for xschem.
+format: `.lsch` for LunarSchem's own, or `.sch` for xschem.
 
 ## Where symbols come from
 
-FerroSchem looks for a symbol in three places, in this order:
+LunarSchem looks for a symbol in three places, in this order:
 
 1. **The project:** symbols and subcircuit sheets that sit with your design. These win over
    anything with the same name further down.
@@ -32,8 +32,8 @@ down start-up. [Set up a PDK](/guides/pdks/) shows how to add one.
 
 ## xschemrc and project settings
 
-xschem keeps project settings in an `xschemrc` file. FerroSchem reads it to find libraries and
-settings, and can turn it into a `ferroschem.toml` for you.
+xschem keeps project settings in an `xschemrc` file. LunarSchem reads it to find libraries and
+settings, and can turn it into a `lunarschem.toml` for you.
 
 On the command line:
 
@@ -42,7 +42,7 @@ On the command line:
 - `--no-rcfile` ignores any `xschemrc`.
 
 ```sh
-ferroschem-cli netlist inverter.sch --rcfile ~/designs/xschemrc -o inverter.spice
+lunarschem-cli netlist inverter.sch --rcfile ~/designs/xschemrc -o inverter.spice
 ```
 
 ## Export a design for xschem
@@ -62,21 +62,21 @@ xschem library, so start xschem with the PDK's `xschemrc`.
 The `export` command converts a file without opening the app:
 
 ```sh
-# xschem to FerroSchem's own format
-ferroschem-cli export amp.sch -o amp.fsch --format native
+# xschem to LunarSchem's own format
+lunarschem-cli export amp.sch -o amp.lsch --format native
 
 # and back
-ferroschem-cli export amp.fsch -o amp.sch --format xschem
+lunarschem-cli export amp.lsch -o amp.sch --format xschem
 
 # the whole design, in a new folder
-ferroschem-cli export amp.fsch -o amp_xschem --format xschem-project
+lunarschem-cli export amp.lsch -o amp_xschem --format xschem-project
 ```
 
 ## Netlists match xschem
 
-FerroSchem's SPICE netlists are compared against xschem's own output in its test suite, for flat
+LunarSchem's SPICE netlists are compared against xschem's own output in its test suite, for flat
 and hierarchical designs.
 
-Two xschem features are not supported yet, and FerroSchem warns when a design uses them instead of
+Two xschem features are not supported yet, and LunarSchem warns when a design uses them instead of
 writing a different netlist without a word: a `bus_replacement_char` other than the default, and
 generator symbols whose script uses `@lab`.

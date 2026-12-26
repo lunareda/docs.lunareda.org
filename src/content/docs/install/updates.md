@@ -1,22 +1,22 @@
 ---
 title: Updates
-description: How FerroSchem finds, checks and installs a new version, and how to turn the daily check off.
+description: How LunarSchem finds, checks and installs a new version, and how to turn the daily check off.
 ---
 
-The desktop app tells you when a new version of FerroSchem is out and installs it for you. The web
+The desktop app tells you when a new version of LunarSchem is out and installs it for you. The web
 app updates itself when you reload it.
 
 ## How it works
 
-1. **Check.** About twenty seconds after start, and then at most once a day, FerroSchem reads a
-   short list of the newest release from the releases page. The list is signed with FerroSchem's
+1. **Check.** About twenty seconds after start, and then at most once a day, LunarSchem reads a
+   short list of the newest release from the releases page. The list is signed with LunarSchem's
    own key, and the app ignores a list without a valid signature.
 2. **Notice.** When a newer version is out, a notice in the corner shows its version and release
    notes, with **Update**, **Later** and **Skip This Version**.
 3. **Download.** **Update** downloads the file for your system and install kind while you keep
    working. The file is used only if its size and SHA-256 match the signed list.
 4. **Restart.** When the download is ready, the notice offers **Restart Now** (**Install Now** for
-   the Windows installer, **Open Installer** for a `.deb` package), or **Later**. FerroSchem swaps
+   the Windows installer, **Open Installer** for a `.deb` package), or **Later**. LunarSchem swaps
    in the new version and opens it. Unsaved work comes back through
    [recovery](/guides/history/#recover-unsaved-work).
 
@@ -25,7 +25,7 @@ skipped, shows nothing.
 
 ## Check now
 
-- **macOS:** **FerroSchem > Check for Updates** in the menu bar.
+- **macOS:** **LunarSchem > Check for Updates** in the menu bar.
 - **Windows and Linux:** **File > Check for Updates**.
 - **Anywhere:** the command palette (<kbd>Ctrl</kbd>+<kbd>K</kbd>), "Check for Updates".
 
@@ -53,5 +53,5 @@ and the app's version. Nothing about you or your designs is sent. See
 
 ## The web app
 
-[schem.ferromicro.org](https://schem.ferromicro.org) fetches new files when a new version is out.
-Reload the page, or close every FerroSchem window and open it again, to start it.
+[schem.lunareda.org](https://schem.lunareda.org) fetches new files when a new version is out.
+Reload the page, or close every LunarSchem window and open it again, to start it.

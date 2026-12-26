@@ -1,9 +1,9 @@
 ---
 title: Tools on Windows
-description: Install ngspice, a PDK, Verilog and VHDL simulators, OpenVAF, Magic, Netgen, KLayout and Python for FerroSchem on Windows.
+description: Install ngspice, a PDK, Verilog and VHDL simulators, OpenVAF, Magic, Netgen, KLayout and Python for LunarSchem on Windows.
 ---
 
-FerroSchem draws, checks and simulates on its own. Install the tools below only for the work you do.
+LunarSchem draws, checks and simulates on its own. Install the tools below only for the work you do.
 Each section stands on its own, except where it says so.
 
 This page is for 64-bit Windows 11. Where a project publishes a Windows program, we use it. Where it
@@ -13,7 +13,7 @@ does not, you build the tool from the project's own source.
 
 | To do this | Install |
 | --- | --- |
-| Draw, check and simulate | Nothing: ngspice comes with FerroSchem |
+| Draw, check and simulate | Nothing: ngspice comes with LunarSchem |
 | Design for a real chip process | [A PDK](#a-pdk) |
 | Run Verilog or VHDL | [Icarus Verilog, Verilator or GHDL](#verilog-and-vhdl) |
 | Use Verilog-A or C models | [OpenVAF or a C compiler](#verilog-a-and-c-models) |
@@ -55,7 +55,7 @@ Verilog, VHDL blocks, Verilog-A and C models need the compilers of [MSYS2](https
 
 ## ngspice
 
-FerroSchem comes with ngspice 47 and uses it when it finds no other. To use your own copy:
+LunarSchem comes with ngspice 47 and uses it when it finds no other. To use your own copy:
 
 1. Download `ngspice-47_64.7z` from the [ngspice download page](https://ngspice.sourceforge.io/download.html).
 2. In the folder with the download, unpack it:
@@ -105,10 +105,10 @@ For the other PDKs, change the family and the folder to link:
 | `gf180mcu` | `gf180mcuD` |
 | `ihp-sg13` | `ihp-sg13g2` |
 
-FerroSchem finds the PDKs in `C:\Users\<you>\.ciel` by itself. [Set up a PDK](/guides/pdks/) shows how to
+LunarSchem finds the PDKs in `C:\Users\<you>\.ciel` by itself. [Set up a PDK](/guides/pdks/) shows how to
 use one.
 
-**SKY130 takes long to load**, about a minute and a half on our computer, and FerroSchem stops a run after
+**SKY130 takes long to load**, about a minute and a half on our computer, and LunarSchem stops a run after
 5 minutes. If a run needs longer, set **Timeout (ms)** in **Simulate > Setup & Log** and click **Apply**; the
 most is `3600000`, an hour. On the command line, add `--timeout` with the seconds.
 
@@ -169,7 +169,7 @@ From the [GHDL releases page](https://github.com/ghdl/ghdl/releases), download
 pacman -U mingw-w64-ucrt-x86_64-ghdl-llvm-6.1.0-1-any.pkg.tar.zst
 ```
 
-FerroSchem finds it by itself. The **mcode** build on the same page runs VHDL testbenches, but not a VHDL
+LunarSchem finds it by itself. The **mcode** build on the same page runs VHDL testbenches, but not a VHDL
 block in a schematic.
 
 ## Verilog-A and C models
@@ -208,7 +208,7 @@ The folder `ngspice\osdi` then holds six `.osdi` files.
 | Magic, for DRC and extraction | [Build it](#build-magic-and-netgen) |
 | Netgen, for LVS | [Build it](#build-magic-and-netgen) |
 
-FerroSchem finds KLayout by itself. It is the quick way to check a layout; only extraction needs Magic.
+LunarSchem finds KLayout by itself. It is the quick way to check a layout; only extraction needs Magic.
 
 ### Build Magic and Netgen
 
@@ -246,9 +246,9 @@ They build with [Cygwin](https://www.cygwin.com/).
    them:
 
    ```sh
-   cat > /usr/local/bin/ferro-tool <<'EOF'
+   cat > /usr/local/bin/lunar-tool <<'EOF'
    #!/bin/bash
-   # ferro-tool <program> [arguments]: start a Cygwin program with Windows paths
+   # lunar-tool <program> [arguments]: start a Cygwin program with Windows paths
    tool=$1; shift
    fix() {
      if [[ $1 =~ ^[A-Za-z]:[/\\] ]]; then cygpath -u -- "$1"; else printf '%s\n' "$1"; fi
@@ -260,11 +260,11 @@ They build with [Cygwin](https://www.cygwin.com/).
    for a in "$@"; do args+=("$(fix "$a")"); done
    exec "/usr/local/bin/$tool" "${args[@]}"
    EOF
-   chmod +x /usr/local/bin/ferro-tool
+   chmod +x /usr/local/bin/lunar-tool
 
    mkdir -p /cygdrive/c/Tools/layout
    for t in magic netgen; do
-     printf '@echo off\r\nset CHERE_INVOKING=1\r\nC:\\cygwin64\\bin\\bash.exe -l /usr/local/bin/ferro-tool %s %%*\r\n' $t \
+     printf '@echo off\r\nset CHERE_INVOKING=1\r\nC:\\cygwin64\\bin\\bash.exe -l /usr/local/bin/lunar-tool %s %%*\r\n' $t \
        > /cygdrive/c/Tools/layout/$t.cmd
    done
    ```
@@ -282,14 +282,14 @@ py -0p
 ```
 
 For the [Python package](/guides/python/), make a virtual environment with `py -m venv`. Tcl is part of
-Cygwin, if you installed it for the layout tools; FerroSchem also runs most Tcl scripts without it.
+Cygwin, if you installed it for the layout tools; LunarSchem also runs most Tcl scripts without it.
 
 ## Check it
 
 ```powershell
-ferroschem-cli doctor
+lunarschem-cli doctor
 ```
 
 In the app, **Preferences > Tools** shows each tool with its path and version. After you install
 something, click **Detect again**. If a tool is missing there, see
-[How FerroSchem finds tools](/toolchains/finding-tools/).
+[How LunarSchem finds tools](/toolchains/finding-tools/).

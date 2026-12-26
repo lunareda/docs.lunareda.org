@@ -1,6 +1,6 @@
 ---
 title: Keyboard shortcuts
-description: Every key the FerroSchem canvas, the FerroSignal plot and the layout editor respond to.
+description: Every key the LunarSchem canvas, the LunarWave plot and the layout editor respond to.
 ---
 
 On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>. Press <kbd>?</kbd> on the
@@ -98,7 +98,7 @@ On a schematic, these keys pick a part and start placing it:
 | <kbd>F5</kbd> | Run what is in front: simulate a schematic, run a Verilog or VHDL testbench, or check a layout |
 | <kbd>Shift</kbd>+<kbd>W</kbd> | Show or hide the Waveforms tab |
 
-With the pointer over a FerroSignal plot:
+With the pointer over a LunarWave plot:
 
 | Key | What it does |
 | --- | --- |

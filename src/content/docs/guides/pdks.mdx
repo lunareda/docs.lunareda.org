@@ -1,17 +1,17 @@
 ---
 title: Set up a PDK
-description: Use the open-source SKY130, GF180MCU and IHP SG13G2 PDKs in FerroSchem, or the SkyWater 130 nm core pack it downloads for you.
+description: Use the open-source SKY130, GF180MCU and IHP SG13G2 PDKs in LunarSchem, or the SkyWater 130 nm core pack it downloads for you.
 ---
 
 import Shot from "../../../components/Shot.astro";
 import shot from "../../../assets/guides/pdk.webp";
 
 A PDK, or process design kit, holds the symbols, device models and rules of a chip factory's
-process. FerroSchem uses the xschem files inside the PDK, so there is nothing to convert.
+process. LunarSchem uses the xschem files inside the PDK, so there is nothing to convert.
 
 <Shot src={shot} alt="The Libraries page with the PDKs found on this computer and the built-in libraries." />
 
-## PDKs tested with FerroSchem
+## PDKs tested with LunarSchem
 
 | PDK | Folder name | Where it comes from |
 | --- | --- | --- |
@@ -19,12 +19,12 @@ process. FerroSchem uses the xschem files inside the PDK, so there is nothing to
 | GF180MCU | `gf180mcuD` | [GF180MCU PDK](https://github.com/google/gf180mcu-pdk) |
 | IHP SG13G2 | `ihp-sg13g2` | [IHP Open PDK](https://github.com/IHP-GmbH/IHP-Open-PDK) |
 
-The example schematics that come with these three PDKs are part of FerroSchem's netlist tests. Other
+The example schematics that come with these three PDKs are part of LunarSchem's netlist tests. Other
 PDKs with xschem symbols may work too.
 
 There are two ways to get one:
 
-- **The SkyWater 130 nm core pack**, downloaded from inside FerroSchem. Quick, small, and enough for
+- **The SkyWater 130 nm core pack**, downloaded from inside LunarSchem. Quick, small, and enough for
   analog schematics and simulation with SKY130.
 - **A full PDK**, downloaded with ciel. Needed for GF180MCU and IHP, for SKY130's digital cells, and
   for [layout checks](/guides/layout/). See [Download a PDK](#download-a-pdk).
@@ -48,7 +48,7 @@ before the pack. If your PDK folder holds other PDKs but not SKY130, the pack is
 [ciel](https://github.com/fossi-foundation/ciel) downloads ready-built PDKs, with their xschem files. The
 page for your system under [Toolchains](/toolchains/) has the steps.
 
-| PDK family (`--pdk-family`) | Folders it makes | Use in FerroSchem |
+| PDK family (`--pdk-family`) | Folders it makes | Use in LunarSchem |
 | --- | --- | --- |
 | `sky130` | `sky130A`, `sky130B` | `sky130A` |
 | `gf180mcu` | `gf180mcuA` to `gf180mcuD` | `gf180mcuD` |
@@ -63,14 +63,14 @@ OpenVAF.
 
 ## Use a full PDK
 
-Set two variables before you start FerroSchem: the folder that holds your PDKs, and the one to use.
+Set two variables before you start LunarSchem: the folder that holds your PDKs, and the one to use.
 
 ```sh
 export PDK_ROOT=~/pdks
 export PDK=sky130A
 ```
 
-FerroSchem also finds PDKs in `~/.ciel`, where ciel puts them by default. You can set the folder in
+LunarSchem also finds PDKs in `~/.ciel`, where ciel puts them by default. You can set the folder in
 **Preferences > Tools > PDK root folder** instead, or per project in a
 [workspace](/guides/workspaces/). **Home > Libraries** lists the PDKs and libraries found.
 
@@ -78,7 +78,7 @@ The PDK's symbols then show up in the component picker, under <kbd>A</kbd>. Chec
 line with:
 
 ```sh
-ferroschem-cli lib search nfet_01v8
+lunarschem-cli lib search nfet_01v8
 ```
 
 That finds a SKY130 transistor. For GF180MCU search for `nfet_03v3`, and for IHP `sg13_lv_nmos`. If
@@ -95,7 +95,7 @@ The PDK's `xschemrc` file sets the library paths and the models to use:
 
 ```sh
 X=$PDK_ROOT/sky130A/libs.tech/xschem
-ferroschem-cli netlist $X/sky130_tests/test_nmos.sch --rcfile $X/xschemrc --lib $X -o test_nmos.spice
+lunarschem-cli netlist $X/sky130_tests/test_nmos.sch --rcfile $X/xschemrc --lib $X -o test_nmos.spice
 ```
 
 ## Simulate across corners
@@ -103,12 +103,12 @@ ferroschem-cli netlist $X/sky130_tests/test_nmos.sch --rcfile $X/xschemrc --lib 
 Give each corner a name, a temperature and the section of the model file to use:
 
 ```sh
-ferroschem-cli sim my_testbench.sch --rcfile $X/xschemrc --lib $X --tran 100n 30u \
+lunarschem-cli sim my_testbench.sch --rcfile $X/xschemrc --lib $X --tran 100n 30u \
   --corner tt:27:tt --corner ff:-40:ff --corner ss:125:ss \
   --signal "v(out)" --plot corners.svg
 ```
 
-FerroSignal draws the corners over each other. Section names differ between PDKs: look in the PDK's model
+LunarWave draws the corners over each other. Section names differ between PDKs: look in the PDK's model
 library for the ones yours has.
 
 If the PDK has an ngspice start-up file, pass it with `--spiceinit <path>`.

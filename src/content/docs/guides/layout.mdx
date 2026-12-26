@@ -1,13 +1,13 @@
 ---
 title: Draw and check a layout
-description: Draw or change a GDSII layout, and run DRC, LVS and parasitic extraction from the FerroSchem app or the command line.
+description: Draw or change a GDSII layout, and run DRC, LVS and parasitic extraction from the LunarSchem app or the command line.
 ---
 
 import drc from "../../../assets/guides/drc.webp";
 import Shot from "../../../components/Shot.astro";
 import shot from "../../../assets/guides/layout-edit.webp";
 
-FerroSchem runs open-source layout tools for you and reads their reports. It answers three questions
+LunarSchem runs open-source layout tools for you and reads their reports. It answers three questions
 about a finished layout:
 
 <Shot src={shot} alt="The schematic of a logic gate beside its layout: a transistor is marked in both, and a thin line shows the wire still to draw." />
@@ -16,7 +16,7 @@ about a finished layout:
 - **LVS:** is the layout the same circuit as the schematic?
 - **Extraction:** how does the circuit behave with the layout's own wires added?
 
-You can also draw and change the layout itself, with the editor of FerroLayout, which is built in. It
+You can also draw and change the layout itself, with the editor of LunarLayout, which is built in. It
 reads and writes GDSII (`.gds`, and gzip-compressed `.gds.gz`). Magic (`.mag`), DEF (`.def`) and LEF
 (`.lef`) files can be viewed.
 
@@ -36,19 +36,19 @@ Install the tools you need and a full PDK:
 | Extraction | Magic, and ngspice to simulate the result |
 
 The page for your system under [Toolchains](/toolchains/) shows how to install them, and [PDKs with ciel](/guides/pdks/#download-a-pdk)
-how to get a PDK with its rule files. The SkyWater core pack that FerroSchem downloads holds no
+how to get a PDK with its rule files. The SkyWater core pack that LunarSchem downloads holds no
 rule files, so it is not enough here.
 
 Set `PDK_ROOT` and `PDK` as in [Set up a PDK](/guides/pdks/#use-a-full-pdk), or name them in the
 check's settings. A check runs with the PDK that the layout is drawn for: when several PDKs are
-installed, FerroSchem finds it from the layout's own layers. If you name a PDK that does not fit the
+installed, LunarSchem finds it from the layout's own layers. If you name a PDK that does not fit the
 layout, the check stops and says so, because the wrong rules can call a bad layout clean.
 
 ## In the app
 
 ### Open a layout
 
-- **File > Open Layout...** or **Home > Start > FerroLayout** opens `.gds` or `.mag` files. You can pick several at once.
+- **File > Open Layout...** or **Home > Start > LunarLayout** opens `.gds` or `.mag` files. You can pick several at once.
 - Drop the files on the window. Schematics can be among them.
 
 Each layout opens in a tab of its own, named after the file, in the same row as the schematics.
@@ -56,7 +56,7 @@ Opening a file again goes to its tab and reads the file again, so do this after 
 KLayout. In the web app, which sees file names without their folders, a second file of the same name
 takes the place of the first.
 
-A layout belongs to the schematic with the same name: `inv.gds` goes with `inv.fsch`. When you go to
+A layout belongs to the schematic with the same name: `inv.gds` goes with `inv.lsch`. When you go to
 the layout's tab, its schematic is the one behind it, and <kbd>Esc</kbd> goes back there. A layout
 with another name goes with the schematic that was shown when you opened it, unless that one has a
 layout already.
@@ -169,7 +169,7 @@ that did not finish is never shown as clean: something was not checked.
   cell and run LVS there.
 - **Extraction:** **Extracted netlist** shows the netlist with the layout's wires.
   **Simulate Before and After** runs your testbench with and without them and plots both in
-  FerroSignal. For this, open a test sheet that holds the symbol of the cell with its supplies and
+  LunarWave. For this, open a test sheet that holds the symbol of the cell with its supplies and
   signals, and pick the cell's layout under **Open layout**. You can also do this from the Run
   button; see below.
 
@@ -183,14 +183,14 @@ Open a testbench whose cells have a layout. The arrow at **Run** in the top bar 
 - **With parasitics** takes each ticked cell from its layout, with the capacitance of its wires.
 - **Both** runs one after the other and plots them together, labelled `schematic` and `layout`.
 
-Then press **Run**. FerroSchem extracts the wires when the layout is new or has changed, and
+Then press **Run**. LunarSchem extracts the wires when the layout is new or has changed, and
 simulates. **Stop** ends either step.
 
 The menu lists every cell that has a layout, all ticked. Untick one to simulate it as its schematic. A
 cell that is inside the layout of another ticked cell is already part of it. **Wire resistance
 too** adds the resistance of the wires, which makes a run slower.
 
-FerroSchem looks for a layout in this order:
+LunarSchem looks for a layout in this order:
 
 1. A layout that is open, with its unsaved changes.
 2. `layout/<cell>.gds`, or `layout/<cell>/<cell>.gds`, in the workspace.
@@ -215,8 +215,8 @@ In the web app, open the layouts first. Extracting needs the
 ### Look at a layout
 
 ```sh
-ferroschem-cli layout inspect inv.gds --pdk sky130A
-ferroschem-cli layout render inv.gds --pdk sky130A -o inv.png
+lunarschem-cli layout inspect inv.gds --pdk sky130A
+lunarschem-cli layout render inv.gds --pdk sky130A -o inv.png
 ```
 
 `inspect` lists the cell's size and layers, and `--cells` lists every cell in the file. `render` draws a
@@ -225,8 +225,8 @@ cell to PNG or SVG. For a file with many cells, pick one with `--cell <name>`.
 ### DRC
 
 ```sh
-ferroschem-cli drc inv.gds --pdk sky130A
-ferroschem-cli drc inv.mag --pdk sky130A --tool magic --render drc.png
+lunarschem-cli drc inv.gds --pdk sky130A
+lunarschem-cli drc inv.mag --pdk sky130A --tool magic --render drc.png
 ```
 
 KLayout is the default for GDSII files and Magic for `.mag` files. The two tools do not check
@@ -236,11 +236,11 @@ violations marked.
 ### LVS
 
 ```sh
-ferroschem-cli lvs comparator.mag comparator.sch --pdk sky130A
-ferroschem-cli lvs comparator.gds comparator.sch --pdk gf180mcuD --tool klayout
+lunarschem-cli lvs comparator.mag comparator.sch --pdk sky130A
+lunarschem-cli lvs comparator.gds comparator.sch --pdk gf180mcuD --tool klayout
 ```
 
-With the default, Magic works out the circuit from the layout, FerroSchem writes the netlist of the
+With the default, Magic works out the circuit from the layout, LunarSchem writes the netlist of the
 schematic, and Netgen compares the two. `--tool klayout` runs the PDK's own KLayout LVS deck
 instead. You can give a SPICE file in place of the schematic. A mismatch is one of these:
 
@@ -260,8 +260,8 @@ For parts that exist only for simulation, such as an estimated wire capacitor, s
 ### Extraction
 
 ```sh
-ferroschem-cli pex ringosc.mag --pdk sky130A -o ringosc_pex.spice
-ferroschem-cli pex ringosc.mag --pdk sky130A --testbench tb.sch --tran 10p,120n \
+lunarschem-cli pex ringosc.mag --pdk sky130A -o ringosc_pex.spice
+lunarschem-cli pex ringosc.mag --pdk sky130A --testbench tb.sch --tran 10p,120n \
   --signals "v(out)" --plot before_after.svg
 ```
 
@@ -271,7 +271,7 @@ takes longer.
 
 ### Clean, not clean, or not finished
 
-A tool that stops early can look like a clean result. FerroSchem reports that as its own case:
+A tool that stops early can look like a clean result. LunarSchem reports that as its own case:
 
 | Exit code | DRC | LVS |
 | --- | --- | --- |

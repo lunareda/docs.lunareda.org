@@ -26,7 +26,7 @@ The chip. On the left Verilog code, on the right transistors. Tap any picture to
 <kbd>Ctrl</kbd>.
 
 The finished design: [download my-pwm.zip](/examples/my-pwm.zip), or see it
-[on GitHub](https://github.com/ferromicro/docs.ferromicro.org/tree/main/examples/my-pwm). It is the same workspace as in the digital tutorial.
+[on GitHub](https://github.com/lunareda/docs.lunareda.org/tree/main/examples/my-pwm). It is the same workspace as in the digital tutorial.
 
 ## 1. Open the workspace
 
@@ -39,7 +39,7 @@ not shown, press the first button at the top left.
 ## 2. Turn the code into a part
 
 1. Go to the tab of `pwm.v` and press **Make Symbol** above the code.
-2. FerroSchem goes back to your sheet, with the new part at the pointer. Click to place it.
+2. LunarSchem goes back to your sheet, with the new part at the pointer. Click to place it.
 
 <Shot small src={symbol} alt="The symbol of the block: clk, rst_n and duty[3:0] on the left, out on the right, VPWR and VGND at the bottom." />
 
@@ -91,12 +91,12 @@ the four wires, from bit 3 down to bit 0. It reads 0101, which is 5.
 
 ## 5. Simulate both at once
 
-Press <kbd>S</kbd>. FerroSchem warns that the clock would repeat about 250,000 times until the Stop Time it starts with. Set
+Press <kbd>S</kbd>. LunarSchem warns that the clock would repeat about 250,000 times until the Stop Time it starts with. Set
 **Stop Time** to `1.4u`, which is enough for four pulses, and press **Save & Run**.
 
 <Shot small src={analysis} alt="The simulation window: Transient with a stop time of 1.4u and the rest on auto." />
 
-ngspice simulates the transistors, and your Verilog simulator runs your code beside it. FerroSchem puts the converters between the two, and both
+ngspice simulates the transistors, and your Verilog simulator runs your code beside it. LunarSchem puts the converters between the two, and both
 come out on one time axis:
 
 <Shot src={run} alt="The waveforms: led is high for 100 of every 320 nanoseconds, above the clock.">
@@ -110,11 +110,11 @@ To try another brightness, change the name on `duty[3:0]`. `VDD,0,0,0` is 8, so 
 
 ## 6. Start the chip layout
 
-Go to `pwm_driver.fsch` and choose **File > New Layout**. Turn on **Schematic** and press **Place missing devices**:
+Go to `pwm_driver.lsch` and choose **File > New Layout**. Turn on **Schematic** and press **Place missing devices**:
 
 <Shot src={placed} alt="The finished layout of the block in the middle, and the four transistors at its lower left corner. Thin lines show what is still to be wired." />
 
-FerroSchem takes the block's finished layout and places it like any other device. The four transistors are the small group at the lower
+LunarSchem takes the block's finished layout and places it like any other device. The four transistors are the small group at the lower
 left. That is how much smaller they are than the digital block.
 
 What is left is wiring, with the same tools as in the [analog tutorial](/start/analog-amplifier/#8-wire-it). It takes a while, so
@@ -122,7 +122,7 @@ this page goes on with the finished one.
 
 ## 7. Check the finished chip
 
-The downloaded workspace has the chip fully wired. Open it, go to `pwm_driver.fsch`, and then open `pwm_driver.gds`:
+The downloaded workspace has the chip fully wired. Open it, go to `pwm_driver.lsch`, and then open `pwm_driver.gds`:
 
 <Shot small src={chip} alt="The finished chip: the digital block, and below it the transistors, joined by a few long wires." />
 
@@ -142,6 +142,6 @@ together, and one check covers the layout of both.
 
 - [Verilog and VHDL](/guides/digital/#mixed-analog-and-digital-runs): more on mixed runs
 - [Draw and check a layout](/guides/layout/)
-- [pwm-led-driver](https://github.com/ferromicro/ferroschem-examples/tree/main/pwm-led-driver): the same chip, checked at seven
+- [pwm-led-driver](https://github.com/lunareda/lunarschem-examples/tree/main/pwm-led-driver): the same chip, checked at seven
   corners
 - [Tutorials and examples](/start/tutorials/): bigger designs to open and study

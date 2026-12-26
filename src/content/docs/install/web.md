@@ -1,9 +1,9 @@
 ---
 title: Use the web app
-description: Run FerroSchem in your browser at schem.ferromicro.org, install it as an app on a computer or phone, and work offline.
+description: Run LunarSchem in your browser at schem.lunareda.org, install it as an app on a computer or phone, and work offline.
 ---
 
-The web app is FerroSchem in your browser, at **[schem.ferromicro.org](https://schem.ferromicro.org)**.
+The web app is LunarSchem in your browser, at **[schem.lunareda.org](https://schem.lunareda.org)**.
 Nothing to download or install, and it works on computers, tablets and phones.
 
 ## What it does
@@ -21,7 +21,7 @@ tools, cannot run from a web page. To use them from the web app, run the
 
 ## Where your files go
 
-Your designs stay on your device. FerroSchem keeps open tabs, settings and undo history in the
+Your designs stay on your device. LunarSchem keeps open tabs, settings and undo history in the
 browser's storage for this site and saves them as you work, so a closed tab or a reload loses
 nothing.
 
@@ -30,7 +30,7 @@ nothing.
   copy to your downloads folder.
 - **Open Workspace** reads a whole folder, with its workspace settings. That copy is read-only.
 
-Clearing the browser's data for `schem.ferromicro.org` removes what FerroSchem kept there. Save
+Clearing the browser's data for `schem.lunareda.org` removes what LunarSchem kept there. Save
 anything you need to a file first.
 
 AI service keys you enter in the web app are kept in memory only and are gone when you close the
@@ -40,7 +40,7 @@ page.
 
 Installed, the web app opens in its own window, has its own icon, and starts offline.
 
-- **On a computer:** open [schem.ferromicro.org](https://schem.ferromicro.org) and use your browser's
+- **On a computer:** open [schem.lunareda.org](https://schem.lunareda.org) and use your browser's
   **Install** option. It sits in the address bar or the browser's menu.
 - **On a phone or tablet:** open the site, open the browser's share or main menu, and choose
   **Add to Home Screen** or **Install app**.
@@ -51,7 +51,7 @@ list of installed apps.
 ## Updates
 
 The web app updates itself. When a new version is published, the next time you load the page it
-fetches the new files; reload once more, or close every FerroSchem window and open it again, to
+fetches the new files; reload once more, or close every LunarSchem window and open it again, to
 start the new version. Your files and settings stay.
 
 ## Library packs

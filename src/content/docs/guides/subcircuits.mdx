@@ -8,8 +8,8 @@ import make from "../../../assets/guides/make-subcircuit.webp";
 import made from "../../../assets/guides/subcircuit.webp";
 import symbol from "../../../assets/guides/symbol.webp";
 
-A subcircuit is a schematic that you place as one part on another sheet. It has two files with the same name: the schematic, such as `amp.fsch`,
-and its symbol, `amp.fsym`.
+A subcircuit is a schematic that you place as one part on another sheet. It has two files with the same name: the schematic, such as `amp.lsch`,
+and its symbol, `amp.lsym`.
 
 ## Make a symbol for a schematic
 
@@ -28,14 +28,14 @@ When a sheet gets crowded, move a part of it to a sheet of its own:
 1. Select the parts.
 2. Choose **Schematic > Make Subcircuit...** and give it a name.
 
-<Shot small src={make} alt="The dialog Subcircuit from 2 Parts, with the name mirror. It says that saving writes mirror.fsch and mirror.fsym beside this file." />
+<Shot small src={make} alt="The dialog Subcircuit from 2 Parts, with the name mirror. It says that saving writes mirror.lsch and mirror.lsym beside this file." />
 
-FerroSchem makes the sheet and the symbol, and joins them to the rest with net labels. Here the two upper transistors of an amplifier became
+LunarSchem makes the sheet and the symbol, and joins them to the rest with net labels. Here the two upper transistors of an amplifier became
 the block `mirror`:
 
 <Shot small src={made} alt="An amplifier whose two upper transistors are now one block named mirror, joined to the rest by net labels." />
 
-The circuit stays the same, and FerroSchem checks that before it changes anything. If it cannot keep it the same, it says why. The two new files
+The circuit stays the same, and LunarSchem checks that before it changes anything. If it cannot keep it the same, it says why. The two new files
 are written when you save.
 
 **Schematic > Dissolve Subcircuit** goes the other way: it puts the parts back in place of the block.
@@ -50,7 +50,7 @@ A change in a subcircuit is a change to its file, so it shows in every place tha
 
 ## Draw or change a symbol
 
-Open the `.fsym` file, or right-click a part and choose **Edit Symbol**. **File > New Symbol** starts an empty one.
+Open the `.lsym` file, or right-click a part and choose **Edit Symbol**. **File > New Symbol** starts an empty one.
 
 <Shot small src={symbol} alt="The symbol of an amplifier in the symbol editor: a box with the pins vin, vbias, vout, VDD and VSS." />
 
@@ -63,14 +63,14 @@ properties a new part starts with, and **Ordered Pins** gives the order of the p
 
 ### How a symbol finds its schematic or code
 
-- **Subcircuit schematic:** FerroSchem looks for a `schematic` property on the placed part first,
-  then a `schematic` property on the symbol itself, and otherwise a `.sch` or `.fsch` file with the
+- **Subcircuit schematic:** LunarSchem looks for a `schematic` property on the placed part first,
+  then a `schematic` property on the symbol itself, and otherwise a `.sch` or `.lsch` file with the
   same name as the symbol. Setting `default_schematic` to `ignore` turns off the same-name lookup.
 - **Verilog or VHDL block:** A symbol made from code has `type` set to `hdl`, with `hdl_module`
   naming the module or entity and `hdl_sources` naming its project-relative source file or files
   (for example `rtl/pwm.v`). That lets the symbol live in a different folder from its source.
 
-When you have a `.fsym` or `.sym` file open, clear the selection and check the **Inspector** under
+When you have a `.lsym` or `.sym` file open, clear the selection and check the **Inspector** under
 **Symbol Metadata** to see its `type` and properties (`schematic`, `hdl_module`, `hdl_sources`).
 
 :::caution
@@ -78,7 +78,7 @@ The order of the pins must be the same as in the model or subcircuit that the sy
 right.
 :::
 
-[File formats](/reference/file-formats/#fsch-and-fsym) shows such a file as text.
+[File formats](/reference/file-formats/#lsch-and-lsym) shows such a file as text.
 
 ## Next
 

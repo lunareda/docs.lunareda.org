@@ -1,15 +1,15 @@
 ---
-title: Read waveforms in FerroSignal
-description: Plot simulation results, open .raw, VCD and FST files, measure with cursors, and compare corners in FerroSignal.
+title: Read waveforms in LunarWave
+description: Plot simulation results, open .raw, VCD and FST files, measure with cursors, and compare corners in LunarWave.
 ---
 
 import Shot from "../../../components/Shot.astro";
 import shot from "../../../assets/guides/wave.webp";
 
-FerroSignal is FerroSchem's waveform viewer. It is built into FerroSchem and opens in the
+LunarWave is LunarSchem's waveform viewer. It is built into LunarSchem and opens in the
 **Waveforms** tab after a simulation. Press <kbd>Shift</kbd>+<kbd>W</kbd> to show or hide it.
 
-<Shot src={shot} alt="FerroSignal over the full window: three plots of a switching converter, two cursors with their readouts, and the list of signals." />
+<Shot src={shot} alt="LunarWave over the full window: three plots of a switching converter, two cursors with their readouts, and the list of signals." />
 
 ## What it plots
 
@@ -20,12 +20,12 @@ FerroSignal is FerroSchem's waveform viewer. It is built into FerroSchem and ope
 
 ## Open a results file
 
-FerroSignal also opens results that came from somewhere else:
+LunarWave also opens results that came from somewhere else:
 
 - ngspice `.raw` files, binary or text.
 - **VCD** and **FST** files, the value dumps that Verilog and VHDL simulators write.
 
-Open them from **Home > Start > FerroSignal**, with **Simulate > Open Waveform Files...**, or by
+Open them from **Home > Start > LunarWave**, with **Simulate > Open Waveform Files...**, or by
 dropping them on the window. You can pick several files at once. Each opens in a tab of its own,
 named after the file, in the same row as the schematics.
 
@@ -33,7 +33,7 @@ To compare two results in one plot, open one and add the other with the overlay 
 toolbar. To probe the nets of a schematic in results you already have, show the schematic and choose
 **Simulate > Import waveforms**: the file then takes the place of that schematic's own results.
 
-FerroSignal reads large files as a stream and keeps only the signals and samples it needs
+LunarWave reads large files as a stream and keeps only the signals and samples it needs
 to draw, so big runs open without running out of memory.
 
 ## Move around the plot
@@ -80,7 +80,7 @@ Type an expression in place of a signal name to plot a derived value, for exampl
 
 ## Compare corners
 
-When a simulation runs several corners, FerroSignal draws them over each other so you can see the
+When a simulation runs several corners, LunarWave draws them over each other so you can see the
 spread at a glance. See [Corners](/guides/simulation/#corners).
 
 ## On a phone
@@ -90,5 +90,5 @@ Pinch to zoom in time, and drag with one finger to pan or to move a cursor. See
 
 ## From Python
 
-FerroSchem's [Python package](/guides/python/#the-python-package) can drive FerroSchem from a
+LunarSchem's [Python package](/guides/python/#the-python-package) can drive LunarSchem from a
 script and turn simulation results into NumPy arrays for your own analysis.

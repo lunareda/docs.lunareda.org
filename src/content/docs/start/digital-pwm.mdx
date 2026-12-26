@@ -15,9 +15,9 @@ import layout from "../../../assets/tutorials/pwm/layout.webp";
 import link from "../../../assets/tutorials/pwm/link.webp";
 
 This tutorial makes a digital block without drawing a single gate. You write what it does in Verilog, test it, and
-FerroSchem turns it into a chip layout. The code is given, so you can follow along without knowing Verilog.
+LunarSchem turns it into a chip layout. The code is given, so you can follow along without knowing Verilog.
 
-<Shot src={layout} alt="FerroSchem with the finished layout of the block on the left, and on the right the Digital panel with the passed tests and the results of the layout run.">
+<Shot src={layout} alt="LunarSchem with the finished layout of the block on the left, and on the right the Digital panel with the passed tests and the results of the layout run.">
 What you will have at the end. Tap any picture to see it in full size.
 </Shot>
 
@@ -28,14 +28,14 @@ On macOS, use <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
 
 **You need:**
 
-- the FerroSchem desktop app
+- the LunarSchem desktop app
 - [Icarus Verilog](/toolchains/), to check and run the code
 - for the drawing in step 3: [Yosys](/toolchains/)
 - for the layout in step 6: [LibreLane](/guides/digital/#what-a-layout-needs) and the full SKY130 PDK, from
   [Download a PDK](/guides/pdks/#download-a-pdk)
 
 The finished design: [download my-pwm.zip](/examples/my-pwm.zip), or see it
-[on GitHub](https://github.com/ferromicro/docs.ferromicro.org/tree/main/examples/my-pwm). Unpack it and open the folder with
+[on GitHub](https://github.com/lunareda/docs.lunareda.org/tree/main/examples/my-pwm). Unpack it and open the folder with
 **Home > Workspace > Open Workspace...**, to compare it with yours or to skip a part. It also holds the files of the
 [mixed tutorial](/start/mixed-led-driver/), which goes on from here.
 
@@ -86,7 +86,7 @@ endmodule
 `count` goes from 0 to 15 and starts again. `out` is high while `count` is below `level`. So with a `duty` of 4, the output is
 high for 4 of every 16 clock periods. A new `duty` is taken only when a round is over, so no pulse is cut short.
 
-FerroSchem checks the code each time you pause. Try it: delete the `;` at the end of line 15.
+LunarSchem checks the code each time you pause. Try it: delete the `;` at the end of line 15.
 
 <Shot src={error} alt="The editor with pwm.v. Line 16 is marked red, because the semicolon before it is missing." />
 
@@ -95,7 +95,7 @@ The mark is on line 16, because only there is it clear that something is missing
 
 ## 3. See it as a drawing
 
-Press **Schematic** above the code. FerroSchem draws what the code means:
+Press **Schematic** above the code. LunarSchem draws what the code means:
 
 <Shot src={schematic} alt="The right half of the drawing: a comparison with 15, the level register, a less-than comparison and the output register.">
 The right half of the drawing.
@@ -150,7 +150,7 @@ endmodule
 
 It tries all 16 values of `duty` and counts how long the output is high. When a count is wrong, it reports an error.
 
-Save it and press **Run** above the code. The waveforms open in FerroSignal:
+Save it and press **Run** above the code. The waveforms open in LunarWave:
 
 <Shot src={wave} alt="Waveforms of the test. The pulses of out get wider each time duty goes up." />
 
@@ -172,7 +172,7 @@ easy to miss in the waveforms. Change it back before you go on.
 
 ## 6. Make the layout
 
-Now FerroSchem turns the code into a chip layout. Open **Layout** in the Digital panel:
+Now LunarSchem turns the code into a chip layout. Open **Layout** in the Digital panel:
 
 1. Choose `pwm` as the **Module**.
 2. Leave the **Clock** at `clk` and the **Period (ns)** at `20`. The clock then runs at 50 MHz.
@@ -211,5 +211,5 @@ You have written a block, tested every case of it, and made a layout that passes
 
 - [Mixed: Verilog and transistors in one chip](/start/mixed-led-driver/): give this block an output stage of transistors
 - [Verilog and VHDL](/guides/digital/): all the tools and keys, and tests in Python
-- [Read waveforms in FerroSignal](/guides/ferrosignal/)
-- A bigger one: [pwm-controller](https://github.com/ferromicro/ferroschem-examples/tree/main/pwm-controller), three such blocks that drive a colour LED
+- [Read waveforms in LunarWave](/guides/lunarwave/)
+- A bigger one: [pwm-controller](https://github.com/lunareda/lunarschem-examples/tree/main/pwm-controller), three such blocks that drive a colour LED
