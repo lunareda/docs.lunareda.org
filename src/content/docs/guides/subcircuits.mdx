@@ -61,6 +61,18 @@ Open the `.fsym` file, or right-click a part and choose **Edit Symbol**. **File 
 With nothing selected, the Inspector shows what the netlist needs. **SPICE format** is the line that the part becomes, **template** holds the
 properties a new part starts with, and **Ordered Pins** gives the order of the pins.
 
+### How a symbol finds its schematic or code
+
+- **Subcircuit schematic:** FerroSchem looks for a `schematic` property on the placed part first,
+  then a `schematic` property on the symbol itself, and otherwise a `.sch` or `.fsch` file with the
+  same name as the symbol. Setting `default_schematic` to `ignore` turns off the same-name lookup.
+- **Verilog or VHDL block:** A symbol made from code has `type` set to `hdl`, with `hdl_module`
+  naming the module or entity and `hdl_sources` naming its project-relative source file or files
+  (for example `rtl/pwm.v`). That lets the symbol live in a different folder from its source.
+
+When you have a `.fsym` or `.sym` file open, clear the selection and check the **Inspector** under
+**Symbol Metadata** to see its `type` and properties (`schematic`, `hdl_module`, `hdl_sources`).
+
 :::caution
 The order of the pins must be the same as in the model or subcircuit that the symbol stands for. A symbol made with **Make Symbol** has it
 right.

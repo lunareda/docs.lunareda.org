@@ -150,7 +150,9 @@ When something is missing, the panel says what it is.
 has the modules of all your sources. Testbenches are left out: they have no ports.
 
 To see a block's source, descend into it as into a subcircuit, or right-click it and choose
-**Show in Source**.
+**Show in Source**. The symbol stores its module name and project-relative source path in its
+`hdl_module` and `hdl_sources` properties, which you can check in the **Inspector** when the
+`.fsym` file is open with nothing selected.
 
 When the module has a finished layout, its symbol gets supply pins too. The block can then be part
 of a chip: [LVS](/guides/layout/) with Netgen compares the block's inside as well, against the netlist from
