@@ -12,7 +12,7 @@ export default defineConfig({
       title: "LunarEDA docs",
       description: "How to install and use LunarSchem, with LunarWave and LunarLayout.",
       logo: { light: "./src/assets/logo-light.svg", dark: "./src/assets/logo-dark.svg", replacesTitle: false },
-      favicon: "/favicon.svg",
+      favicon: "/lunareda-favicon.svg",
       customCss: ["./src/styles/oxide.css"],
       components: {
         Footer: "./src/components/Footer.astro",
