@@ -118,6 +118,26 @@ The IHP transistor models are written in Verilog-A. ngspice needs them compiled 
 [OpenVAF](/toolchains/) first; the IHP PDK's own instructions show how.
 :::
 
+### IHP transistors on a Mac
+
+An installed IHP PDK may hold models compiled for Linux, which a Mac cannot load. Compile them again:
+
+1. Get the macOS package of OpenVAF-Reloaded, `openvaf-r`, from the project's releases.
+2. In version 24.0.2 the libraries in that package have a broken signature, and macOS ends the program
+   with `Killed: 9`. In the unpacked folder, sign them again:
+
+   ```sh
+   codesign --force --sign - lib/*.dylib
+   ```
+
+3. Put the package's `bin` folder on your `PATH` and run the PDK's script. It replaces the files in
+   `libs.tech/ngspice/osdi`, so copy that folder first if you share the PDK with a Linux machine.
+
+   ```sh
+   cd "$PDK_ROOT/ihp-sg13g2/libs.tech/verilog-a"
+   ./openvaf-compile-va.sh
+   ```
+
 ## Large PDK symbols
 
 Some PDK helper symbols, such as SKY130's corner block, are large and have no pins. **View >
