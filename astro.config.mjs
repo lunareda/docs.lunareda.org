@@ -85,6 +85,7 @@ export default defineConfig({
             { label: "Command line", slug: "reference/cli" },
             { label: "Commands", slug: "reference/commands" },
             { label: "File formats", slug: "reference/file-formats" },
+            { label: "PDK compatibility", slug: "reference/pdk-compatibility" },
             { label: "Licences and privacy", slug: "reference/about" },
           ],
         },
