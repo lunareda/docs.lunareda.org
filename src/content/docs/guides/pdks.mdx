@@ -100,13 +100,16 @@ lunarschem-cli netlist $X/sky130_tests/test_nmos.sch --rcfile $X/xschemrc --lib 
 
 ## Simulate across corners
 
-Give each corner a name, a temperature and the section of the model file to use:
+Give each corner a name, a temperature and the section of the model file to use. In the folder of
+[my-amp.zip](/examples/my-amp.zip):
 
 ```sh
-lunarschem-cli sim my_testbench.sch --rcfile $X/xschemrc --lib $X --tran 100n 30u \
+lunarschem-cli sim designs/tb_amp.lsch --tran 1n 2u \
   --corner tt:27:tt --corner ff:-40:ff --corner ss:125:ss \
-  --signal "v(out)" --plot corners.svg
+  --signal "v(vout)" --plot corners.svg
 ```
+
+For a design that uses the PDK's `xschemrc`, add `--rcfile $X/xschemrc --lib $X` as above.
 
 LunarWave draws the corners over each other. Section names differ between PDKs: look in the PDK's model
 library for the ones yours has.

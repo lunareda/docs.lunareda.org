@@ -214,21 +214,24 @@ In the web app, open the layouts first. Extracting needs the
 
 ## On the command line
 
+These commands run in the folder of [my-amp.zip](/examples/my-amp.zip), a small SKY130 amplifier with its
+layout.
+
 ### Look at a layout
 
 ```sh
-lunarschem-cli layout inspect inv.gds --pdk sky130A
-lunarschem-cli layout render inv.gds --pdk sky130A -o inv.png
+lunarschem-cli layout inspect designs/amp.gds --pdk sky130A
+lunarschem-cli layout render designs/amp.gds --pdk sky130A -o amp.png
 ```
 
-`inspect` lists the cell's size and layers, and `--cells` lists every cell in the file. `render` draws a
+`inspect` lists the cell's size and layers, and with `--cells` every cell in the file. `render` draws a
 cell to PNG or SVG. For a file with many cells, pick one with `--cell <name>`.
 
 ### DRC
 
 ```sh
-lunarschem-cli drc inv.gds --pdk sky130A
-lunarschem-cli drc inv.mag --pdk sky130A --tool magic --render drc.png
+lunarschem-cli drc designs/amp.gds --pdk sky130A
+lunarschem-cli drc designs/amp.gds --pdk sky130A --tool magic --render drc.png
 ```
 
 KLayout is the default for GDSII files and Magic for `.mag` files. The two tools do not check
@@ -238,8 +241,8 @@ violations marked.
 ### LVS
 
 ```sh
-lunarschem-cli lvs comparator.mag comparator.sch --pdk sky130A
-lunarschem-cli lvs comparator.gds comparator.sch --pdk gf180mcuD --tool klayout
+lunarschem-cli lvs designs/amp.gds designs/amp.lsch --pdk sky130A
+lunarschem-cli lvs designs/amp.gds designs/amp.lsch --pdk sky130A --tool klayout
 ```
 
 With the default, Magic works out the circuit from the layout, LunarSchem writes the netlist of the
@@ -262,9 +265,9 @@ For parts that exist only for simulation, such as an estimated wire capacitor, s
 ### Extraction
 
 ```sh
-lunarschem-cli pex ringosc.mag --pdk sky130A -o ringosc_pex.spice
-lunarschem-cli pex ringosc.mag --pdk sky130A --testbench tb.sch --tran 10p,120n \
-  --signals "v(out)" --plot before_after.svg
+lunarschem-cli pex designs/amp.gds --pdk sky130A -o amp_pex.spice
+lunarschem-cli pex designs/amp.gds --pdk sky130A --testbench designs/tb_amp.lsch --tran 1n,2u \
+  --signals "v(vout)" --plot before_after.svg
 ```
 
 The first command writes a netlist with the wires' capacitance. The second simulates your testbench with
