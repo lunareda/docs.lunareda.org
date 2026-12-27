@@ -1,0 +1,35 @@
+# The pages and headings of this site that LunarSchem links to, from the app itself.
+# `npm run check` fails when one is gone. When a page moves, leave a redirect at its old
+# address (`redirects` in astro.config.mjs): installed versions of the app keep the old links,
+# so lines are only added here, from LunarSchem's crates/ui-egui/assets/docs-pages.txt.
+/
+/guides/agents/
+/guides/pdks/
+/toolchains/
+/toolchains/linux/
+/toolchains/linux/#cocotb
+/toolchains/linux/#layout-tools
+/toolchains/linux/#librelane
+/toolchains/linux/#ngspice
+/toolchains/linux/#verible
+/toolchains/linux/#verilog-a-and-c-models
+/toolchains/linux/#verilog-and-vhdl
+/toolchains/linux/#yosys
+/toolchains/macos/
+/toolchains/macos/#cocotb
+/toolchains/macos/#layout-tools
+/toolchains/macos/#librelane
+/toolchains/macos/#ngspice
+/toolchains/macos/#verible
+/toolchains/macos/#verilog-a-and-c-models
+/toolchains/macos/#verilog-and-vhdl
+/toolchains/macos/#yosys
+/toolchains/web/
+/toolchains/web/#start-the-bridge
+/toolchains/windows/
+/toolchains/windows/#layout-tools
+/toolchains/windows/#librelane
+/toolchains/windows/#ngspice
+/toolchains/windows/#verilog-a-and-c-models
+/toolchains/windows/#verilog-and-vhdl
+/toolchains/windows/#yosys

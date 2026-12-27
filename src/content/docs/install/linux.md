@@ -64,6 +64,17 @@ sudo apt install libgtk-3-0 libxkbcommon-x11-0 libgl1
 sudo dnf install gtk3 libxkbcommon-x11 mesa-libGL
 ```
 
+The windows for opening and saving files come from your desktop (`xdg-desktop-portal`). GNOME, KDE and other
+full desktops have it. When nothing opens after **Open File...**, which can happen with a bare window manager,
+install the small program that LunarSchem uses instead:
+
+```sh
+# Debian and Ubuntu
+sudo apt install zenity
+# Fedora
+sudo dnf install zenity
+```
+
 To run `lunarschem-cli` from anywhere, open **Preferences > Tools** and click **Add lunarschem-cli to the
 terminal**, or link it into a folder on your `PATH` yourself:
 

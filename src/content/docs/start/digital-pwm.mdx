@@ -48,7 +48,7 @@ The finished design: [download my-pwm.zip](/examples/my-pwm.zip), or see it
 
 <Shot small src={newWorkspace} alt="The New Workspace window: new subfolder my-pwm, Digital, and SKY130 as the PDK." />
 
-The new workspace holds a small counter with its test, as an example to look at. Yours goes beside it.
+The new workspace starts with three empty folders ready for your design:
 
 - `rtl/` is for the design. RTL (register transfer level) is the usual name for Verilog that becomes hardware.
 - `tb/` is for the tests.
@@ -161,7 +161,7 @@ Save it and press **Run** above the code. The waveforms open in LunarWave:
 The **Digital** panel opened with the run. If you closed it, choose **View > Digital Sources**. Under **Tests**, press
 **Run All**:
 
-<Shot src={tests} alt="The Digital panel: tb_counter and tb_pwm have both passed." />
+<Shot src={tests} alt="The Digital panel with tb_pwm passed." />
 
 To see what a failure looks like, change `count < level` to `count <= level` in `pwm.v`, and run them again:
 

@@ -294,4 +294,7 @@ Every option is in the [command-line reference](/reference/cli/#drc-lvs-and-pex)
   one cannot match through Magic and Netgen. Use `--tool klayout` for it.
 - Magic can report `rpm.1` for SKY130's narrow poly resistors although they keep to the rules. If
   KLayout reports no violation there, it is a false alarm.
+- The resistance of the wires needs a cell whose ground is one of its pins. In a cell without one, such as
+  `bias` of the two-stage op-amp example, Magic loses connections while it works out the resistance, and LunarSchem
+  says so. Extract such a cell without **Wire resistance too**.
 - The GF180MCU rule deck for KLayout needs KLayout 0.30 or newer.

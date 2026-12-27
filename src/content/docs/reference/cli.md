@@ -64,6 +64,7 @@ the design from a run that failed:
 | `erc` | No errors | Errors found, or the check could not run | |
 | `check`, `doctor`, `lock --check` | Fine | Problems found | |
 | `test` | Every testbench passed | One failed, or could not run | |
+| `sim` | The run reached its end | It could not run, or ngspice broke it off. The results until then are still written | |
 | `drc`, `lvs` | Clean, or a match | The check did not finish | Violations, or a mismatch |
 | `pex` | Done | The extraction is not complete | |
 | `hdl lint`, `sim`, `test`, `layout` | Passed | Could not run | Errors in the code, a failed test, or a layout with problems |
@@ -556,7 +557,7 @@ They read `.gds` and `.mag` files. Options for all three:
 | `--tool netgen\|klayout` | Magic and Netgen (the default), or the PDK's KLayout LVS deck, which needs a `.gds` file. |
 | `--schematic-cell <name>` | The schematic's cell, when its name differs from the layout's, or when you name a testbench. Use the testbench when only its supply symbol makes a net such as `VDD` global. |
 | `--include <file.spice>` | More SPICE files with subcircuits the netlist uses. Repeat it for more. |
-| `--black-box <cell>` | Compare this cell by its pins only. Repeat it for more. |
+| `--black-box <cell>` | Accept that this cell has no circuit in any file and only its pins are compared. Repeat it for more. |
 | `--deck-option <name=value>` | A setting for the KLayout deck. |
 | `--max-differences <n>` | Most differences to list, 100 unless set. |
 | `--layout-netlist <out.spice>` | Keep the netlist found in the layout. |
@@ -586,7 +587,8 @@ They read `.gds` and `.mag` files. Options for all three:
 
 ### mcp
 
-Run LunarSchem as an MCP server for an AI agent. See [Use your own AI agent](/guides/agents/).
+Run LunarSchem as an MCP server for an AI agent. See [Use your own AI agent](/guides/agents/) and the
+[tools it gets](/reference/mcp-tools/).
 
 ```sh
 lunarschem-cli mcp

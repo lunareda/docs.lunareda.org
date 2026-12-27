@@ -9,7 +9,8 @@ import shot from "../../../assets/guides/assistant.webp";
 
 LunarSchem has no model and no key of its own. You bring the agent. Every AI feature can be
 switched off with **Show AI features** in **Preferences > AI** (<kbd>Ctrl</kbd>+<kbd>,</kbd>); when
-it is off, no AI control shows, and no key or address is touched.
+it is off, no AI control shows, and no key or address is touched. One thing still shows: an edit of an agent that you connected
+yourself, while it waits for your approval.
 
 <Shot src={shot} alt="The AI Assistant panel beside an amplifier, with a proposed change to two transistors that waits to be approved or rejected." />
 
@@ -83,7 +84,7 @@ lines as its arguments:
 | Arguments | What the agent works on |
 | --- | --- |
 | `mcp` | Files. The agent opens and saves them itself, with the app closed. Start the agent in your project's folder. |
-| `mcp --connect --assistant` | The schematic you have open in the desktop app, under the [assistant's limits](#what-the-assistant-cannot-do). In Review mode each edit waits for your approval. |
+| `mcp --connect --assistant` | The schematic you have open in the desktop app, under the [assistant's limits](#what-the-assistant-cannot-do). In Review mode each edit waits for your approval; a button at the top right shows how many wait. |
 
 Many agents read these settings from a file like this one:
 
@@ -104,7 +105,8 @@ your approval. The connection is local, only your user account can read it, and 
 
 ### What the agent sees
 
-An agent gets 20 tools, and through them every [command](/reference/commands/) of LunarSchem:
+An agent gets 20 tools, and through them every [command](/reference/commands/) of LunarSchem. [MCP tools](/reference/mcp-tools/)
+explains each one:
 
 | Tools | What they do |
 | --- | --- |
