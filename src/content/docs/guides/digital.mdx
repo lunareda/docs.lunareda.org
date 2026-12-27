@@ -36,8 +36,8 @@ See [Toolchains](/toolchains/). **Preferences > Tools** shows what LunarSchem fo
 ## Start a digital workspace
 
 Choose **File > New Workspace...** and pick **Digital**, or **Mixed** for digital and analog
-together. The new folder has a counter in `rtl/`, a testbench in `tb/`, and settings for its layout,
-so everything below can be tried at once. On the command line:
+together. The new folder starts with empty `rtl/`, `tb/`, and `layout/` folders and `[digital]`
+settings ready for your sources. On the command line:
 
 ```sh
 lunarschem-cli new my-block --kind digital --pdk sky130A

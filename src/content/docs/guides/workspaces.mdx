@@ -21,8 +21,9 @@ the path to a tool. It stays out of version control. YAML works too: `lunarschem
 - **On the command line:**
 
   ```sh
-  lunarschem-cli new my-chip --pdk sky130A   # a new folder with designs/, a .gitignore and CI checks
-  lunarschem-cli new my-block --kind digital  # one for Verilog: rtl/, tb/ and a counter to start from
+  lunarschem-cli new my-chip --pdk sky130A   # analog: designs/, tb/, layout/, .gitignore and CI checks
+  lunarschem-cli new my-block --kind digital  # digital: empty rtl/, tb/ and layout/ folders
+  lunarschem-cli new my-soc --kind mixed      # mixed: designs/, rtl/, tb/ and layout/ folders
   lunarschem-cli init                         # a lunarschem.toml in the folder you are in
   ```
 
