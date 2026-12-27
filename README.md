@@ -82,6 +82,8 @@ system, and drop the mark once it has.
 
 </details>
 
+Every push to `main` builds the site and publishes it with GitHub Pages at [docs.lunareda.org](https://docs.lunareda.org).
+
 ## Licence
 
 - **Text, code samples and pictures** in `src/content/docs/`: [CC BY 4.0](LICENSE-CONTENT). Credit "LunarEDA" and link to
