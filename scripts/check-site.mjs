@@ -1,7 +1,8 @@
 // Checks the built site in dist/ after `astro build`:
 //  - every internal link and anchor points at something that exists,
 //  - no page loads anything from another host (fonts, scripts and styles are all ours),
-//  - each page's HTML stays under the page budget.
+//  - each page's HTML stays under the page budget,
+//  - every page and heading that LunarSchem links to is here (lunarschem-pages.txt).
 // Run with `npm run check`. Exits 1 on any problem.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative, extname } from "node:path";
@@ -68,6 +69,18 @@ for (const page of pages) {
     .filter((p) => existsSync(p))
     .reduce((sum, p) => sum + statSync(p).size, 0);
   console.log(`${rel.padEnd(36)} ${String(size).padStart(7)} B html  ${String(extra).padStart(6)} B css+js`);
+}
+
+const appLinks = readFileSync(new URL("./lunarschem-pages.txt", import.meta.url), "utf8")
+  .split("\n")
+  .filter((line) => line.startsWith("/"));
+for (const href of appLinks) {
+  const [path, frag] = href.split("#");
+  const file = join(DIST, path, "index.html");
+  if (!existsSync(file)) problems.push(`LunarSchem links to a page that is gone: ${href}`);
+  else if (frag && !new Set(attrs(readFileSync(file, "utf8"), "[a-z0-9]+", "id")).has(frag)) {
+    problems.push(`LunarSchem links to a heading that is gone: ${href}`);
+  }
 }
 
 for (const p of problems) console.log(p);

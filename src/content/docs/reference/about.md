@@ -6,7 +6,7 @@ description: LunarSchem's licence, the third-party software it includes, what it
 ## Home > About
 
 **Home > About** in the app shows the version, the copyright, the licence's no-warranty notice and
-links to the source and the issue tracker. Three sections fold open below:
+links to the documentation, the website, the source and the issue tracker. Three sections fold open below:
 
 - **Licence:** the full text of the GNU General Public License.
 - **Third-Party Software:** every library and bundled file that ships with LunarSchem, each with its

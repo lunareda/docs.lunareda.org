@@ -35,7 +35,7 @@ You need Node 22.23.4 or newer.
 ```sh
 npm ci
 npm run dev      # local preview with live reload
-npm run check    # build, then check links, outside hosts and page sizes
+npm run check    # build, then check links, the pages LunarSchem links to, outside hosts and page sizes
 ```
 
 Run `npm run check` before you send a change. The site is built with [Astro](https://astro.build/) and
@@ -59,7 +59,8 @@ Run `npm run check` before you send a change. The site is built with [Astro](htt
 - `src/assets/tutorials/` and `src/assets/guides/` hold the pictures, taken in the desktop app.
 - `astro.config.mjs` holds the sidebar. Add a new page there too.
 - `src/styles/oxide.css` sets the colours for the dark and light themes.
-- `scripts/check-site.mjs` checks the built site.
+- `scripts/check-site.mjs` checks the built site. `scripts/lunarschem-pages.txt` lists the pages and headings that the app
+  links to: when one of them moves, leave a redirect at its old address.
 
 </details>
 
