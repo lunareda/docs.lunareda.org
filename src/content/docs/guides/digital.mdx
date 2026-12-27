@@ -200,15 +200,17 @@ drawing a schematic from Verilog and making a layout need the desktop app or the
 
 ## From the command line
 
+These commands run in the folder of [my-pwm.zip](/examples/my-pwm.zip):
+
 ```sh
 lunarschem-cli hdl sources                       # the Verilog and VHDL files of the project
 lunarschem-cli hdl lint                          # compile and list the problems
 lunarschem-cli hdl test                          # run every testbench: pass or fail
-lunarschem-cli hdl sim tb_counter.v counter.v --dump fst
+lunarschem-cli hdl sim tb/tb_counter.v rtl/counter.v
 lunarschem-cli hdl format rtl/counter.v          # needs Verible
 lunarschem-cli hdl layout                        # Verilog to a finished layout
 lunarschem-cli hdl draw --module counter         # a schematic from Verilog; needs Yosys
-lunarschem-cli netlist counter.sch --format verilog -o counter.v
+lunarschem-cli netlist counter.lsch --format verilog  # that schematic as Verilog again
 ```
 
 See [Command line](/reference/cli/#hdl) for every option.

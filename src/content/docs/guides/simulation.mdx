@@ -96,8 +96,10 @@ results of all corners over each other.
 
 <Shot src={corners} alt="The step response of an amplifier at several corners, drawn over each other." />
 
+On the command line, in the folder of [my-amp.zip](/examples/my-amp.zip):
+
 ```sh
-lunarschem-cli sim amp.sch --tran 1n 2u --corner tt:27:tt --corner ss:125:ss --corner ff:-40:ff --plot amp.svg
+lunarschem-cli sim designs/tb_amp.lsch --tran 1n 2u --corner tt:27:tt --corner ss:125:ss --corner ff:-40:ff --plot amp.svg
 ```
 
 ## Parts and models
@@ -145,12 +147,13 @@ change the `.va` file, or on another computer, compile it again and use the new 
 ## From the command line
 
 The `sim` command runs any analysis without opening the app and can save a plot, the raw
-results or the netlist it ran:
+results or the netlist it ran. These use [inverter.lsch](/examples/inverter.lsch), where `V2` drives the
+input:
 
 ```sh
-lunarschem-cli sim inverter.sch --dc vin 0 1.8 0.01 --signal "v(out)" --plot transfer.png
-lunarschem-cli sim amp.sch --ac dec 20 1 1G --raw-out amp.raw
-lunarschem-cli sim --raw amp.raw --signal "v(out)" --plot bode.svg
+lunarschem-cli sim inverter.lsch --dc V2 0 1.8 0.01 --signal "v(out)" --plot transfer.png
+lunarschem-cli sim inverter.lsch --tran 0.02n 20n --raw-out inverter.raw
+lunarschem-cli sim --raw inverter.raw --signal "v(out)" --plot inverter.svg
 ```
 
 See [Command line](/reference/cli/#sim) for every option.
