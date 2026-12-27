@@ -589,6 +589,7 @@ They read `.gds` and `.mag` files. Options for all three:
 Run LunarSchem as an MCP server for an AI agent. See [Use your own AI agent](/guides/agents/).
 
 ```sh
+lunarschem-cli mcp
 lunarschem-cli mcp --open inverter.lsch
 lunarschem-cli mcp --connect
 lunarschem-cli mcp --connect --assistant
@@ -596,7 +597,7 @@ lunarschem-cli mcp --connect --assistant
 
 | Option | What it does |
 | --- | --- |
-| `--open <file>` | Work on this file. `mcp <file>` does the same. Without a file it starts empty. |
+| `--open <file>` | Work on this file. `mcp <file>` does the same. Without a file, the agent opens files itself, and the workspace of the current folder is used. |
 | `--connect` | Work on the schematic open in the desktop app. |
 | `--connect-session <file>` | Like `--connect`, with the app's session file. |
 | `--addr <host:port> --token <token>` | Like `--connect`, with the app's address and token. |
