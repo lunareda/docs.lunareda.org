@@ -23,7 +23,7 @@ Rules for anyone, person or agent, who changes these docs.
 - xschem: say only that LunarSchem is not affiliated with the xschem project. Do not name people.
 - Write for people who use the app: plain words, short steps, one idea per paragraph.
 
-- `reference/pdk-compatibility.md` (still to be written) reports check results. Change its numbers only from a run of
+- `reference/pdk-compatibility.md` reports check results. Change its numbers only from a run of
   lunarschem's `scripts/pdk-checks/`, and give the date and version measured.
 
 ## Speed and access

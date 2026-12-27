@@ -29,6 +29,9 @@ LunarSchem writes a SPICE netlist of your schematic, runs it through
 2. Press <kbd>F5</kbd> to run it.
 3. The results open in the **Waveforms** tab. <kbd>Shift</kbd>+<kbd>W</kbd> shows or hides it.
 
+On the desktop, the waveforms of a long run are drawn while ngspice is still working, and **Stop** ends it.
+The browser shows them when the run has finished.
+
 <Shot small src={analysis} alt="The simulation dialog: Transient with a stop time of 20n, the other fields on auto." />
 
 Leave the other fields on **auto** unless you have a reason to change them. If the run would be much too long for a clock in your circuit, the
@@ -101,6 +104,9 @@ for you after each run.
 To compare corners, give each one a name, a temperature and the model section to use. In the app
 they are under **Corners** in **Simulate > Setup & Log**, with **Run Corners**. LunarWave draws the
 results of all corners over each other.
+
+The desktop app and the command line run several corners at once. In the app, the first corner is drawn while it
+runs and each of the others is added when it finishes. `lunarschem-cli test` also runs testbenches side by side.
 
 <Shot src={corners} alt="The step response of an amplifier at several corners, drawn over each other." />
 

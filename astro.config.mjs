@@ -88,6 +88,7 @@ export default defineConfig({
             { label: "Commands", slug: "reference/commands" },
             { label: "MCP tools", slug: "reference/mcp-tools" },
             { label: "File formats", slug: "reference/file-formats" },
+            { label: "PDK compatibility", slug: "reference/pdk-compatibility" },
             { label: "Licences and privacy", slug: "reference/about" },
           ],
         },
