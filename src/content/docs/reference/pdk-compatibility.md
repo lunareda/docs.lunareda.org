@@ -3,8 +3,9 @@ title: PDK compatibility
 description: What was checked with the SKY130, GF180MCU and IHP SG13G2 PDKs, what works, and what does not.
 ---
 
-These are measured results for LunarSchem 0.1.0 with LunarLayout 0.5.0, run on **26 December 2026** on a Mac with
-Apple silicon. The checks were not run on Linux, Windows or in the web app, so this page says nothing about them.
+These are measured results for LunarSchem 0.1.0 with LunarLayout 0.5.3, run on **27 and 28 December 2026** on a
+Mac with Apple silicon. The checks were not run on Linux, Windows or in the web app, so this page says nothing
+about them.
 
 | PDK | Version |
 | --- | --- |
@@ -29,67 +30,140 @@ is SKY130 `tb_ft_test_2`; the difference is not explained yet.
 
 ## Layout checks on the examples
 
-31 of 32 checks on example designs gave the expected result: DRC, LVS, extraction and simulation, with faults put
-in on purpose for DRC and LVS to find.
+36 of 36 checks on example designs gave the expected result: DRC, LVS, extraction and simulation, with faults put
+in on purpose for DRC and LVS to find. The GF180MCU rules for KLayout need Ruby 3, so those ran in a container.
 
-The one that did not is **GF180MCU DRC with the PDK's KLayout rules**. Those rules need KLayout with Ruby 3, and
-the KLayout tested has Ruby 2.6. LunarSchem reports the run as not finished. Use Magic for DRC, or a KLayout build
-with Ruby 3, which was not tested.
+## Does the app report what the tools report?
+
+On a sample of cells from each library, Magic, KLayout and Netgen were also run by themselves, without
+LunarSchem, on the same files.
+
+| Check | Same result | Sampled |
+| --- | ---: | ---: |
+| DRC with Magic | 461 | 466 |
+| DRC with KLayout | 463 | 463 |
+| LVS | 197 | 199 |
+| Extraction, including the number of devices | 448 | 466 |
+
+The 25 that differ:
+
+- **16 bipolar and RF device cells (extraction).** Magic treats the whole cell as one device and writes no
+  netlist by itself. LunarSchem writes one that lists the device.
+- **2 large SRAM cells (extraction).** LunarSchem extracts the cell as one flat circuit; the direct run keeps its
+  hierarchy, and the device counts differ. For the IHP cell, LunarSchem's count of 7,341 NMOS and 5,176 PMOS is
+  the count in the PDK's own netlist.
+- **5 very small SRAM cells (DRC).** The direct run found the cell empty; LunarSchem checked it.
+- **SKY130 `top_hvclamp` (LVS).** It matches when the layout is flattened, which LunarSchem tries and the direct
+  run does not.
+- **SKY130 SRAM `bank` (LVS).** The script that runs the checks stopped it at its time limit. Run alone, it reports
+  a mismatch, as the direct run does.
+
+Where both give the same result, that result can still be wrong: the two use the same tools and PDK files. The
+limits found so far are listed [below](#known-limits).
 
 ## Every cell of the PDKs
 
-23,992 runs of DRC (with Magic), extraction and LVS (Magic and Netgen) on the cells the PDKs ship, each cell on
-its own, with 13 checks side by side. Single devices have no netlist, so LVS leaves them out. A check that reached 600 seconds was run again with
-1800 seconds.
+34,852 runs of DRC (Magic and KLayout), extraction and LVS (Magic and Netgen) on the cells the PDKs ship, each
+cell on its own. Cells whose drawing is only in the GDSII file were checked from that file.
 
-A count below says what a check reported for a cell. It does not say that the cell or the tool is right.
+In each table every cell is counted in one row only, so a column adds up to its total. A count says what a check
+reported for a cell. It does not say that the cell or the tool is right.
 
-### DRC
+### DRC with Magic
 
-| PDK | Cells | Clean | Violations | Only in GDS | Empty | Time limit |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| SKY130 | 4,058 | 369 | 622 | 3,065 | 2 | 0 |
-| GF180MCU | 6,386 | 2,791 | 294 | 3,298 | 3 | 0 |
-| IHP SG13G2 | 521 | 160 | 337 | 0 | 13 | 11 |
+| Result | SKY130 | GF180MCU | IHP SG13G2 |
+| --- | ---: | ---: | ---: |
+| No violations | 1,549 | 5,846 | 166 |
+| Violations reported | 2,501 | 532 | 343 |
+| Not finished: Magic had to change shapes while reading | 4 | 0 | 0 |
+| Not checked: the cell is empty | 4 | 8 | 1 |
+| No result: time limit reached | 0 | 0 | 11 |
+| **Total cells** | **4,058** | **6,386** | **521** |
+
+Magic skipped shapes on layers it does not know in 35 of the SKY130 and 220 of the IHP cells. They are counted
+above, but those shapes were not checked.
+
+### DRC with KLayout
+
+| Result | SKY130 | GF180MCU | IHP SG13G2 |
+| --- | ---: | ---: | ---: |
+| No violations | 3,491 | 7 | 293 |
+| Violations reported | 466 | 6,375 | 227 |
+| Failed: KLayout stopped with an error | 0 | 0 | 1 |
+| Not run: no GDSII drawing of the cell, or the cell is empty | 101 | 4 | 0 |
+| **Total cells** | **4,058** | **6,386** | **521** |
 
 ### Extraction
 
-| PDK | Cells | Netlist written | No devices | Only in GDS | Empty | No netlist | Time limit |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SKY130 | 4,058 | 743 | 248 | 3,065 | 2 | 0 | 0 |
-| GF180MCU | 6,386 | 1,598 | 1,487 | 3,298 | 3 | 0 | 0 |
-| IHP SG13G2 | 521 | 463 | 42 | 0 | 13 | 1 | 2 |
+| Result | SKY130 | GF180MCU | IHP SG13G2 |
+| --- | ---: | ---: | ---: |
+| Netlist extracted | 2,844 | 2,635 | 462 |
+| Nothing to extract: no devices | 1,206 | 3,742 | 52 |
+| Not finished: Magic had to change shapes while reading | 4 | 0 | 0 |
+| Not extracted: the cell is empty | 4 | 8 | 1 |
+| Failed: Magic wrote no netlist | 0 | 1 | 1 |
+| No result: time limit reached | 0 | 0 | 5 |
+| **Total cells** | **4,058** | **6,386** | **521** |
 
 ### LVS
 
-| PDK | Cells | Match | Mismatch | No devices | Only in GDS | Other error | Time limit |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SKY130 | 899 | 495 | 33 | 19 | 350 | 0 | 2 |
-| GF180MCU | 705 | 555 | 107 | 21 | 19 | 3 | 0 |
-| IHP SG13G2 | 458 | 159 | 282 | 10 | 0 | 0 | 7 |
+LVS runs where the PDK ships a netlist for the cell.
 
-## What the results mean
+| Result | SKY130 | GF180MCU | IHP SG13G2 |
+| --- | ---: | ---: | ---: |
+| Match | 603 | 561 | 159 |
+| Mismatch | 264 | 111 | 270 |
+| Nothing to compare: no devices | 31 | 33 | 18 |
+| No result: time limit reached | 1 | 0 | 11 |
+| **Total cells** | **899** | **705** | **458** |
 
-**Only in GDS.** The PDK's Magic file holds no shapes for some cells; they are only in its GDSII file. Magic cannot
-check them, and LunarSchem says so instead of reporting a clean cell. Run the check on the GDSII file instead.
+## Known limits
 
-**Violations in single cells.** Standard cells such as SKY130 `sky130_fd_sc_hd` have no well taps of their own:
-in a sample of 25, all 25 broke the tap-distance rules, which a row with tap cells meets. The IHP `ez130_8t`
-cells sampled broke the same kind of rule. Other violations were not looked into, including an N-well tap rule in
-IHP `sg13g2_stdcell_hv` and minimum-area rules in the GF180MCU memory blocks.
+### Connections that Magic can read wrongly from GDSII
 
-**LVS mismatches.** Many cells do not match on their own:
+Magic builds its layers one cell at a time. When the shapes of one contact or transistor are in different cells, it
+can join or split nets that it should not. Two cases are confirmed:
 
-- In more than half of the mismatches, devices and nets are as many on both sides and only the pins differ.
-  Most are in IHP `ez130_8t`, where the wells have no label. A supply rail without a label reads the same way.
-- In the GF180MCU memory blocks, the layout often has more nets than the schematic. In the one decoder cell
-  traced, `vdd` and `vss` were each in two pieces that only the cell above joins.
-- The rest were not looked into one by one.
+- IHP `sg13g2_GateDecode`, and the I/O pad cells that contain it: an input is shorted to the supply.
+- GF180MCU SRAM `lcol4_512`: six nodes between transistors are joined to ground.
 
-**No devices.** Filler, tap and similar cells hold no transistor to extract or compare.
+LunarSchem reads a GDSII file a second time and warns when the two readings differ. The warning is on by default
+(**Check GDSII connections** on the Extraction and LVS pages, `--no-connection-check` to switch it off). It does
+not correct the netlist, and it cannot promise to find every such case. It roughly doubles the time of an
+extraction from GDSII.
 
-**Time limit.** Large memory macros can take more than 1800 seconds in Magic, so there is no result for them.
-Raise the limit with `--timeout`.
+### Devices read wrongly
+
+In SKY130 I/O cells that contain `sio_pudrvr_reg_pu`, four transistors that the PDK's netlist lists as one native
+transistor each are extracted as two transistors in series. Magic alone does the same.
+
+### LVS mismatches
+
+Many cells do not match on their own. Mismatches were recompared to see why, apart from the IHP SRAM macros:
+
+- Many differ only in pins, for example a well or a supply rail without a label. Others are cells without taps of
+  their own, or nets that only the cell above joins.
+- **5 SKY130 I/O cells are affected by how LunarSchem reads GDSII.** Merging cells makes Magic see the shorting
+  markers of the drawing as resistors, which the netlist does not list. These are `gpio_ovtv2_buf_localesd`,
+  `gpiov2_buf_localesd`, `sio_in_diff_localesd`, `sio_pudrvr_reg_leak` and `top_pwrdetv2`.
+- In 27 IHP cells, the netlist lists substrate taps that Magic does not extract.
+- **81 cells are not explained.** 53 of them differ in connections or devices, 16 only in sizes and 12 only in
+  pins.
+
+The IHP SRAM macros were checked from their GDSII files for the first time. 19 report a mismatch, and Magic DRC
+reports violations where KLayout DRC reports none. On the smallest one, the tools run directly give the same DRC
+and LVS results. The cause of the mismatches is not known.
+
+### Violations in single cells
+
+Standard cells such as SKY130 `sky130_fd_sc_hd` have no well taps of their own, so they break the tap-distance
+rules that a row with tap cells meets. With KLayout, almost every GF180MCU cell reports the density rules that only
+a whole chip can meet; whether those cells have other violations was not looked into.
+
+### Other
+
+- **IHP `sealring_complete` with KLayout:** the rules need a newer Ruby than the KLayout on this Mac has.
+- **Time limit:** large memory macros can take more than 1800 seconds in Magic. Raise the limit with `--timeout`.
 
 ## Run the checks yourself
 
