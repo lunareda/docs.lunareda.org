@@ -89,6 +89,8 @@ Every push to `main` builds the site and publishes it with GitHub Pages at [docs
 - **Text, code samples and pictures** in `src/content/docs/`: [CC BY 4.0](LICENSE-CONTENT). Credit "LunarEDA" and link to
   docs.lunareda.org when you reuse them.
 - **Everything that builds the site**, and the designs in `examples/`: [GPL-3.0-or-later](LICENSE).
+- **SKY130 standard cells** in the layouts of `examples/my-pwm/`: Apache License 2.0, Copyright 2020 The
+  SkyWater PDK Authors, in `examples/LICENSE-SKY130`.
 - **Inter**, the font: SIL Open Font License 1.1, in `public/licenses/inter-OFL.txt`.
 - **The LunarEDA names and logos** are covered by neither; they follow the
   [trademark policy](https://github.com/lunareda/.github/blob/main/TRADEMARK.md).
