@@ -88,8 +88,7 @@ one of them fails, none is kept.
 }
 ```
 
-A wire goes from pin to pin, written `name:pin`, and finds its own way. `lab` names its net. A pin of a bus is given by its number, such
-as `U1:3`.
+A wire goes from pin to pin, written `name:pin`, and finds its own way. `lab` names its net. A pin of a bus is written `U1:d[3:0]`.
 
 ### doc_instances
 
@@ -153,6 +152,8 @@ corner, the unity gain frequency and the phase margin.
 | `plot` | Which analysis, counted from 0, when the run had several. |
 | `threshold`, `edge` | Also give the times at which the signal crosses this value: `rising`, `falling` or `both`. |
 | `cursor_a`, `cursor_b` | Also give the values at these two times. |
+| `window` | `[from, to]`: take the minimum, maximum, mean and RMS from this part of the time or frequency axis only. |
+| `ref_signal` | For a frequency run: divide by this signal first. With `v(in)` you get the gain from input to output. |
 | `all_corners` | Measure every corner of the last run, or the schematic and the layout after `both`. |
 
 ```json
@@ -174,12 +175,15 @@ Draws signals of the last run as a picture.
 
 ### hdl_test_run
 
-Runs the project's Verilog and VHDL testbenches and says which pass.
+Runs the Verilog and VHDL testbenches of the open project and says which pass. The project's `lunarschem.toml` names
+[the sources](/guides/digital/#start-a-digital-workspace).
 
 | Setting | What it is |
 | --- | --- |
 | `tests` | Only these testbenches; all by default. |
 | `simulator` | `icarus`, `verilator` or `ghdl`. |
+| `project_dir` | The folder of another project than the open one. |
+| `files` | The sources themselves, each with its `path` and `text`, in place of a project. |
 | `trusted` | `true` allows code that reaches outside the run. See [Safety](/guides/digital/#safety). With `--assistant` this is refused. |
 
 ## Lay out
@@ -247,6 +251,9 @@ Checks the open layout against the PDK's design rules with KLayout. Only the `st
 
 Compares the layout with the open schematic. Only the `status` `match` is a pass.
 
+When a cell takes its supply from a name that only its testbench makes one net, open the testbench and give `schematic_cell`.
+Otherwise the supply counts as many nets, and `notes` in the answer says so.
+
 | Setting | What it is |
 | --- | --- |
 | `tool` | `netgen`, the default, or `klayout`. |
@@ -283,5 +290,6 @@ With `--assistant`, what the [assistant may not do](/guides/agents/#what-the-ass
 
 - **An answer can carry a note.** It tells the agent about a symbol that was not found or a setting that does not exist.
 - **An answer with `"staged": true` has changed nothing yet.** The edit waits for your approval in the app.
+- **The app was closed.** With `--connect` the tools say so. Open the app again, and the agent goes on by itself.
 - **A check that did not finish is not a pass.** `problems` says why, such as a program that is not installed. See
   [Toolchains](/toolchains/).
