@@ -58,12 +58,13 @@ that switches hard, or stop with *Timestep too small*. For such a circuit, choos
 method** in **Simulate > Setup & Log**. Keep Trapezoidal for oscillators and filters, because Gear also damps
 ringing that is real.
 
-On Windows, do this for every circuit that switches hard. With ngspice 47's own Windows build, Trapezoidal can accept a
-wrong step at a switching edge without a message: in the buck converter example the converter stopped after ten
-periods. Gear gave the same result as Linux and macOS each time.
-
 If a start-up still stops, enter `1` for **trtol** and click **Apply**. ngspice then takes smaller steps, so the
 run is slower. Its default is 7.
+
+Use that value too for a switching circuit with SKY130's poly resistors. Their model allows an impossible solution at
+hundreds of volts, and with the default steps a fast edge can throw ngspice onto it without a message. In the buck
+converter example an inner node then ran to thousands of volts and the converter stopped. It happened most often with
+ngspice's own Windows build, and once on Linux.
 
 The desktop app saves both in the open [workspace](/guides/workspaces/), so everyone who opens it gets the same
 results. They are in `lunarschem.toml`, for the command line too:
