@@ -85,6 +85,7 @@ export default defineConfig({
             { label: "Command line", slug: "reference/cli" },
             { label: "Command line for workspaces", slug: "reference/cli-workspaces" },
             { label: "Commands", slug: "reference/commands" },
+            { label: "MCP tools", slug: "reference/mcp-tools" },
             { label: "File formats", slug: "reference/file-formats" },
             { label: "Licences and privacy", slug: "reference/about" },
           ],
