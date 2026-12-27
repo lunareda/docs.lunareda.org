@@ -30,7 +30,7 @@ lunarschem-cli new my-block --kind digital --pdk sky130A
 
 | Option | What it does |
 | --- | --- |
-| `--kind analog\|digital\|mixed` | What to start with. `analog`, the default, has a `designs` folder. `digital` has a counter in Verilog and its testbench. `mixed` has both. |
+| `--kind analog\|digital\|mixed` | Which folders to start with. `analog`, the default: `designs`, `tb` and `layout`. `digital`: `rtl`, `tb` and `layout`. `mixed`: all four. They are empty. |
 | `--name <name>` | The project's name. The folder's name unless set. |
 | `--pdk <name>` | The PDK. |
 | `--yaml` | Write the workspace file as YAML instead of TOML. |

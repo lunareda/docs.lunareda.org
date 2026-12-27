@@ -171,11 +171,12 @@ brew install pipx python@3.14
 pipx install --python /opt/homebrew/bin/python3.14 librelane
 ```
 
-To try either one, make a new digital workspace and its layout:
+To try either one, download [my-pwm.zip](/examples/my-pwm.zip), the design of the
+[digital tutorial](/start/digital-pwm/), and make its layout again. In the folder with the download:
 
 ```sh
-lunarschem-cli new my-block --kind digital --pdk sky130A
-cd my-block
+unzip my-pwm.zip
+cd my-pwm
 lunarschem-cli hdl layout
 ```
 
