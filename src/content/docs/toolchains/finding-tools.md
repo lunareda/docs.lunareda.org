@@ -11,8 +11,8 @@ LunarSchem looks for each tool by itself. Read this page when it does not find o
 2. Type the program's full path beside the tool and press <kbd>Enter</kbd>, or use **Browse...**.
 3. Click **Detect again**.
 
-**Reset to automatic** forgets the path. The command-line tool does not read these paths: use an
-[environment variable](#environment-variables) for it.
+**Reset to automatic** forgets the path. Of the command-line tool, only `serve` reads these paths: use an
+[environment variable](#environment-variables) for the other commands.
 
 ## Where LunarSchem looks
 
@@ -75,5 +75,5 @@ The two ngspice folders are found next to the ngspice in use.
 lunarschem-cli tools --versions
 ```
 
-A line reads like `ok  ngspice  /opt/homebrew/bin/ngspice  [found automatically]  ** ngspice-47`. `lunarschem-cli
+A line reads like `found  ngspice  /opt/homebrew/bin/ngspice  [found automatically]  (** ngspice-47)`. `lunarschem-cli
 doctor` also says whether Verilog and VHDL blocks can run inside an analog simulation, and if not, why.

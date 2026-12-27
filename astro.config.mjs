@@ -83,6 +83,7 @@ export default defineConfig({
           items: [
             { label: "Keyboard shortcuts", slug: "reference/shortcuts" },
             { label: "Command line", slug: "reference/cli" },
+            { label: "Command line for workspaces", slug: "reference/cli-workspaces" },
             { label: "Commands", slug: "reference/commands" },
             { label: "File formats", slug: "reference/file-formats" },
             { label: "PDK compatibility", slug: "reference/pdk-compatibility" },

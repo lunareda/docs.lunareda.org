@@ -108,11 +108,14 @@ lunarschem-cli doctor       # this computer: tools, versions, and whether mixed 
 lunarschem-cli list         # the testbenches, corners and members
 lunarschem-cli test         # simulate every testbench at its corners and check the limits
 lunarschem-cli lock         # record the tool versions; `lock --check` compares them later
-lunarschem-cli watch test   # run the tests again whenever a file changes
+lunarschem-cli watch test   # run the tests again when a file of the workspace changes
 ```
+
+[Command line for workspaces](/reference/cli-workspaces/) has every option.
 
 `test` exits non-zero when a limit fails, so a build service can run it. A limit passes when every
 value of its signal over the run stays between `min` and `max` (for an AC run, its magnitude in dB).
+A limit can also name one of the schematic's `.meas` results.
 Device currents are saved only when a limit looks at a current, such as `i(r1)`.
 
 To test the cells as they are in their layouts, add `circuit = "layout"` to a testbench, or pass

@@ -1,6 +1,6 @@
 ---
 title: Tools on Windows
-description: Install ngspice, a PDK, Verilog and VHDL simulators, OpenVAF, Magic, Netgen, KLayout and Python for LunarSchem on Windows.
+description: Install ngspice, a PDK, Verilog and VHDL simulators, Yosys, LibreLane, OpenVAF, Magic, Netgen, KLayout and Python for LunarSchem on Windows.
 ---
 
 LunarSchem draws, checks and simulates on its own. Install the tools below only for the work you do.
@@ -16,6 +16,8 @@ does not, you build the tool from the project's own source.
 | Draw, check and simulate | Nothing: ngspice comes with LunarSchem |
 | Design for a real chip process | [A PDK](#a-pdk) |
 | Run Verilog or VHDL | [Icarus Verilog, Verilator or GHDL](#verilog-and-vhdl) |
+| Draw a schematic from Verilog | [Yosys](#yosys) |
+| Make a layout from Verilog | [LibreLane](#librelane), in Windows Subsystem for Linux |
 | Use Verilog-A or C models | [OpenVAF or a C compiler](#verilog-a-and-c-models) |
 | Check a layout | [KLayout, or Magic and Netgen](#layout-tools) |
 | Run Python scripts | [Python 3](#python-and-tcl) |
@@ -171,6 +173,62 @@ pacman -U mingw-w64-ucrt-x86_64-ghdl-llvm-6.1.0-1-any.pkg.tar.zst
 
 LunarSchem finds it by itself. The **mcode** build on the same page runs VHDL testbenches, but not a VHDL
 block in a schematic.
+
+## More tools for Verilog
+
+### Yosys
+
+It draws a schematic from Verilog. The Yosys project's own download for Windows is the
+[OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build).
+
+1. From its [releases page](https://github.com/YosysHQ/oss-cad-suite-build/releases/latest), download the file whose
+   name has `windows-x64` in it.
+2. Extract it into `C:\Tools`, so that you have the folder `C:\Tools\oss-cad-suite`.
+3. Yosys needs the suite's own settings to start. Make a small starter that loads them first:
+
+   ```powershell
+   Set-Content C:\Tools\yosys.cmd "@echo off",
+     "call C:\Tools\oss-cad-suite\environment.bat",
+     "C:\Tools\oss-cad-suite\bin\yosys.exe %*"
+   ```
+
+4. Try it. It prints a version:
+
+   ```powershell
+   C:\Tools\yosys.cmd -V
+   ```
+
+5. Set **Yosys** to `C:\Tools\yosys.cmd`. For the command line, set the variable `YOSYS_BIN` to the same path.
+
+### LibreLane
+
+It makes a layout from Verilog. **LibreLane does not run on Windows itself**, so **Make Layout** does not work in
+LunarSchem for Windows. LibreLane does run in Windows Subsystem for Linux (WSL), a Linux system inside Windows. Make the
+layout there with LunarSchem's command line, then open it in LunarSchem on Windows.
+
+1. In PowerShell, install WSL with Ubuntu, and restart the computer if Windows asks for it:
+
+   ```powershell
+   wsl --install -d Ubuntu
+   ```
+
+2. Open **Ubuntu** from the Start menu. In that window, install the Linux versions of:
+
+   - [LunarSchem](/install/linux/#install-the-deb-package), from the `.deb` package
+   - [a PDK](/toolchains/linux/#a-pdk)
+   - [LibreLane](/toolchains/linux/#librelane), **with Nix**
+
+   Ubuntu sees your Windows files under `/mnt/c`, so a download is in `/mnt/c/Users/<you>/Downloads`.
+
+3. Still in Ubuntu, go to the folder of your digital workspace and make the layout:
+
+   ```sh
+   cd /mnt/c/Users/<you>/my-block
+   lunarschem-cli hdl layout
+   ```
+
+The result is in the workspace, in `layout/<module>/`. Open the `.gds` file there in LunarSchem on Windows.
+[Make a layout](/guides/digital/#make-a-layout) explains the settings and the results.
 
 ## Verilog-A and C models
 

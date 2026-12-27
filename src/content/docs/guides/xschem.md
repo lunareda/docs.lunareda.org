@@ -38,8 +38,10 @@ settings, and can turn it into a `lunarschem.toml` for you.
 On the command line:
 
 - `--rcfile <path>` uses a given `xschemrc`.
-- `--project <path>` points at the project folder.
+- `--project <file>` uses the settings of this `lunarschem.toml`. Name the file, not its folder.
 - `--no-rcfile` ignores any `xschemrc`.
+
+Change the names to those of your own files:
 
 ```sh
 lunarschem-cli netlist inverter.sch --rcfile ~/designs/xschemrc -o inverter.spice
