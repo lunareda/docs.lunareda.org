@@ -15,5 +15,9 @@ Both layouts are DRC clean with Magic and KLayout, and match their schematics (L
 
 The designs are licensed under GPL-3.0-or-later.
 
+The layouts in `my-pwm/` include standard cells from the SkyWater SKY130 PDK (`sky130_fd_sc_hd`),
+Copyright 2020 The SkyWater PDK Authors, licensed under the Apache License 2.0
+([LICENSE-SKY130](LICENSE-SKY130)). They are copied unchanged from the PDK.
+
 Bigger designs, with specifications and results, are in
 [lunarschem-examples](https://github.com/lunareda/lunarschem-examples).
