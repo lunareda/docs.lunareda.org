@@ -11,7 +11,7 @@ to let an agent drive LunarSchem. It comes with every download; see the
 lunarschem-cli help
 ```
 
-`help`, `--help` or `-h` prints every command with its options.
+`help` prints every command with its options, `<command> --help` those of one command, and `--version` the version.
 
 | To do this | Use |
 | --- | --- |
@@ -34,7 +34,7 @@ The examples use the finished designs of the [tutorials](/start/tutorials/): the
 
 | Option | What it does |
 | --- | --- |
-| `--workspace <dir>` | Use this [workspace](/guides/workspaces/) instead of the one found from the input file or the current folder. It has no effect on `hdl`, which has `--project`, and on `lib list`, `search` and `inspect`, which have `--lib`. |
+| `--workspace <dir>` | Use this [workspace](/guides/workspaces/) instead of the one found from the input file or the current folder. |
 | `--tool <name>=<path>` | Use this program or folder for one run, such as `--tool ngspice=/opt/ngspice/bin/ngspice`. Repeat it for more. See [How LunarSchem finds tools](/toolchains/finding-tools/#environment-variables) for the names. |
 
 These mean the same wherever a command has them:
@@ -177,8 +177,8 @@ Also: `--lib`, `--descend`, `--json`.
 
 ### lib
 
-List, search and look at symbols: LunarSchem's own parts, those of the PDKs it finds, and the folders you name with
-`--lib`.
+List, search and look at symbols: LunarSchem's own parts, those of the PDKs it finds, those of the workspace, and the
+folders you name with `--lib`.
 
 ```sh
 lunarschem-cli lib list --kind builtin --category sources
@@ -195,14 +195,13 @@ lunarschem-cli lib inspect devices/res.sym --png res.png
 
 | Option | What it does |
 | --- | --- |
-| `--kind pdk\|user\|builtin` | Only symbols of a PDK, of your own folders, or of LunarSchem. |
+| `--kind project\|pdk\|user\|builtin` | Only symbols of the workspace, of a PDK, of your other folders, or of LunarSchem. |
 | `--library <name>`, `--category <name>` | Only this library or category, as the list shows them in `[library/category]`. |
 | `--limit <n>` | How many to list, at most 1000 for `list` and 200 for `search`. |
 | `--png <file>` | For `inspect`: save a picture of the symbol. |
 | `--palette <name>` | The picture's colours, as for [render](#render). |
 
-Also: `--lib`, `--json`. These commands do not read the workspace's own library folders: name them, as in
-`lib list --lib designs`.
+Also: `--lib`, `--json`.
 
 ### exec
 
@@ -250,9 +249,9 @@ Simulate a schematic or a SPICE file (`.cir`, `.spice`, `.sp` or `.net`) with ng
 In the folder of `inverter.lsch`:
 
 ```sh
-lunarschem-cli sim inverter.lsch --op --op-summary --json
+lunarschem-cli sim inverter.lsch --op --op-summary
 lunarschem-cli sim inverter.lsch --tran 0.02n 20n --signal "v(in)" --signal "v(out)" --plot step.svg --raw-out step.raw
-lunarschem-cli sim inverter.lsch --tran 0.02n 20n --measure "v(out)" --json
+lunarschem-cli sim inverter.lsch --tran 0.02n 20n --measure "v(out)"
 lunarschem-cli sim inverter.lsch --dc V2 0 1.8 0.01 --signal "v(out)" --plot transfer.png
 lunarschem-cli sim inverter.lsch --ac dec 20 1 1G --signal "v(out)" --plot bode.svg
 lunarschem-cli sim --raw step.raw --signal "v(out)" --plot again.svg
@@ -274,7 +273,7 @@ lunarschem-cli sim designs/tb_amp.lsch --circuit both --signal "v(vout)" --plot 
 | `--ac <dec\|oct\|lin> <points> <f0> <f1>` | AC sweep. |
 | `--dc <source> <start> <stop> <step>` | DC sweep of a source, by the source's name, such as `V2`. |
 | `--corner <name>` | Run the workspace's corner of that name. Repeat it for more corners. |
-| `--corner <name>:<temp>[:<section>]` | Run a corner of your own: a name, a temperature in °C, and a section of the model library. The workspace's corners are not looked at, so give the section too when it matters. |
+| `--corner <name>:<temp>[:<section>]` | Run a corner of your own: a name, a temperature in °C, and a section of the model library. With the name of one of the workspace's corners, what you leave out comes from that corner. |
 | `--timeout <secs>` | Stop a run that takes longer. 300 unless set, 3600 at most. |
 | `--no-currents` | Save node voltages only, which makes large runs smaller. |
 | `--spiceinit <file>` | Use this ngspice start-up file. The PDK's own is used otherwise. |
@@ -288,8 +287,8 @@ lunarschem-cli sim designs/tb_amp.lsch --circuit both --signal "v(vout)" --plot 
 | `--signal <name>` | A signal to plot. Repeat it for more. All are plotted unless you name some. |
 | `--theme <name>` | The plot's colours: `dark` (the default), `light`, `paper`, `warm`, `warm_light`, `high_contrast_dark`, `high_contrast_light`, `colorblind_dark` or `colorblind_light`. |
 | `--width <px>`, `--height <px>` | The plot's size, 800 by 500 unless set. |
-| `--measure <signal>` | With `--json`: measure a signal, such as its minimum, maximum, rise time, overshoot and settling. The name of a `.meas` in the schematic works too. Repeat it for more. |
-| `--op-summary` | With `--json`: list the operating point, sorted into voltages and currents. |
+| `--measure <signal>` | Measure a signal, such as its minimum, maximum, rise time, overshoot and settling. The name of a `.meas` in the schematic works too. Repeat it for more. |
+| `--op-summary` | List the operating point, sorted into voltages and currents. |
 | `--raw-out <file>` | Keep ngspice's raw results. |
 | `--deck-out <file>` | Keep the netlist that was simulated. |
 
@@ -326,7 +325,7 @@ Work with Verilog and VHDL. See [Verilog and VHDL](/guides/digital/). In the `my
 ```sh
 lunarschem-cli hdl sources
 lunarschem-cli hdl lint
-lunarschem-cli hdl sim --top tb_pwm --log pwm.log
+lunarschem-cli hdl sim --top tb_pwm --log pwm.log --dump-out pwm.fst
 lunarschem-cli hdl test
 lunarschem-cli hdl format rtl/pwm.v
 lunarschem-cli hdl symbol --module counter --out counter.lsym
@@ -345,16 +344,16 @@ lunarschem-cli hdl layout --top counter --clock-port clk --clock-period 20 --pdk
 | `hdl draw` | Draw a module as a schematic | Yosys |
 | `hdl layout` | Make a layout from Verilog. See [Make a layout](/guides/digital/#make-a-layout). | LibreLane, a PDK |
 
-`hdl sim` does not keep the waveform. To look at waves, run the testbench
-[in the app](/guides/digital/#test), or let the testbench write a file of its own.
+`hdl sim` keeps the waveform only with `--dump-out`. Open the file in the app, or run the testbench
+[there](/guides/digital/#test).
 
-**Which files.** By default these are the `sources` under `[digital]` in the workspace file of the current folder.
+**Which files.** By default these are the `sources` under `[digital]` in the workspace file.
 Name files, or patterns such as `"rtl/*.v"`, to use those instead. Files beside them are read too, so that included
 files are found.
 
 | Option | What it does |
 | --- | --- |
-| `--project <dir>` | The folder with the workspace file. The default is the current folder, and the folders above it are not searched. |
+| `--project <dir>` | The folder of the project. The default is the workspace of the current folder, or the nearest one above it when you name no files. |
 | `--source <pattern>` | Another way to name a file or pattern. Repeat it for more. |
 | `--include <dir>` | A folder for `` `include``. Repeat it for more. |
 | `--define <name=value>` | Set a macro. Repeat it for more. |
@@ -371,7 +370,8 @@ files are found.
 | `--vhdl-standard 93\|02\|08` | The VHDL standard. 08 is the default. |
 | `--end <secs>` | Stop the simulated time here, such as `1e-6`. |
 | `--timeout <secs>` | Stop a run that takes longer. 60 unless set, 1800 at most. |
-| `--dump fst\|vcd` | The waveform format that the run uses. |
+| `--dump-out <file.fst\|file.vcd>` | For `sim`: keep the waveform. |
+| `--dump fst\|vcd` | The waveform format that the run uses, when the name after `--dump-out` does not say it. |
 | `--max-dump-bytes <n>` | Stop when the waveform gets larger than this. 256 MB unless set. |
 | `--trusted` | Allow code that runs programs or reaches [outside the project](/guides/digital/#safety). |
 | `--log <file>` | For `lint` and `sim`: keep the simulator's own log, with what `$display` printed. |
@@ -394,7 +394,7 @@ files are found.
 | `--utilization <percent>` | How full the area may be, 1 to 95. 45 unless set. |
 | `--pdk <name>`, `--pdk-root <dir>`, `--cell-library <name>` | The process and its standard cells. |
 | `--out <dir>` | Where the results go. `layout/<module>` unless set. |
-| `--container`, `--no-container` | Always or never use LibreLane's container. |
+| `--container`, `--no-container` | Always or never use LibreLane's container. Without them it is used when the tools are not installed. |
 | `--timeout <secs>` | Stop a run that takes longer. Two hours unless set. |
 | `--trusted` | As above. |
 
@@ -509,7 +509,7 @@ lunarschem-cli layout render designs/amp.gds -o met1.svg --layer met1.drawing --
 | `--cell <name>` | The cell to look at. The top cell unless set. |
 | `--pdk <name>`, `--pdk-root <dir>` | The PDK for the layer names and colours. It is found from the layout unless set. |
 | `--layer-properties <file.lyp>` | Use the layer names and colours of this KLayout file. |
-| `--cells` | For `inspect`, with `--json`: list every cell in the file. |
+| `--cells` | For `inspect`: list every cell in the file. |
 | `--json` | For `inspect`: print the result as JSON. |
 | `-o <out.png\|out.svg>` | For `render`: the picture to write. Needed. |
 | `--view <x0,y0,x1,y1>` | For `render`: the area to draw, in micrometres. |
@@ -532,7 +532,7 @@ They read `.gds` and `.mag` files. Options for all three:
 
 | Option | What it does |
 | --- | --- |
-| `--pdk <name>` | The PDK to use, such as `sky130A`. The default is the `PDK` variable, or the PDK that fits the layout when only one does. |
+| `--pdk <name>` | The PDK to use, such as `sky130A`. The default is the PDK of the workspace, then the `PDK` variable, then the PDK that fits the layout when only one does. |
 | `--pdk-root <dir>` | The folder that holds your PDKs. The default is `PDK_ROOT`, or [where LunarSchem finds them](/toolchains/finding-tools/#the-usual-install-folders). |
 | `--cell <name>` | The layout cell to check. The top cell unless set. |
 | `--timeout <secs>` | Stop a tool that takes longer. 600 unless set, 21600 at most. |
@@ -562,7 +562,7 @@ They read `.gds` and `.mag` files. Options for all three:
 | `--layout-netlist <out.spice>` | Keep the netlist found in the layout. |
 | `--lib <dir>`, `--rcfile <file>` | Libraries and `xschemrc` for the schematic. |
 
-When the `PDK` variable is set, `--pdk` must name the same one, because the schematic's symbols follow the variable.
+`--pdk` must name the PDK that the schematic is drawn for: the one of its workspace, or else the one of the `PDK` variable.
 
 `pex <layout>`:
 
@@ -653,7 +653,7 @@ and PDKs. The command line reads these too:
 
 | Variable | What it does |
 | --- | --- |
-| `PDK` | The PDK to use. It goes before the one that the workspace names, so unset it when you work with several PDKs. |
+| `PDK` | The PDK for designs whose workspace names none, and for files outside a workspace. |
 | `XSCHEM_LIBRARY_PATH` | More folders with symbols, as in xschem. |
 | `LUNARSCHEM_SERVE_TOKEN`, `LUNARSCHEM_WEB_DIR` | The key and the web app's folder for [serve](#serve). |
 | `LUNARSCHEM_HDL_CACHE` | Where compiled Verilog and VHDL are kept. |

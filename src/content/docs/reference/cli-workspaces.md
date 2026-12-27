@@ -41,16 +41,15 @@ lunarschem-cli new my-block --kind digital --pdk sky130A
 ## init
 
 Add a workspace file to a folder that is there already. An `xschemrc` in it is converted: its libraries and settings
-go into the new file. Go into the folder first:
+go into the new file.
 
 ```sh
-cd my-old-design
-lunarschem-cli init
+lunarschem-cli init my-old-design
 ```
 
 | Option | What it does |
 | --- | --- |
-| `[<dir>]` | Another folder than the current one. For a folder with an `xschemrc`, go into it instead. |
+| `[<dir>]` | The folder. The current one unless set. |
 | `--name <name>` | The project's name. The folder's name unless set. |
 | `--yaml` | Write YAML instead of TOML. |
 | `--force` | Write the file again when there is one. This replaces your settings. |
@@ -109,8 +108,8 @@ lunarschem-cli config unset tools.ngspice --local
 | `config set <key> <value>` | Change one. The rest of the file stays as it is, in TOML its comments too. |
 | `config unset <key>` | Remove one. |
 
-`--local` writes to the local file, for this computer only. `list` and `get` have `--json`. Check the spelling of a
-key: a name that LunarSchem does not know is written too, and does nothing.
+`--local` writes to the local file, for this computer only. `list` and `get` have `--json`. `set` refuses a
+key that LunarSchem does not know, and [check](#check) finds one that was written by hand.
 
 ## pdk use
 
@@ -199,8 +198,8 @@ lunarschem-cli lock --check
 
 ## watch
 
-Run `check` or `test` again when the workspace file or a testbench's own file changes. Changes in a subcircuit or
-symbol are not seen. To stop, press <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+Run `check` or `test` again when the workspace file or one of the design's files changes: a testbench, a subcircuit, a
+symbol or a source. To stop, press <kbd>Ctrl</kbd>+<kbd>C</kbd>.
 
 ```sh
 lunarschem-cli watch test
