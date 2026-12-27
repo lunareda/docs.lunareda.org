@@ -64,6 +64,7 @@ the design from a run that failed:
 | `erc` | No errors | Errors found, or the check could not run | |
 | `check`, `doctor`, `lock --check` | Fine | Problems found | |
 | `test` | Every testbench passed | One failed, or could not run | |
+| `sim` | The run reached its end | It could not run, or ngspice broke it off. The results until then are still written | |
 | `drc`, `lvs` | Clean, or a match | The check did not finish | Violations, or a mismatch |
 | `pex` | Done | The extraction is not complete | |
 | `hdl lint`, `sim`, `test`, `layout` | Passed | Could not run | Errors in the code, a failed test, or a layout with problems |

@@ -179,6 +179,9 @@ pin's direction and logic family, and the run lists every converter it added. A 
 hand always wins. The logic levels follow the PDK's core supply (1.8 V on SKY130, 1.2 V on IHP,
 3.3 V on GF180MCU), and can be changed per block.
 
+A block answers about 2 ns after an analog input changes: ngspice counts 1 ns for the converter and 1 ns for the
+block. Allow for it where the exact edge matters, such as in a loop at a high frequency.
+
 Blocks inside an analog run need a recent ngspice, such as the one that comes with LunarSchem. `lunarschem-cli doctor` says whether each
 simulator can run inside ngspice on your computer.
 

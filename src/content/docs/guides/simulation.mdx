@@ -48,6 +48,9 @@ ngspice's log, the netlist that was run and the run's status.
 LunarSchem asks ngspice to save device currents as well as node voltages, so you can plot the
 current in a resistor or a transistor terminal, not only in sources.
 
+When ngspice cannot finish a run, the top bar says **Failed** with its reason, such as *Timestep too small*. The plot
+shows what it computed until then, which often shows where the trouble starts.
+
 ### Circuits that switch, such as converters
 
 ngspice's usual way to step a transient run, Trapezoidal, can ring from one time step to the next in a circuit
