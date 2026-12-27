@@ -73,30 +73,67 @@ downloads**. See [Let the AI find a model](/guides/models/#let-the-ai-find-a-mod
 
 ## An MCP client
 
-LunarSchem runs as an [MCP](https://modelcontextprotocol.io/) server, so any MCP-compatible
-agent can use it. The agent sees every LunarSchem command as a tool: it can read a design, list
-nets, run the electrical rules check, render a picture of the schematic to look at its own work,
-and make edits.
+LunarSchem runs as an [MCP](https://modelcontextprotocol.io/) server, so any MCP-compatible agent can use it. The agent can
+draw a schematic, check it, simulate it and measure the result, draw the layout, and run DRC and LVS. It can also ask for a
+picture of the schematic, the waves or the layout, to look at its own work.
 
-Start a server on a file:
+There are two ways to connect it. In your agent's MCP settings, add a server with the command `lunarschem-cli` and one of these
+lines as its arguments:
 
-```sh
-lunarschem-cli mcp --open inverter.lsch --lib ~/pdk/symbols
+| Arguments | What the agent works on |
+| --- | --- |
+| `mcp` | Files. The agent opens and saves them itself, with the app closed. Start the agent in your project's folder. |
+| `mcp --connect --assistant` | The schematic you have open in the desktop app, under the [assistant's limits](#what-the-assistant-cannot-do). In Review mode each edit waits for your approval. |
+
+Many agents read these settings from a file like this one:
+
+```json
+{
+  "mcpServers": {
+    "lunarschem": {
+      "command": "lunarschem-cli",
+      "args": ["mcp"]
+    }
+  }
+}
 ```
 
-Or let the agent work on the schematic you have open in the desktop app:
+`mcp --connect` without `--assistant` works in the open app too, but the agent can then run every command, and nothing waits for
+your approval. The connection is local, only your user account can read it, and it has a new random token each time the app starts.
+[`mcp`](/reference/cli/#mcp) lists all options.
 
-```sh
-lunarschem-cli mcp --connect
-```
+### What the agent sees
 
-`--connect` talks to the running app over a local connection that only your user account can
-read, protected by a fresh random token each time the app starts. Add `--assistant` to hold the
-agent to the [assistant's limits](#what-the-assistant-cannot-do); its edits then wait for your
-review while Review mode is on.
+An agent gets 20 tools, and through them every [command](/reference/commands/) of LunarSchem:
 
-In your agent's MCP settings, add a server whose command is `lunarschem-cli` with the arguments
-above.
+| Tools | What they do |
+| --- | --- |
+| `open_file`, `save_file` | Open a design, a layout, a waveform or a folder, and save. Edits are only in memory until then. |
+| `lib_search`, `edit_batch` | Find a part; place, wire and change parts as one undo step |
+| `doc_instances`, `net_list`, `erc_run`, `netlist_spice`, `view_render` | Read, check and draw the schematic |
+| `sim_run`, `sim_measure`, `sim_plot_render` | Simulate, measure a signal, draw the waves |
+| `hdl_test_run` | Run the Verilog and VHDL testbenches |
+| `layout_batch`, `layout_probe`, `layout_render` | Change the layout, see what is still to be wired, draw it |
+| `verify_drc_klayout`, `verify_lvs_run` | Run DRC and LVS |
+| `find_commands`, `run_command` | Find and run any other command |
+
+With `--connect` there are 18: you open and save the files in the app. With `--assistant` DRC and LVS are left out as well, because
+those stay with you.
+
+Files are never lost without a word: `save_file` does not write over another file, or one that changed on disk, unless the agent
+asks for that, and a design with changes is not closed before it is saved.
+
+### Teach your agent LunarSchem
+
+The tools tell an agent what it can do. The **LunarSchem skill** tells it how to go about it: the order of work, how to build a
+testbench, how to wire a layout, and what to check before it says that something is done. It is a folder of text files in the open
+[Agent Skills](https://agentskills.io/) format, which most agents read.
+
+1. Get the folder [`skills/lunarschem`](https://github.com/lunareda/lunarschem/tree/main/skills/lunarschem) from LunarSchem's
+   repository.
+2. Copy it into your project as `.agents/skills/lunarschem`. Most agents look there. If yours has a folder of its own for skills, use that
+   one; its documentation says which.
+3. Start the agent again and ask for something, such as "Draw an inverter in SKY130 and simulate it".
 
 ## What the assistant cannot do
 
@@ -110,4 +147,4 @@ With Verilog and VHDL they can read the open files, propose edits, check the sou
 testbenches. They cannot trust a design for you, so code that reaches outside the run stays refused.
 
 An MCP client started without `--assistant` is trusted like you at the command line, and can run
-every command.
+every command. Use `--assistant` together with `--connect`: without the app there is nobody to approve an edit.
