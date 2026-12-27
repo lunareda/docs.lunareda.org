@@ -22,7 +22,11 @@ To see which you have, open **Settings > System > About** and read **System type
 1. Open `LunarSchem_0.1.0_windows-x64.msi`.
 2. If Windows shows **Windows protected your PC**, click **More info**, then **Run anyway**. This
    appears because the installer is not signed with a paid certificate yet.
-3. Follow the installer. LunarSchem appears in the Start menu.
+3. Follow the installer, and choose **Yes** when Windows asks whether it may make changes. This needs an
+   administrator, because LunarSchem goes into `C:\Program Files`. LunarSchem then appears in the Start menu.
+
+Without an administrator the installer stops with *Error 1925*. Use the portable `.zip` then: it needs no
+permission.
 
 ## Use the portable `.zip`
 
