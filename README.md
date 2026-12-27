@@ -82,14 +82,6 @@ system, and drop the mark once it has.
 
 </details>
 
-## Publishing
-
-- [ ] Point `docs.lunareda.org` at GitHub Pages with a DNS record (`public/CNAME` already names it), make the repo public
-      and run the deploy workflow.
-- [ ] Add video links to `start/tutorials.md` as they are published.
-
-After that, every push to `main` checks the site and publishes it.
-
 ## Licence
 
 - **Text, code samples and pictures** in `src/content/docs/`: [CC BY 4.0](LICENSE-CONTENT). Credit "LunarEDA" and link to
