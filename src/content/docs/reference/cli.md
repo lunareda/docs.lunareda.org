@@ -586,7 +586,8 @@ They read `.gds` and `.mag` files. Options for all three:
 
 ### mcp
 
-Run LunarSchem as an MCP server for an AI agent. See [Use your own AI agent](/guides/agents/).
+Run LunarSchem as an MCP server for an AI agent. See [Use your own AI agent](/guides/agents/) and the
+[tools it gets](/reference/mcp-tools/).
 
 ```sh
 lunarschem-cli mcp
