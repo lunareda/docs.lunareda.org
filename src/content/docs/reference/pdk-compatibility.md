@@ -139,7 +139,7 @@ transistor each are extracted as two transistors in series. Magic alone does the
 
 ### LVS mismatches
 
-Many cells do not match on their own. Mismatches were recompared to see why, apart from the IHP SRAM macros:
+Many cells do not match on their own. Mismatches were recompared to see why, apart from the [IHP SRAM macros](#ihp-sram-macros-known-issue):
 
 - Many differ only in pins, for example a well or a supply rail without a label. Others are cells without taps of
   their own, or nets that only the cell above joins.
@@ -150,9 +150,17 @@ Many cells do not match on their own. Mismatches were recompared to see why, apa
 - **81 cells are not explained.** 53 of them differ in connections or devices, 16 only in sizes and 12 only in
   pins.
 
-The IHP SRAM macros were checked from their GDSII files for the first time. 19 report a mismatch, and Magic DRC
-reports violations where KLayout DRC reports none. On the smallest one, the tools run directly give the same DRC
-and LVS results. The cause of the mismatches is not known.
+### IHP SRAM macros: known issue
+
+LVS reports a mismatch for the IHP SRAM macros, and **the cause is not known yet**. It will be looked into after the
+0.1.0 release. Until then, do not rely on LVS of these macros.
+
+- 30 macros were checked from their GDSII files, for the first time. All 19 that finished report an LVS mismatch. The
+  other 11 reached the time limit, so there is no result for them.
+- Only the smallest one, `64x16_c2`, was also compared with Magic and Netgen run directly. They report the same
+  mismatch. The other 18 were not compared.
+- Magic DRC reports violations in 19 macros, where KLayout DRC reports none in any of the 30. On the smallest, Magic
+  run directly gives the same DRC result.
 
 ### Violations in single cells
 
