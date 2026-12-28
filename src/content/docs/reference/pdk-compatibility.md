@@ -152,13 +152,13 @@ Many cells do not match on their own. Mismatches were recompared to see why, apa
 
 ### IHP SRAM macros: known issue
 
-LVS reports a mismatch for the IHP SRAM macros, and **the cause is not known yet**. It will be looked into after the
-0.1.0 release. Until then, do not rely on LVS of these macros.
+**No LVS match is confirmed for any IHP SRAM macro, and the cause is not known yet.** It will be looked into after the
+0.1.0 release.
 
-- 30 macros were checked from their GDSII files, for the first time. All 19 that finished report an LVS mismatch. The
-  other 11 reached the time limit, so there is no result for them.
-- Only the smallest one, `64x16_c2`, was also compared with Magic and Netgen run directly. They report the same
-  mismatch. The other 18 were not compared.
+- 30 macros were checked from their GDSII files, for the first time. LVS reports a mismatch on 19. The other 11 ran out
+  of time in the test, so they have no result.
+- Only the smallest one, `RM_IHPSG13_1P_64x16_c2`, was also compared with Magic and Netgen run directly. The result was
+  the same. The others were not compared.
 - Magic DRC reports violations in 19 macros, where KLayout DRC reports none in any of the 30. On the smallest, Magic
   run directly gives the same DRC result.
 
