@@ -24,6 +24,7 @@ export default defineConfig({
       editLink: { baseUrl: "https://github.com/lunareda/docs.lunareda.org/edit/main/" },
       lastUpdated: false,
       pagefind: true,
+      routeMiddleware: "./src/routeData.ts",
       sidebar: [
         {
           label: "Start here",
