@@ -198,6 +198,9 @@ LunarSchem looks for a layout in this order:
 2. `layout/<cell>.gds`, or `layout/<cell>/<cell>.gds`, in the workspace.
 3. The folder of the cell's schematic.
 
+A block made from Verilog is not in the list, because it has no schematic.
+[Simulate a block with its layout's wires](/guides/digital/#simulate-a-block-with-its-layouts-wires) shows what it needs.
+
 The waveforms say what they were made with, such as `ldo: layout, 5.7 pF, LVS not run`. A layout that
 does not match its schematic is simulated too, so look at the LVS result. When the layout changes
 later, a note offers to run again.
