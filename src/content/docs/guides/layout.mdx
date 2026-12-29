@@ -259,6 +259,11 @@ instead. You can give a SPICE file in place of the schematic. A mismatch is one 
 For SKY130, put each pin's label on the metal's *pin* layer, such as `met1.pin` 68/16 or `li1.pin` 67/16.
 Magic takes a label on the metal itself (68/20) as the name of a net, not as a pin.
 
+A label on `li1.label` 67/5 gives a name too, but no pin. LVS can still match then, with a note that Magic
+made pins of only some labels. The extracted netlist has no pins, though, so a simulation with the layout stops with
+*the pins of ... do not fit*. Move the label to `li1.pin`, or keep it and draw a small box on `li1.pin` around it, inside
+the wire.
+
 For parts that exist only for simulation, such as an estimated wire capacitor, set the property
 `lvs_ignore=open` to leave the part out or `lvs_ignore=short` to join its pins.
 
