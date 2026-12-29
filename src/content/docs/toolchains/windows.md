@@ -27,8 +27,9 @@ does not, you build the tool from the project's own source.
 - The commands are for **PowerShell**, unless a step names another window. Right-click the Start button
   and choose **Terminal** to open it.
 - We put tools in `C:\Tools`. Any folder without spaces in its name will do.
-- After you install a tool, set its path in **Preferences > Tools** and press <kbd>Enter</kbd>. For the
-  command line, set [the tool's variable](/toolchains/finding-tools/) instead.
+- LunarSchem finds the tools in the folders that this page uses by itself: click **Detect again** in
+  **Preferences > Tools** after you install one. For another folder, set the tool's path there and press
+  <kbd>Enter</kbd>. For the command line, set [the tool's variable](/toolchains/finding-tools/) instead.
 
 ### The compilers
 

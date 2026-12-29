@@ -31,12 +31,16 @@ browser's storage for this site and saves them as you work, so a closed tab or a
 nothing.
 
 - **Open** (<kbd>Ctrl</kbd>+<kbd>O</kbd>) reads a file from your device.
-- **Save** writes back to the file you opened when the browser allows it. Otherwise it downloads a
-  copy to your downloads folder.
+- **Save** writes back to the file you opened, in browsers that let a page write files.
+- In other browsers, **Save** keeps the design in the browser, with all its subcircuit sheets, and says
+  "Saved in this browser". You find it under **Recent** on the Home page. Nothing is downloaded.
+- **File > Download a Copy** gives you a file: the design, or a zip when it has sheets of its own.
 - **Open Workspace** reads a whole folder, with its workspace settings. That copy is read-only.
 
-Clearing the browser's data for `schem.lunareda.org` removes what LunarSchem kept there. Save
-anything you need to a file first.
+Layouts, Verilog and VHDL sources download when you save them in such a browser.
+
+The browser can delete what it keeps for `schem.lunareda.org`. Some do so when you haven't opened the site for a
+while, and clearing the browser's data removes it too. Use **Download a Copy** for anything you need to keep.
 
 AI service keys you enter in the web app are kept in memory only and are gone when you close the
 page.

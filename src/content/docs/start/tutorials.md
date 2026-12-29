@@ -19,7 +19,7 @@ Each one has its finished design to download. They are also in the folder
 
 ## Examples in the app
 
-**Home > Examples** has 17 ready-made designs to open, study and change. Filter them by level,
+**Home > Examples** has ready-made designs to open, study and change. Filter them by level,
 **Basic**, **Intermediate** or **Advanced**, and by kind: **Analog**, **IC**, **Digital**,
 **Mixed-Signal** and **Symbol**. The examples are checked with the electrical rules check and
 ngspice in LunarSchem's own tests, so the circuits among them are ready to simulate with
@@ -27,21 +27,20 @@ ngspice in LunarSchem's own tests, so the circuits among them are ready to simul
 
 ## A full design: a SKY130 buck converter
 
-The LunarSchem repository has a tutorial workspace for a synchronous buck converter in the
-SkyWater SKY130 process. It starts by characterising the transistors and works toward a
-closed-loop converter whose control blocks are digital, simulated together with the analog parts:
-[tutorial/sky130-buck-converter](https://github.com/lunareda/lunarschem/tree/main/tutorial/sky130-buck-converter).
+[buck-converter](https://github.com/lunareda/lunarschem-examples/tree/main/buck-converter) turns 5 V into 1.8 V in the
+SkyWater SKY130 process. It is designed from the transistors up, with its switches, drivers, error amplifier and
+comparator, and the feedback loop is closed. Its pages explain each part and list the results at seven corners.
 
-It needs the full `sky130A` PDK ([PDKs with ciel](/guides/pdks/#download-a-pdk)), ngspice and Icarus Verilog
+It needs the full `sky130A` PDK ([PDKs with ciel](/guides/pdks/#download-a-pdk)) and ngspice
 ([Toolchains](/toolchains/)).
 
 ## From Verilog to a chip
 
 [pwm-led-driver](https://github.com/lunareda/lunarschem-examples/tree/main/pwm-led-driver) starts with a
 small block in Verilog. It is tested, made into a layout, placed in a schematic beside a transistor stage, and
-simulated together with it. The finished chip passes its layout checks. The other workspaces in
-[lunarschem-examples](https://github.com/lunareda/lunarschem-examples) are analog circuits, designed from the
-transistors up.
+simulated together with it. The finished chip passes its layout checks.
+[lunarschem-examples](https://github.com/lunareda/lunarschem-examples) has more analog, digital and mixed-signal
+designs, each with its own explanation.
 
 ## Videos
 

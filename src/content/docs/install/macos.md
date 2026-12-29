@@ -13,7 +13,7 @@ of these:
 
 | Mac | Disk image | Portable archive |
 | --- | --- | --- |
-| Apple silicon (M-series chips) | `LunarSchem_0.1.0_macos-arm64.dmg` | `LunarSchem_0.1.0_macos-arm64.tar.gz` |
+| Apple silicon (M-series chips) | `LunarSchem_0.1.1_macos-arm64.dmg` | `LunarSchem_0.1.1_macos-arm64.tar.gz` |
 
 Not sure which Mac you have? Open the Apple menu > **About This Mac**. With Apple silicon, the **Chip** line names an Apple chip.
 

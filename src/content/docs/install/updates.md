@@ -46,6 +46,18 @@ default. It also shows a version you skipped, and has **Check Now**.
 | Linux `.deb` | Downloads and checks the package, then opens it in your system's software installer and shows the `sudo apt install` command to run instead |
 | Built from source | Shows the release and a link to its page |
 
+## If an update does not go through
+
+Your version stays as it is until the new one is in place, so you can always try again.
+
+- **The restart fails with "cannot put the new app in place":** another LunarSchem window was opened while the update
+  was waiting for **Restart Now**, and cleared it away. Click **Check Now** and update again, and open no other
+  LunarSchem window before the restart.
+- **On Windows, LunarSchem stays closed after Install Now:** the installer did not get the administrator's permission.
+  Start LunarSchem again and update when you like.
+- **"invalid peer certificate":** LunarSchem trusts the certificates that your system trusts, also on a network that
+  inspects traffic. If you still see this message, the network's certificate is missing from the system's store.
+
 ## What the check sends
 
 The check is an ordinary download from the releases page, so the server sees your network address

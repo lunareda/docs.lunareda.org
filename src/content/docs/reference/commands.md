@@ -6,7 +6,7 @@ description: Every LunarSchem command, the same ones the app, the command line, 
 Everything you do in LunarSchem is a command with a name such as `sch.wire.add`. The app, the
 command line, Lua and Tcl scripts, the Python package and AI agents all run the same commands,
 so anything you can click you can also script. This page lists all 245 commands in LunarSchem
-0.1.0.
+0.1.1.
 
 ## Run a command
 

@@ -191,6 +191,10 @@ Verilog blocks run in Icarus Verilog. To use Verilator for them, which takes lon
 long runs, set it in the [workspace](/guides/workspaces/): `lunarschem-cli config set digital.simulator verilator`. If
 that one is missing, LunarSchem uses the other.
 
+A schematic can have several Verilog blocks, and one VHDL block beside them. Icarus Verilog can run only one block in a
+simulation, so LunarSchem builds the Verilog blocks of such a schematic with Verilator, which has to be installed. Two or
+more VHDL blocks in one simulation are not possible.
+
 ## Simulate a block with its layout's wires
 
 A block made from Verilog runs as Verilog. To run it from its [layout](/guides/layout/#simulate-with-the-layouts-wires), as
@@ -198,8 +202,7 @@ transistors with the capacitance of the wires, put a schematic around it. The na
 of the module, because the cell in the layout has it too. For a module `counter` with a finished layout in
 `layout/counter/`:
 
-1. Rename the block's symbol, for example to `counter_rtl.lsym`. Then open it and save it once, so that the component picker
-   lists it under the new name.
+1. Rename the block's symbol, for example to `counter_rtl.lsym`.
 2. Place it in a new schematic `counter.lsch`, next to the symbol. Give every net a pin with the name it has in the
    module: `ipin` for inputs, `opin` for outputs, and `iopin` for the supply pins, such as `VPWR` and `VGND`. A bus is one
    pin, such as `count[3:0]`.
