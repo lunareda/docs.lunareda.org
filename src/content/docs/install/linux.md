@@ -15,14 +15,14 @@ From the [releases page](https://github.com/lunareda/lunarschem/releases/latest)
 
 | File | Best for |
 | --- | --- |
-| `LunarSchem_0.1.0_linux-x64.deb` | Debian, Ubuntu and distributions based on them |
-| `LunarSchem_0.1.0_linux-x64.AppImage` | Any distribution: one file, no installing |
-| `LunarSchem_0.1.0_linux-x64.tar.gz` | Any distribution: a portable folder |
+| `LunarSchem_0.1.1_linux-x64.deb` | Debian, Ubuntu and distributions based on them |
+| `LunarSchem_0.1.1_linux-x64.AppImage` | Any distribution: one file, no installing |
+| `LunarSchem_0.1.1_linux-x64.tar.gz` | Any distribution: a portable folder |
 
 ## Install the `.deb` package
 
 ```sh
-sudo apt install ./LunarSchem_0.1.0_linux-x64.deb
+sudo apt install ./LunarSchem_0.1.1_linux-x64.deb
 ```
 
 Keep the `./`: it tells apt to use the file, and apt installs the libraries the app needs with it
@@ -41,8 +41,8 @@ as your home folder, so apt read it as root.
 ## Run the AppImage
 
 ```sh
-chmod +x LunarSchem_0.1.0_linux-x64.AppImage
-./LunarSchem_0.1.0_linux-x64.AppImage
+chmod +x LunarSchem_0.1.1_linux-x64.AppImage
+./LunarSchem_0.1.1_linux-x64.AppImage
 ```
 
 An AppImage uses FUSE to open itself. Desktop systems come with it; if the AppImage says it cannot
@@ -53,13 +53,13 @@ mount itself, install it:
 | Debian and Ubuntu | `sudo apt install fuse3` |
 | Fedora | `sudo dnf install fuse3` |
 
-Without FUSE you can still run it with `./LunarSchem_0.1.0_linux-x64.AppImage --appimage-extract-and-run`.
+Without FUSE you can still run it with `./LunarSchem_0.1.1_linux-x64.AppImage --appimage-extract-and-run`.
 
 ## Use the `.tar.gz` archive
 
 ```sh
-tar -xzf LunarSchem_0.1.0_linux-x64.tar.gz
-cd LunarSchem_0.1.0_linux-x64
+tar -xzf LunarSchem_0.1.1_linux-x64.tar.gz
+cd LunarSchem_0.1.1_linux-x64
 ./lunarschem-desktop
 ```
 
@@ -73,9 +73,9 @@ sudo apt install libgtk-3-0 libxkbcommon-x11-0 libgl1
 sudo dnf install gtk3 libxkbcommon-x11 mesa-libGL
 ```
 
-The windows for opening and saving files come from your desktop (`xdg-desktop-portal`). GNOME, KDE and other
-full desktops have it. When nothing opens after **Open File...**, which can happen with a bare window manager,
-install the small program that LunarSchem uses instead:
+The windows for opening and saving files come from your desktop. GNOME, KDE and other full desktops have them. On a
+bare window manager, install `zenity`, or `xdg-desktop-portal` with the part for your desktop. Without them
+LunarSchem asks you to type the path.
 
 ```sh
 # Debian and Ubuntu

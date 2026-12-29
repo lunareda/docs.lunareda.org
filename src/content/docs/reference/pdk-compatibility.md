@@ -3,9 +3,10 @@ title: PDK compatibility
 description: What was checked with the SKY130, GF180MCU and IHP SG13G2 PDKs, what works, and what does not.
 ---
 
-These are measured results for LunarSchem 0.1.0 with LunarLayout 0.5.3, run on **27 and 28 December 2026** on a
-Mac with Apple silicon. The checks were not run on Linux, Windows or in the web app, so this page says nothing
-about them.
+These results were measured on **27 and 28 December 2026** on a Mac with Apple silicon, with the last development
+version before LunarSchem 0.0.1 and LunarLayout 0.5.3. LunarSchem 0.1.0 and 0.1.1 come with LunarLayout 0.5.4, whose LVS with
+KLayout also compares the names of the pins; the checks have not been run again with it. They were not run on Linux,
+Windows or in the web app, so this page says nothing about those.
 
 | PDK | Version |
 | --- | --- |
@@ -24,6 +25,9 @@ Tools: ngspice 47, Magic 8.3.709, Netgen 1.5.334, KLayout 0.30.14.
 | Testbenches that run, with no numbers to compare | 4 | 8 | 9 |
 | Testbenches that run and differ | 1 | 0 | 0 |
 | Testbenches that fail here and in xschem | 7 | 0 | 4 |
+
+xschem was installed on that Mac, and LunarSchem used its parts. Without xschem, 3 of the 263 example schematics end with
+an error (2 of SKY130, 1 of IHP), because LunarSchem [does not know all of xschem's parts](/guides/xschem/#parts-of-xschems-own-library).
 
 A testbench has no numbers to compare when its results are random or the xschem run fails. The one that differs
 is SKY130 `tb_ft_test_2`; the difference is not explained yet.

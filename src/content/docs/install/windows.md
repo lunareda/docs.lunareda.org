@@ -12,14 +12,14 @@ From the [releases page](https://github.com/lunareda/lunarschem/releases/latest)
 
 | File | What it is |
 | --- | --- |
-| `LunarSchem_0.1.0_windows-x64.msi` | The installer |
-| `LunarSchem_0.1.0_windows-x64.zip` | A portable copy, with no installing |
+| `LunarSchem_0.1.1_windows-x64.msi` | The installer |
+| `LunarSchem_0.1.1_windows-x64.zip` | A portable copy, with no installing |
 
 To see which you have, open **Settings > System > About** and read **System type**.
 
 ## Install with the `.msi` installer
 
-1. Open `LunarSchem_0.1.0_windows-x64.msi`.
+1. Open `LunarSchem_0.1.1_windows-x64.msi`.
 2. If Windows shows **Windows protected your PC**, click **More info**, then **Run anyway**. This
    appears because the installer is not signed with a paid certificate yet.
 3. Follow the installer, and choose **Yes** when Windows asks whether it may make changes. This needs an

@@ -19,7 +19,7 @@ waveform viewer, and the layout editor come built in. Every download is on the
 
 ## File names
 
-Each file is named `LunarSchem_0.1.0_<platform>.<ext>`:
+Each file is named `LunarSchem_0.1.1_<platform>.<ext>`:
 
 | Platform | Files |
 | --- | --- |
@@ -38,14 +38,14 @@ with the line in that list:
 
 ```sh
 # macOS
-shasum -a 256 LunarSchem_0.1.0_macos-arm64.dmg
+shasum -a 256 LunarSchem_0.1.1_macos-arm64.dmg
 # Linux
-sha256sum LunarSchem_0.1.0_linux-x64.AppImage
+sha256sum LunarSchem_0.1.1_linux-x64.AppImage
 ```
 
 ```powershell
 # Windows, in PowerShell
-Get-FileHash LunarSchem_0.1.0_windows-x64.msi -Algorithm SHA256
+Get-FileHash LunarSchem_0.1.1_windows-x64.msi -Algorithm SHA256
 ```
 
 ## The installers are not signed yet

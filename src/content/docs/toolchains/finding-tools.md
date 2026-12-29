@@ -35,7 +35,7 @@ Paths in a workspace file are used only after you trust that workspace once; see
 | --- | --- |
 | macOS and Linux | `/opt/homebrew/bin`, `/usr/local/bin`, `~/.local/bin`, `/opt/oss-cad-suite/bin` and similar |
 | macOS, also | KLayout in **Applications** |
-| Windows | The folders of ngspice, Icarus Verilog, GHDL, KLayout and Python under `C:\Program Files`, `C:\Spice64\bin`, your account's own programs folder, and `C:\msys64\ucrt64\bin` |
+| Windows | The folders of ngspice, Icarus Verilog, GHDL, KLayout and Python under `C:\Program Files`, `C:\Spice64\bin`, your account's own programs folder, `C:\msys64\ucrt64\bin`, and `C:\Tools` with the folders that [Tools on Windows](/toolchains/windows/) makes in it |
 
 An app you open with a double-click does not get your terminal's `PATH`. On macOS and Linux, LunarSchem asks
 your login shell for it once at start, so a tool your terminal finds is found by the app too.

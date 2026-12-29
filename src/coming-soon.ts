@@ -2,7 +2,7 @@
 // Until the first release is out, links to the LunarSchem downloads and the web app show
 // "(coming soon)" in place of a link (src/middleware.ts, src/routeData.ts). Set RELEASED to true
 // when release build 1 is published.
-export const RELEASED = false;
+export const RELEASED = true;
 
 const SOON = [
   "https://github.com/lunareda/lunarschem/releases/latest",

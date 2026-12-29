@@ -95,7 +95,7 @@ On a schematic, these keys pick a part and start placing it:
 
 | Key | What it does |
 | --- | --- |
-| <kbd>F5</kbd> | Run what is in front: simulate a schematic, run a Verilog or VHDL testbench, or check a layout |
+| <kbd>F5</kbd> or <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | Run what is in front: simulate a schematic, run a Verilog or VHDL testbench, or check a layout |
 | <kbd>Shift</kbd>+<kbd>W</kbd> | Show or hide the Waveforms tab |
 
 With the pointer over a LunarWave plot:
@@ -140,3 +140,17 @@ With the pointer over the **Layout** panel:
 | <kbd>K</kbd> | Clear the rulers |
 | <kbd>0</kbd> / <kbd>1</kbd> / <kbd>2</kbd> | Show the hierarchy that many levels deep |
 | <kbd>F2</kbd> | Show the whole hierarchy |
+
+## In the web app
+
+The keys are the same, except for those that the browser keeps for itself:
+
+| Instead of | Use | Why |
+| --- | --- | --- |
+| <kbd>F5</kbd> | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>Cmd</kbd>+<kbd>Enter</kbd> on a Mac) | F5 loads the page again |
+| <kbd>Ctrl</kbd>+<kbd>N</kbd> | **File > New Schematic**, or the **+** beside the tabs | It opens a browser window |
+| <kbd>Ctrl</kbd>+<kbd>W</kbd> | **File > Close Tab**, or the **x** on the tab | It closes the browser tab, which asks first when something isn't saved |
+
+On a Mac, <kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>Ctrl</kbd>+<kbd>W</kbd> and <kbd>Ctrl</kbd>+<kbd>H</kbd> work in place of
+<kbd>Cmd</kbd>+<kbd>N</kbd>, <kbd>Cmd</kbd>+<kbd>W</kbd> and <kbd>Cmd</kbd>+<kbd>H</kbd>.
+<kbd>Ctrl</kbd> with <kbd>+</kbd> or <kbd>-</kbd> zooms the page; <kbd>+</kbd> and <kbd>-</kbd> alone zoom the schematic.

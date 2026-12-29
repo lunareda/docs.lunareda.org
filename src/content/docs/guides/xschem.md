@@ -30,6 +30,19 @@ LunarSchem looks for a symbol in three places, in this order:
 PDK libraries are read only when a symbol from them is first used, so a large PDK does not slow
 down start-up. [Set up a PDK](/guides/pdks/) shows how to add one.
 
+## Parts of xschem's own library
+
+A design does not need xschem on your computer. LunarSchem knows most parts of xschem's `devices` library:
+
+- **Parts with a line in the netlist**, such as `simulator_commands`, `parax_cap` and `nmos4`, write the same line as in
+  xschem. A command block for another simulator stays out.
+- **Parts that only show something in xschem**, such as `ngspice_probe` and `title-3`, are drawn as a box with their name.
+- **26 rarely used parts**, such as `short`, `crystal` and `vcr`, are not known. LunarSchem names the part in an error, because
+  the circuit would be wrong without it. With xschem installed, its own file is used.
+
+When the file of one of your own cells is missing and the cell has the name of such a part, for example `scope.sym`,
+LunarSchem uses the part and warns you.
+
 ## xschemrc and project settings
 
 xschem keeps project settings in an `xschemrc` file. LunarSchem reads it to find libraries and
