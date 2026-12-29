@@ -17,8 +17,9 @@ app updates itself when you reload it.
    working. The file is used only if its size and SHA-256 match the signed list.
 4. **Restart.** When the download is ready, the notice offers **Restart Now** (**Install Now** for
    the Windows installer, **Open Installer** for a `.deb` package), or **Later**. LunarSchem swaps
-   in the new version and opens it. Unsaved work comes back through
-   [recovery](/guides/history/#recover-unsaved-work).
+   in the new version and opens it. If you have unsaved work, it asks first: **Save** (**Save All**
+   for several documents) keeps your changes, **Quit Without Saving** loses them, and **Cancel**
+   keeps LunarSchem open and the update ready.
 
 Nothing is downloaded or installed until you click. A check that fails, or finds a version you
 skipped, shows nothing.

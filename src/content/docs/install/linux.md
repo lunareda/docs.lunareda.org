@@ -29,6 +29,15 @@ Keep the `./`: it tells apt to use the file, and apt installs the libraries the 
 (GTK 3, xkbcommon and OpenGL). The two programs go to `/usr/bin`: start **LunarSchem** from your
 desktop's app list, or run `lunarschem-desktop`. `lunarschem-cli` is on your `PATH` straight away.
 
+At the end, apt may show a notice like this one:
+
+```text
+Notice: Download is performed unsandboxed as root as file '...' couldn't be accessed by user '_apt'.
+```
+
+You can ignore it: it is not an error. It only means that the file is in a private folder, such
+as your home folder, so apt read it as root.
+
 ## Run the AppImage
 
 ```sh
