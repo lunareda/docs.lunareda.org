@@ -28,7 +28,6 @@ skipped, shows nothing.
 
 - **macOS:** **LunarSchem > Check for Updates** in the menu bar.
 - **Windows and Linux:** **File > Check for Updates**.
-- **Anywhere:** the command palette (<kbd>Ctrl</kbd>+<kbd>K</kbd>), "Check for Updates".
 
 ## Turn it off
 
