@@ -146,7 +146,9 @@ layout in Windows Subsystem for Linux.
 
 1. Open the module's file. When the file has several modules, click in the one you want.
 2. Press **Make Symbol** above the text. LunarSchem makes a symbol from the module's ports and
-   parameters, saves it as `<module>.lsym` in `designs/`, and shows the schematic.
+   parameters, saves it as `<module>.lsym`, and shows the schematic. The symbol goes into `designs/` when the
+   workspace has that folder, and into the workspace's own folder otherwise. Keep it in the same folder as
+   the schematic that uses it.
 3. Click where the block goes, and wire it like any other part.
 
 **Make Symbol** in the Digital panel does the same for a module picked from the **Block** list, which
@@ -188,6 +190,28 @@ simulator can run inside ngspice on your computer.
 Verilog blocks run in Icarus Verilog. To use Verilator for them, which takes longer to build a block and is faster in
 long runs, set it in the [workspace](/guides/workspaces/): `lunarschem-cli config set digital.simulator verilator`. If
 that one is missing, LunarSchem uses the other.
+
+## Simulate a block with its layout's wires
+
+A block made from Verilog runs as Verilog. To run it from its [layout](/guides/layout/#simulate-with-the-layouts-wires), as
+transistors with the capacitance of the wires, put a schematic around it. The name of that schematic has to be the name
+of the module, because the cell in the layout has it too. For a module `counter` with a finished layout in
+`layout/counter/`:
+
+1. Rename the block's symbol, for example to `counter_rtl.lsym`.
+2. Place it in a new schematic `counter.lsch`, next to the symbol. Give every net a pin with the name it has in the
+   module: `ipin` for inputs, `opin` for outputs, and `iopin` for the supply pins, such as `VPWR` and `VGND`. A bus is one
+   pin, such as `count[3:0]`.
+3. Choose **Schematic → Make Symbol (Power Top/Bottom)** and save the symbol as `counter.lsym`.
+4. Use this symbol on the test sheet, with its supply connected and the PDK's `corner` symbol for the transistor models.
+5. Press the arrow at **Run**, choose **Both**, and press <kbd>F5</kbd>.
+
+LunarWave then shows the Verilog as `schematic` and the transistors as `layout`. Compare what they count, not how fast they are: the
+Verilog has no delay of its own, and the 2 ns before it answers come from the converters. The delays of the layout are those of
+the transistors and wires.
+
+The layout run takes longer, because every gate is simulated with its transistors. A counter with 114 cells takes about 16 seconds for
+300 ns.
 
 ## Safety
 
