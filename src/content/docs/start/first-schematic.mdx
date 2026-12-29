@@ -102,6 +102,9 @@ You do not have to know how `pulse(...)` is written. Press **Configure Source...
 
 <Shot small src={source} alt="The Configure Voltage Source window: a pulse from 0 to 1.8 volts, 1 nanosecond delay, 0.1 nanosecond edges, 5 nanoseconds on, period 10 nanoseconds." />
 
+The **SPICE** line at the bottom shows what the fields write. From version 0.1.1 on you can also type there, for example
+to paste a line you already have or to use a form the fields do not offer. The line is kept exactly as you type it.
+
 The input now switches between 0 and 1.8 V every 5 ns. The two models are simple textbook transistors, good
 enough to learn with. For a real chip, use the models of a [PDK](/guides/pdks/).
 

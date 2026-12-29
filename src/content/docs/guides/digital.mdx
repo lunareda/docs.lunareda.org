@@ -198,7 +198,8 @@ transistors with the capacitance of the wires, put a schematic around it. The na
 of the module, because the cell in the layout has it too. For a module `counter` with a finished layout in
 `layout/counter/`:
 
-1. Rename the block's symbol, for example to `counter_rtl.lsym`.
+1. Rename the block's symbol, for example to `counter_rtl.lsym`. Then open it and save it once, so that the component picker
+   lists it under the new name.
 2. Place it in a new schematic `counter.lsch`, next to the symbol. Give every net a pin with the name it has in the
    module: `ipin` for inputs, `opin` for outputs, and `iopin` for the supply pins, such as `VPWR` and `VGND`. A bus is one
    pin, such as `count[3:0]`.
@@ -209,6 +210,11 @@ of the module, because the cell in the layout has it too. For a module `counter`
 LunarWave then shows the Verilog as `schematic` and the transistors as `layout`. Compare what they count, not how fast they are: the
 Verilog has no delay of its own, and the 2 ns before it answers come from the converters. The delays of the layout are those of
 the transistors and wires.
+
+Two finished projects show this: [counter-layout](https://github.com/lunareda/lunarschem-examples/tree/main/counter-layout)
+is a counter with this sheet around it, and
+[counter-dac](https://github.com/lunareda/lunarschem-examples/tree/main/counter-dac) puts the counter on a chip with four
+resistors that turn its digit into a voltage.
 
 The layout run takes longer, because every gate is simulated with its transistors. A counter with 114 cells takes about 16 seconds for
 300 ns.
