@@ -62,5 +62,8 @@ Include your system, how you installed LunarSchem, the version from **Home > Abo
 output of `lunarschem-cli doctor` when a tool is involved. For a security problem, follow
 `SECURITY.md` in the repository instead of opening a public issue.
 
+These docs cover the released tools. Planned work and milestones live in the
+[LunarEDA 2027–2028 roadmap](https://github.com/lunareda/.github/blob/main/ROADMAP.md).
+
 These docs have their own licences: the text and pictures are under Creative Commons Attribution
 4.0, and the code that builds the site under GPL-3.0-or-later.
